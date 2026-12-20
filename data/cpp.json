@@ -1,0 +1,46 @@
+{
+  "id": "cpp",
+  "nombre": "C++",
+  "descripcion": "Mantenimiento avanzado",
+  "icono": "⚙️",
+  "color": "#3E63DD",
+  "unidades": [
+    {
+      "id": "u1",
+      "titulo": "Unidad 1",
+      "subtitulo": "Clases y objetos",
+      "lecciones": []
+    },
+    {
+      "id": "u2",
+      "titulo": "Unidad 2",
+      "subtitulo": "Herencia y polimorfismo",
+      "lecciones": []
+    },
+    {
+      "id": "u3",
+      "titulo": "Unidad 3",
+      "subtitulo": "Plantillas",
+      "lecciones": []
+    },
+    {
+      "id": "u4",
+      "titulo": "Unidad 4",
+      "subtitulo": "Punteros, referencias y memoria",
+      "lecciones": []
+    },
+    {
+      "id": "u5",
+      "titulo": "Unidad 5",
+      "subtitulo": "STL",
+      "lecciones": []
+    },
+    {
+      "id": "u6",
+      "titulo": "Unidad 6",
+      "subtitulo": "Excepciones y buenas prácticas",
+      "lecciones": []
+    }
+  ],
+  "preguntas": []
+}

@@ -1,0 +1,300 @@
+{
+  "id": "ruby",
+  "nombre": "Ruby",
+  "descripcion": "Desde cero, para LPP",
+  "icono": "💎",
+  "color": "#D6336C",
+  "fuente": "LPP · Solucionario Temas 1 y 2",
+  "unidades": [
+    {
+      "id": "t1",
+      "titulo": "Tema 1",
+      "subtitulo": "Paradigmas, traductores y Git",
+      "lecciones": [
+        {
+          "id": "ruby-t1-l1",
+          "titulo": "Paradigmas, traductores y Git",
+          "preguntas": [
+            "lpp-t1-01",
+            "lpp-t1-02",
+            "lpp-t1-03",
+            "lpp-t1-04"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "titulo": "Tema 2",
+      "subtitulo": "Programación estructurada y Ruby básico",
+      "lecciones": [
+        {
+          "id": "ruby-t2-l1",
+          "titulo": "Ruby básico I",
+          "preguntas": [
+            "lpp-t2-05",
+            "lpp-t2-06",
+            "lpp-t2-07"
+          ]
+        },
+        {
+          "id": "ruby-t2-l2",
+          "titulo": "Ruby básico II y pruebas",
+          "preguntas": [
+            "lpp-t2-08",
+            "lpp-t2-09",
+            "lpp-t2-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "titulo": "Tema 3",
+      "subtitulo": "Concurrencia y TDD",
+      "lecciones": []
+    },
+    {
+      "id": "t4",
+      "titulo": "Tema 4",
+      "subtitulo": "Programación orientada a objetos",
+      "lecciones": []
+    },
+    {
+      "id": "t5",
+      "titulo": "Tema 5",
+      "subtitulo": "Programación funcional y metaprogramación",
+      "lecciones": []
+    }
+  ],
+  "preguntas": [
+    {
+      "codigo": null,
+      "curso": "ruby",
+      "dificultad": 1,
+      "enunciado": "¿Qué diferencia hay entre un lenguaje imperativo y uno declarativo?",
+      "explicacion": "El imperativo describe el cómo: secuencia de órdenes que modifican variables, con asignación y bucles. El declarativo describe el qué: funciones o reglas, y el sistema se encarga del cómo; usa recursividad en lugar de bucles.",
+      "id": "lpp-t1-01",
+      "nivel": 1,
+      "opciones": [
+        "El imperativo indica cómo resolverlo con órdenes que cambian el estado; el declarativo indica qué se quiere obtener",
+        "El imperativo usa funciones y el declarativo usa bucles",
+        "El declarativo se compila y el imperativo se interpreta",
+        "No hay diferencia, son dos nombres para lo mismo"
+      ],
+      "respuesta": 0,
+      "temas": [
+        "paradigmas",
+        "imperativo",
+        "declarativo"
+      ],
+      "tipo": "concepto",
+      "unidad": "Tema 1 · Paradigmas"
+    },
+    {
+      "codigo": null,
+      "curso": "ruby",
+      "dificultad": 1,
+      "enunciado": "¿Cuál es el modelo de ejecución de Ruby?",
+      "explicacion": "Ruby es mixto: el intérprete YARV compila el fuente a bytecode y lo ejecuta en su máquina virtual. Ese código intermedio se puede ver con ruby --dump=insns fichero.rb.",
+      "id": "lpp-t1-02",
+      "nivel": 1,
+      "opciones": [
+        "Compilado puro: genera código máquina antes de ejecutar",
+        "Interpretado puro: ejecuta el fuente instrucción a instrucción sin código intermedio",
+        "Mixto: compila el fuente a bytecode y lo ejecuta en su máquina virtual (YARV)",
+        "Transpilado: se traduce a JavaScript antes de ejecutarse"
+      ],
+      "respuesta": 2,
+      "temas": [
+        "ruby",
+        "bytecode",
+        "yarv"
+      ],
+      "tipo": "concepto",
+      "unidad": "Tema 1 · Traductores"
+    },
+    {
+      "codigo": null,
+      "curso": "ruby",
+      "dificultad": 1,
+      "enunciado": "En Git, ¿qué es una rama?",
+      "explicacion": "Una rama es un puntero móvil a un commit: avanza con cada commit nuevo y permite líneas de desarrollo paralelas sin romper la rama principal.",
+      "id": "lpp-t1-03",
+      "nivel": 1,
+      "opciones": [
+        "Una copia completa del repositorio en otra carpeta",
+        "Un puntero móvil a un commit que avanza con cada commit nuevo",
+        "Un fichero que guarda los cambios sin confirmar",
+        "El nombre del repositorio remoto, como origin"
+      ],
+      "respuesta": 1,
+      "temas": [
+        "git",
+        "ramas"
+      ],
+      "tipo": "concepto",
+      "unidad": "Tema 1 · Git"
+    },
+    {
+      "codigo": "git ____ origin main",
+      "curso": "ruby",
+      "dificultad": 1,
+      "enunciado": "¿Qué comando trae los cambios del remoto y además los fusiona con tu rama actual?",
+      "explicacion": "git pull hace fetch (descarga los commits del remoto) y además fusiona (merge) con tu rama actual. fetch solo descarga, sin tocar tu rama.",
+      "id": "lpp-t1-04",
+      "nivel": 1,
+      "opciones": [
+        "fetch",
+        "pull",
+        "push",
+        "clone"
+      ],
+      "respuesta": 1,
+      "temas": [
+        "git",
+        "pull",
+        "fetch"
+      ],
+      "tipo": "completa-codigo",
+      "unidad": "Tema 1 · Git"
+    },
+    {
+      "codigo": "puts \"Tengo #{2 + 3} años\"",
+      "curso": "ruby",
+      "dificultad": 1,
+      "enunciado": "¿Qué sale por pantalla?",
+      "explicacion": "En cadenas con comillas dobles, #{expr} interpola: se evalúa la expresión, se convierte con to_s y se sustituye en la cadena. Con comillas simples no habría interpolación.",
+      "id": "lpp-t2-05",
+      "nivel": 1,
+      "opciones": [
+        "Tengo #{2 + 3} años",
+        "Tengo 2 + 3 años",
+        "Tengo 5 años",
+        "Error de sintaxis"
+      ],
+      "respuesta": 2,
+      "temas": [
+        "ruby",
+        "cadenas",
+        "interpolacion"
+      ],
+      "tipo": "salida-por-pantalla",
+      "unidad": "Tema 2 · Ruby básico"
+    },
+    {
+      "codigo": "def suma(a, b ____ 0)\n  a + b\nend",
+      "curso": "ruby",
+      "dificultad": 1,
+      "enunciado": "Completa la definición del método para que el segundo parámetro tenga valor por defecto 0.",
+      "explicacion": "En Ruby los parámetros no llevan tipo y el valor por defecto se indica con =. Además, el método devuelve la última expresión evaluada, sin necesidad de return.",
+      "id": "lpp-t2-06",
+      "nivel": 1,
+      "opciones": [
+        "=",
+        "==",
+        ":",
+        "=>"
+      ],
+      "respuesta": 0,
+      "temas": [
+        "ruby",
+        "metodos",
+        "parametros"
+      ],
+      "tipo": "completa-codigo",
+      "unidad": "Tema 2 · Ruby básico"
+    },
+    {
+      "codigo": null,
+      "curso": "ruby",
+      "dificultad": 1,
+      "enunciado": "En Ruby, ¿qué significa el prefijo @ en una variable como @nombre?",
+      "explicacion": "Prefijos en Ruby: $ variable global, @ variable de instancia (propia de cada objeto) y @@ variable de clase (compartida por la clase y sus subclases).",
+      "id": "lpp-t2-07",
+      "nivel": 1,
+      "opciones": [
+        "Es una variable global, visible en todo el programa",
+        "Es una variable de clase, compartida por la clase y sus subclases",
+        "Es una variable de instancia, propia de cada objeto",
+        "Es una constante"
+      ],
+      "respuesta": 2,
+      "temas": [
+        "ruby",
+        "variables",
+        "instancia"
+      ],
+      "tipo": "concepto",
+      "unidad": "Tema 2 · Ruby básico"
+    },
+    {
+      "codigo": "\"abc12\" =~ /\\d/",
+      "curso": "ruby",
+      "dificultad": 2,
+      "enunciado": "¿Qué valor tiene la expresión?",
+      "explicacion": "El operador =~ devuelve la posición de la primera coincidencia de la expresión regular, o nil si no hay ninguna. En \"abc12\" el primer dígito está en la posición 3.",
+      "id": "lpp-t2-08",
+      "nivel": 1,
+      "opciones": [
+        "true",
+        "3",
+        "12",
+        "nil"
+      ],
+      "respuesta": 1,
+      "temas": [
+        "ruby",
+        "expresiones-regulares"
+      ],
+      "tipo": "salida-por-pantalla",
+      "unidad": "Tema 2 · Ruby básico"
+    },
+    {
+      "codigo": null,
+      "curso": "ruby",
+      "dificultad": 1,
+      "enunciado": "Según el teorema de Böhm-Jacopini, ¿con qué tres estructuras de control basta para escribir cualquier programa?",
+      "explicacion": "El teorema fundamental de la estructura (Böhm-Jacopini, 1966) dice que cualquier programa con una entrada y una salida se puede escribir solo con secuencia, selección e iteración, sin GOTO.",
+      "id": "lpp-t2-09",
+      "nivel": 1,
+      "opciones": [
+        "Secuencia, selección e iteración",
+        "GOTO, bucles y funciones",
+        "Clases, herencia y polimorfismo",
+        "Asignación, recursividad y excepciones"
+      ],
+      "respuesta": 0,
+      "temas": [
+        "estructurada",
+        "goto",
+        "bohm-jacopini"
+      ],
+      "tipo": "concepto",
+      "unidad": "Tema 2 · Programación estructurada"
+    },
+    {
+      "codigo": "____(16, perimetro_cuadrado(4))",
+      "curso": "ruby",
+      "dificultad": 1,
+      "enunciado": "Completa la aserción para comprobar que el perímetro de un cuadrado de lado 4 es 16.",
+      "explicacion": "assert_equal(esperado, real) pasa si esperado == real. assert(expr) solo comprueba que la expresión es verdadera, y assert_raise comprueba que el bloque lanza una excepción.",
+      "id": "lpp-t2-10",
+      "nivel": 1,
+      "opciones": [
+        "assert",
+        "assert_equal",
+        "assert_raise",
+        "assert_respond_to"
+      ],
+      "respuesta": 1,
+      "temas": [
+        "ruby",
+        "test-unit",
+        "aserciones"
+      ],
+      "tipo": "completa-codigo",
+      "unidad": "Tema 2 · Pruebas unitarias"
+    }
+  ]
+}

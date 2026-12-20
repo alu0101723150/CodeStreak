@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CodeStreak</title>
+  <meta name="description" content="Practica programación cada día: Ruby para LPP y C++.">
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#6C5CE7">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/iconos/icono-192.png">
+  <!-- iPhone: icono y modo app al añadir a la pantalla de inicio -->
+  <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="CodeStreak">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <div class="app">
+    <section id="pantalla-inicio" class="pantalla" aria-label="Inicio">
+      <p class="cargando">Cargando…</p>
+    </section>
+    <section id="pantalla-camino" class="pantalla" aria-label="Camino del curso" hidden></section>
+    <section id="pantalla-leccion" class="pantalla pantalla--leccion" aria-label="Lección" hidden></section>
+    <section id="pantalla-fin" class="pantalla" aria-label="Fin de sesión" hidden></section>
+    <section id="pantalla-progreso" class="pantalla" aria-label="Progreso" hidden></section>
+
+    <nav id="nav" class="nav" aria-label="Navegación principal" hidden>
+      <a href="#/inicio" class="nav__item" data-pantalla="inicio"><span aria-hidden="true">🏠</span> Inicio</a>
+      <a href="#/progreso" class="nav__item" data-pantalla="progreso"><span aria-hidden="true">📈</span> Progreso</a>
+    </nav>
+  </div>
+
+  <!-- Orden de carga: datos → progreso → motor de lecciones → navegación -->
+  <script src="js/datos.js"></script>
+  <script src="js/progreso.js"></script>
+  <script src="js/leccion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
