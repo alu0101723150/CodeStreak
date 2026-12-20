@@ -77,6 +77,14 @@
         objetivos: ['Repasar lo aprendido', 'Mantener la racha'], preguntas: UI.barajar(preguntas).slice(0, 10)
       } : null;
     }
+    if (leccionId === 'falladas') {
+      const preguntas = Progreso.preguntasFalladas(c);
+      return preguntas.length ? {
+        tipo: 'falladas', titulo: 'Repasar falladas', etiqueta: 'Tus fallos',
+        descripcion: 'Las preguntas que has fallado, primero las que más veces fallaste y las más recientes. Al acertarlas salen de la lista.',
+        objetivos: ['Corregir tus errores', 'Que no se te vuelvan a escapar'], preguntas
+      } : null;
+    }
     if (leccionId?.startsWith('tema-')) {
       const u = c.unidades.find(x => x.id === leccionId.slice(5));
       const preguntas = u ? UI.barajar(Progreso.preguntasRepasoTema(c, u.id)) : [];
@@ -91,14 +99,15 @@
     return { ...l, tipo: 'leccion', numero: c.lecciones.indexOf(l) + 1 };
   }
 
-  Vistas.introLeccion = function (cursoId, leccionId) {
+  Vistas.introLeccion = function (cursoId, leccionId, desde) {
     const c = Datos.curso(cursoId);
     if (!c) return App.ir('#/inicio');
     const l = datosLeccion(c, leccionId);
     if (!l) return App.ir(`#/camino/${cursoId}`);
 
     const tipos = new Set(l.preguntas.map(p => p.tipo));
-    const volver = l.tipo === 'tema' ? '#/estadisticas' : `#/camino/${c.id}`;
+    const volver = l.tipo === 'tema' || desde === 'estadisticas' ? '#/estadisticas'
+      : l.tipo === 'falladas' ? '#/inicio' : `#/camino/${c.id}`;
     const pantalla = $('#pantalla-leccion');
     pantalla.style.setProperty('--c', c.color || '#3D8BFF');
     pantalla.innerHTML = `
@@ -107,7 +116,7 @@
           <a class="boton-icono" href="${volver}" aria-label="Volver">${Iconos.volver}</a>
         </header>
         <div class="intro__emblema" aria-hidden="true">${Iconos.codigo}</div>
-        <p class="intro__num">${l.numero ? `Lección ${l.numero}` : l.tipo === 'tema' ? esc(l.etiqueta) : 'Repaso'} · ${esc(c.nombre)}</p>
+        <p class="intro__num">${l.numero ? `Lección ${l.numero}` : l.etiqueta ? esc(l.etiqueta) : 'Repaso'} · ${esc(c.nombre)}</p>
         <h1 class="intro__titulo">${esc(l.titulo)}</h1>
         ${l.descripcion ? `<p class="intro__desc">${esc(l.descripcion)}</p>` : ''}
         ${l.objetivos?.length ? `
@@ -128,7 +137,7 @@
       alSalir: () => App.ir(volver),
       alTerminar: ({ aciertos, total, resultados }) => {
         const r = Progreso.registrarSesion({ curso: c, leccionId, tipo: l.tipo, titulo: l.titulo, aciertos, total, resultados });
-        ultimoResultado = { ...r, curso: c, titulo: l.titulo };
+        ultimoResultado = { ...r, curso: c, titulo: l.titulo, volver };
         location.replace('#/fin');
       }
     });
@@ -168,10 +177,12 @@
           <div class="valoracion">${UI.barra(hoy / meta, hoy >= meta ? 'barra--ok' : '')}<span class="valoracion__num num">${Math.min(hoy, meta)}<small>/${meta}</small></span></div>
         </div>
         ${r.protectorGanado ? `<p class="fin__bonus">${Iconos.escudo} ¡${r.rachaDespues} días seguidos! Has ganado un protector de racha.</p>` : ''}
+        ${r.falladasSuperadas ? `<p class="fin__bonus">${Iconos.check} ${r.falladasSuperadas === 1 ? 'Has superado 1 pregunta fallada' : `Has superado ${r.falladasSuperadas} preguntas falladas`}: salen de tu lista de repaso.</p>` : ''}
+        ${r.tipo === 'falladas' && Progreso.numFalladas(r.curso) ? `<p class="fin__sub">${Progreso.numFalladas(r.curso) === 1 ? 'Te queda 1 fallada' : `Te quedan ${Progreso.numFalladas(r.curso)} falladas`} por repasar en ${esc(r.curso.nombre)}.</p>` : ''}
         ${r.perfecta && !r.esRepaso ? `<p class="fin__bonus">Bonus de sesión perfecta: +${Progreso.XP.bonusPerfecta} XP</p>` : ''}
 
         <div class="fin__acciones">
-          <a class="boton boton--primario boton--ancho" href="${r.tipo === 'tema' ? '#/estadisticas' : `#/camino/${r.curso.id}`}">Continuar</a>
+          <a class="boton boton--primario boton--ancho" href="${r.volver || `#/camino/${r.curso.id}`}">Continuar</a>
           <a class="boton boton--texto" href="#/estadisticas">Ver mis estadísticas</a>
         </div>
       </div>`;

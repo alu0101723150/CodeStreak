@@ -29,6 +29,25 @@
     });
   }
 
+  /* ---------- Copia de seguridad ----------
+   * Archivo JSON con todo: { app, formato, exportado, progreso, ajustes }. */
+  const FORMATO_COPIA = 1;
+  function crearCopia() {
+    return { app: 'CodeStreak', formato: FORMATO_COPIA, exportado: new Date().toISOString(),
+             progreso: Progreso.exportar(), ajustes: Ajustes.todos };
+  }
+  /* Lee y valida el texto de un archivo; lanza un Error con un mensaje claro si no vale. */
+  function leerCopia(texto) {
+    let c;
+    try { c = JSON.parse(texto); } catch { throw new Error('El archivo no es un JSON válido.'); }
+    if (!c || typeof c !== 'object' || c.app !== 'CodeStreak') throw new Error('El archivo no es una copia de CodeStreak.');
+    if (!Number.isInteger(c.formato) || c.formato > FORMATO_COPIA) throw new Error('La copia es de una versión más nueva de la app. Actualiza CodeStreak e inténtalo otra vez.');
+    const errores = Progreso.validarCopia(c.progreso);
+    if (errores.length) throw new Error(errores.join(' '));
+    if (c.exportado && Number.isNaN(Date.parse(c.exportado))) c.exportado = null;
+    return c;
+  }
+
   Vistas.ajustes = function () {
     const aj = Ajustes.todos;
     const O = Ajustes.OPCIONES;
@@ -49,6 +68,9 @@
         </div>
         <p class="campo__etq">Avatar</p>
         <div class="avatares" role="radiogroup" aria-label="Avatar">
+          <button type="button" class="avatares__op" role="radio" data-avatar="logo"
+            aria-checked="${aj.avatar.tipo === 'logo'}" aria-label="Avatar con el logo de CodeStreak">
+            ${UI.avatar('s', { ...aj, avatar: { tipo: 'logo' } })}</button>
           ${UI.AVATARES.map((_, i) => `
             <button type="button" class="avatares__op" role="radio" data-avatar="${i}"
               aria-checked="${aj.avatar.tipo === 'color' && aj.avatar.valor === i}" aria-label="Avatar de color ${i + 1}">
@@ -86,22 +108,30 @@
 
       <h2 class="seccion-titulo">Datos</h2>
       <section class="tarjeta lista-ajustes">
-        ${fila(Iconos.monitor, 'Dónde se guarda', 'Todo se guarda en este navegador. El móvil y el ordenador llevan progresos separados.', '')}
+        ${fila(Iconos.monitor, 'Dónde se guarda', 'Todo se guarda en este navegador. Para pasar tu progreso al móvil o al ordenador, expórtalo aquí e impórtalo allí.', '')}
+        <div class="copia">
+          <button type="button" class="boton boton--secundario" id="exportar">${Iconos.descargar} Exportar progreso</button>
+          <label class="boton boton--secundario" id="importar-etq">${Iconos.subir} Importar progreso
+            <input type="file" accept="application/json,.json" id="importar" class="sr"></label>
+        </div>
+        <div id="importar-confirmar" hidden></div>
         <button type="button" class="boton boton--peligro" id="reiniciar">${Iconos.papelera} Borrar todo el progreso</button>
       </section>
-      <p class="pie-version">CodeStreak · Fase 3</p>`;
+      <p class="pie-version">CodeStreak · Fase 4</p>`;
 
     const p = $('#pantalla-ajustes');
+    const avatarDe = b => b.dataset.avatar === 'logo' ? { tipo: 'logo' } : { tipo: 'color', valor: +b.dataset.avatar };
     const refrescarAvatar = () => {
       $('#avatar-actual').innerHTML = UI.avatar('l');
       p.querySelectorAll('[data-avatar]').forEach(b => {
-        b.innerHTML = UI.avatar('s', { ...Ajustes.todos, avatar: { tipo: 'color', valor: +b.dataset.avatar } });
-        b.setAttribute('aria-checked', Ajustes.get('avatar').tipo === 'color' && Ajustes.get('avatar').valor === +b.dataset.avatar);
+        const av = avatarDe(b), act = Ajustes.get('avatar');
+        b.innerHTML = UI.avatar('s', { ...Ajustes.todos, avatar: av });
+        b.setAttribute('aria-checked', act.tipo === av.tipo && (av.tipo === 'logo' || act.valor === av.valor));
       });
     };
     $('#nombre').addEventListener('input', e => { Ajustes.poner('nombre', e.target.value.trim()); refrescarAvatar(); });
     p.querySelectorAll('[data-avatar]').forEach(b => b.onclick = () => {
-      Ajustes.poner('avatar', { tipo: 'color', valor: +b.dataset.avatar });
+      Ajustes.poner('avatar', avatarDe(b));
       Vistas.ajustes();
     });
     $('#foto').onchange = async e => {
@@ -120,6 +150,59 @@
       if (c.checked && c.name === 'sonido') Efectos.probar();
       if (c.checked && c.name === 'vibracion') navigator.vibrate?.(40);
     });
+    $('#exportar').onclick = () => {
+      const copia = crearCopia();
+      const blob = new Blob([JSON.stringify(copia, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `codestreak-progreso-${Progreso.claveDia()}.json`;
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      UI.toast({ titulo: 'Progreso exportado', texto: `Guardado como ${a.download}`, icono: Iconos.descargar });
+    };
+    $('#importar').onchange = async e => {
+      const f = e.target.files?.[0];
+      e.target.value = '';
+      if (!f) return;
+      const caja = $('#importar-confirmar');
+      let copia;
+      try {
+        if (f.size > 5 * 1024 * 1024) throw new Error('El archivo es demasiado grande para ser una copia de CodeStreak.');
+        copia = leerCopia(await f.text());
+      } catch (err) {
+        caja.hidden = false;
+        caja.innerHTML = `<div class="aviso-copia aviso-copia--mal" role="alert"><b>No se puede importar este archivo</b><p>${esc(err.message)}</p><p>Tu progreso actual no se ha tocado.</p></div>`;
+        Efectos.fallo();
+        return;
+      }
+      const pr = copia.progreso;
+      const lecciones = Object.values(pr.cursos).reduce((n, c) => n + Object.values(c.lecciones).filter(r => r.completada).length, 0);
+      caja.hidden = false;
+      caja.innerHTML = `
+        <div class="aviso-copia" role="alertdialog" aria-labelledby="copia-titulo">
+          <b id="copia-titulo">¿Sustituir tu progreso por el de este archivo?</b>
+          <p>Copia del ${copia.exportado ? esc(UI.fechaLarga(Progreso.claveDia(new Date(copia.exportado)))) : 'día desconocido'}:
+            ${pr.racha.actual} días de racha, ${pr.xpTotal} XP, ${lecciones} lecciones completadas.</p>
+          <p>Se sobrescribirán tu progreso y tus ajustes actuales. Si quieres conservarlos, exporta antes una copia.</p>
+          <div class="aviso-copia__botones">
+            <button type="button" class="boton boton--primario" id="importar-si">Sí, restaurar</button>
+            <button type="button" class="boton boton--texto" id="importar-no">Cancelar</button>
+          </div>
+        </div>`;
+      $('#importar-no').focus();
+      $('#importar-no').onclick = () => { caja.hidden = true; caja.innerHTML = ''; };
+      $('#importar-si').onclick = () => {
+        try {
+          Progreso.importar(pr);
+          if (copia.ajustes) Ajustes.importar(copia.ajustes);
+        } catch (err) {
+          caja.innerHTML = `<div class="aviso-copia aviso-copia--mal" role="alert"><b>No se pudo restaurar</b><p>${esc(err.message)}</p></div>`;
+          return;
+        }
+        UI.toast({ titulo: 'Progreso restaurado', texto: 'Ya tienes tu racha, tu XP y tus lecciones.', icono: Iconos.check });
+        App.ir('#/inicio');
+      };
+    };
     $('#reiniciar').onclick = () => {
       if (confirm('¿Seguro que quieres borrar todo tu progreso (racha, XP, lecciones, exámenes y logros)? Tu perfil y tus ajustes se mantienen. No se puede deshacer.')) {
         Progreso.reiniciar();

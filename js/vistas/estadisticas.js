@@ -39,6 +39,17 @@
       </section>`;
   }
 
+  function falladas(c) {
+    const n = Progreso.numFalladas(c);
+    if (!n) return '';
+    return `
+      <div class="falladas-fila">
+        <span class="falladas-cta__icono" style="width:40px;height:40px;font-size:1.15rem;border-radius:12px">${Iconos.repetir}</span>
+        <p><b>${n} ${n === 1 ? 'pregunta fallada' : 'preguntas falladas'}</b><small>Primero las que más fallas y las más recientes</small></p>
+        <a class="boton boton--primario" href="#/leccion/${c.id}/falladas/estadisticas">Repasar</a>
+      </div>`;
+  }
+
   function cursoStats(c) {
     if (!c.lecciones.length) return '';
     const v = Progreso.valoracion(c);
@@ -61,6 +72,7 @@
             <span><b>Te conviene repasar ${esc(flojo.unidad.titulo)}</b><small>${esc(flojo.unidad.subtitulo || '')} · ${Math.round(flojo.dominio * 100)} % de dominio</small></span>
             ${Iconos.flecha}
           </a>` : ''}
+        ${falladas(c)}
         <h3 class="etiqueta">Dominio por tema</h3>
         <ul class="temas">
           ${temas.map(t => {

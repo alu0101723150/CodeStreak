@@ -4,7 +4,8 @@
  *   #/inicio                      Inicio: aviso del día, racha, meta diaria y cursos
  *   #/camino/<curso>              Camino de nodos de un curso
  *   #/leccion/<curso>/<leccion>   Presentación de la lección y lección
- *                                 ("repaso" = 10 al azar del curso, "tema-<unidad>" = repaso de un tema)
+ *                                 ("repaso" = 10 al azar del curso, "tema-<unidad>" = repaso de un tema,
+ *                                  "falladas" = repasar falladas; /estadisticas al final = volver allí)
  *   #/fin                         Fin de sesión (solo justo después de una sesión)
  *   #/estadisticas                Progreso general y dominio por tema
  *   #/logros                      Insignias
@@ -74,10 +75,10 @@ const App = (() => {
   /* ---------- Router ---------- */
   function enrutar() {
     Progreso.revisarRacha();
-    const [, pantalla, a, b] = (location.hash || '#/inicio').split('/');
+    const [, pantalla, a, b, c] = (location.hash || '#/inicio').split('/');
     switch (pantalla) {
       case 'camino': return Vistas.camino(a);
-      case 'leccion': return Vistas.introLeccion(a, b);
+      case 'leccion': return Vistas.introLeccion(a, b, c);
       case 'fin': return Vistas.fin();
       case 'progreso':
       case 'estadisticas': return Vistas.estadisticas();

@@ -3,7 +3,7 @@
   const { esc, $, Vistas } = UI;
   let mesVisto = null;          // 'AAAA-MM'
   let diaElegido = null;        // 'AAAA-MM-DD'
-  const NOMBRE_TIPO = { leccion: 'Lección', repaso: 'Repaso', tema: 'Repaso de tema', examen: 'Examen LPP' };
+  const NOMBRE_TIPO = { leccion: 'Lección', repaso: 'Repaso', tema: 'Repaso de tema', falladas: 'Repasar falladas', examen: 'Examen LPP' };
 
   function calendario() {
     const hoy = Progreso.claveDia();
@@ -69,7 +69,7 @@
       <ul class="historial">
         ${d.sesiones.map(s => {
           const c = Datos.curso(s.curso);
-          return `<li><span><b>${esc(s.hora)}</b> · ${esc(NOMBRE_TIPO[s.tipo] || 'Sesión')}${s.titulo ? `: ${esc(s.titulo)}` : ''}${c ? ` <small>(${esc(c.nombre)})</small>` : ''}</span>
+          return `<li><span><b>${esc(s.hora)}</b> · ${esc(NOMBRE_TIPO[s.tipo] || 'Sesión')}${s.titulo && s.titulo !== NOMBRE_TIPO[s.tipo] ? `: ${esc(s.titulo)}` : ''}${c ? ` <small>(${esc(c.nombre)})</small>` : ''}</span>
             <span class="num">${s.aciertos}/${s.total}</span></li>`;
         }).join('')}
       </ul>`;

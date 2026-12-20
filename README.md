@@ -2,7 +2,7 @@
 
 App personal para practicar programación cada día: unas 10 preguntas cortas, racha, camino de niveles, XP y una valoración de 1 a 100 por curso. Cursos: **Ruby** (desde cero, para LPP) y **C++** (mantenimiento avanzado).
 
-> Estado: **Fase 3**. Sistema de diseño cerrado (oscuro por defecto y claro), perfil con calendario, protector de racha, ajustes, aviso diario, estadísticas por tema, logros, modo examen LPP y 240 preguntas: Ruby 140 (temas 1-5 de LPP, 14 lecciones) y C++ 100 (10 lecciones avanzadas). Todas las respuestas con código se han comprobado ejecutándolas (Ruby 3.3, g++ 13 -std=c++17).
+> Estado: **Fase 4**. Logo oficial (monograma CS en SVG) y colores exactos de `docs/guia-de-diseno-codestreak.md`, sesión «Repasar falladas», exportar e importar el progreso, lista para GitHub Pages y 330 preguntas: Ruby 200 (temas 1-5 de LPP con lecciones tipo examen y una unidad de refuerzo, 20 lecciones) y C++ 130 (13 lecciones de mantenimiento avanzado). Todas las respuestas con código se han comprobado ejecutándolas (Ruby 3.3, g++ 13 -std=c++17).
 
 ## Cómo abrirla
 
@@ -15,16 +15,38 @@ python3 -m http.server 8000
 
 Después abre <http://localhost:8000> en el navegador.
 
-**En el móvil (misma wifi):** averigua la IP local del ordenador (por ejemplo `192.168.1.40`) y abre `http://192.168.1.40:8000` en el móvil. El progreso del móvil se guarda en el móvil, aparte del del ordenador.
+**En el móvil (misma wifi):** averigua la IP local del ordenador (por ejemplo `192.168.1.40`) y abre `http://192.168.1.40:8000` en el móvil. El progreso del móvil se guarda en el móvil, aparte del del ordenador (puedes pasarlo con Ajustes → Exportar / Importar progreso).
+
+## Publicar en GitHub Pages (desde la rama `main`)
+
+La app ya está preparada: todas las rutas son relativas, hay un `.nojekyll` para que GitHub sirva los archivos tal cual, y el manifest y el service worker funcionan dentro de la subcarpeta `/CodeStreak/`.
+
+1. Asegúrate de que en `main` están estos archivos **en la raíz del repositorio** (`index.html`, `sw.js`, `manifest.json`, `.nojekyll`, `css/`, `js/`, `data/`, `assets/`). La carpeta `docs/` con la guía de diseño puede seguir ahí.
+2. En GitHub abre el repositorio → **Settings** → **Pages** (menú de la izquierda, sección *Code and automation*).
+3. En **Build and deployment** → **Source**, elige **Deploy from a branch**.
+4. En **Branch** elige `main` y la carpeta **`/ (root)`** (no `/docs`, que tiene la guía y no la app) y pulsa **Save**.
+5. Espera uno o dos minutos: en la pestaña **Actions** verás el despliegue «pages build and deployment». Cuando acabe, la app estará en:
+
+   **https://alu0101723150.github.io/CodeStreak/**
+
+6. En el iPhone, abre esa dirección en Safari → Compartir → **Añadir a pantalla de inicio**. En Android, Chrome ofrece **Instalar app**.
+
+Notas:
+
+* Con una cuenta gratuita, Pages solo funciona si el repositorio es **público**. Para usarlo con un repositorio privado hace falta GitHub Pro (gratis con el GitHub Student Developer Pack).
+* **Cada vez que publiques cambios**, sube `VERSION` en `sw.js` (`v4` → `v5`…). Así los móviles que ya tienen la app instalada descartan la caché vieja.
+* El progreso se guarda en el navegador de cada dispositivo y por dirección: el de `localhost` no aparece en la de GitHub Pages. Para llevarlo, usa Exportar / Importar progreso en Ajustes.
 
 ## Estructura
 
 ```
 index.html            Página única: pantallas, barra inferior, fondo y pantalla de bienvenida
-manifest.json, sw.js  PWA: instalable y sin conexión (caché codestreak-v3)
+manifest.json, sw.js  PWA: instalable y sin conexión (caché versionada codestreak-v4)
+.nojekyll             Para que GitHub Pages sirva los archivos tal cual
 css/estilos.css       Sistema de diseño: tokens de los dos temas, componentes, pantallas, ejercicios y escritorio
 assets/fuentes/       Nunito (títulos y números), Inter (texto) y JetBrains Mono (código), con licencia OFL
-assets/iconos/        Iconos de la app
+assets/logo/          Logo oficial en SVG: monograma e icono de app (normal, lleno y maskable)
+assets/iconos/        Iconos PNG de la app y la PWA, generados desde assets/logo
 js/resaltado.js       Resaltado de sintaxis Ruby / C++ / shell sin librerías
 js/iconos.js          Iconos SVG (macizos para barra e insignias, de línea para acciones)
 js/datos.js           Carga y validación de data/*.json
@@ -46,11 +68,11 @@ data/*.json           Cursos (cursos.json, ruby.json, cpp.json)
 |---|---|
 | `#/inicio` | Aviso del día, racha con meta diaria y protectores, cursos y acceso al modo examen |
 | `#/camino/<curso>` | Camino de nodos por unidades |
-| `#/leccion/<curso>/<lección>` | Presentación y lección (`repaso` = 10 al azar; `tema-<unidad>` = repaso de un tema) |
+| `#/leccion/<curso>/<lección>` | Presentación y lección (`repaso` = 10 al azar; `tema-<unidad>` = repaso de un tema; `falladas` = repasar falladas) |
 | `#/estadisticas` | Totales, últimos 7 días, valoración y dominio por tema de cada curso, exámenes |
 | `#/logros` | 18 insignias con su progreso |
 | `#/perfil` | Avatar y nombre, racha, mejor racha, protector y calendario mensual (toca un día para ver el detalle) |
-| `#/ajustes` | Nombre y avatar, tema, tamaño de letra, meta diaria, hora del aviso, sonido, vibración, borrar progreso |
+| `#/ajustes` | Nombre y avatar, tema, tamaño de letra, meta diaria, hora del aviso, sonido, vibración, exportar/importar y borrar progreso |
 | `#/examen` | Modo examen LPP: formato (10/20/30 preguntas, 8/15/25 min), temas, nota y revisión |
 
 ## Añadir contenido (sin tocar el motor)
@@ -112,6 +134,8 @@ Las lecciones admiten además `descripcion` y `objetivos` (lista), que se ven en
 | Meta diaria | Preguntas respondidas hoy frente a la meta de Ajustes (5-30, por defecto 10) |
 | Examen LPP | Preguntas de Ruby repartidas por los temas elegidos; sin corrección hasta el final; nota = aciertos / total × 10; las no respondidas cuentan como fallo; XP = 10 por acierto |
 | Repaso | Con todo completado, «Repasar todo» saca 10 preguntas al azar del curso |
+| Repasar falladas | Hasta 10 preguntas falladas del curso. Prioridad = veces fallada + hasta 3 puntos por lo reciente del último fallo (se reduce a la mitad cada 5 días) − 1,5 por acierto seguido. Sale de la lista al acertarla 1 vez si solo la fallaste una vez, o 2 veces seguidas si la fallaste 2 o más. XP a la mitad |
+| Copia de seguridad | Ajustes → Exportar crea `codestreak-progreso-AAAA-MM-DD.json` con progreso y ajustes. Importar valida el archivo, enseña un resumen y pide confirmación antes de sobrescribir |
 | Nodos | Completado ✓, dominado 👑 (100 % de aciertos), actual ★, bloqueado 🔒 |
-| Guardado | `localStorage`: `codestreak:progreso:v1` (progreso, se migra solo desde la Fase 2) y `codestreak:ajustes:v1` (perfil y ajustes) |
+| Guardado | `localStorage`: `codestreak:progreso:v1` (progreso, versión 3; se migra solo desde las Fases 1-3) y `codestreak:ajustes:v1` (perfil y ajustes) |
 | Tema | Oscuro por defecto; claro o automático (sigue al sistema) desde Ajustes |

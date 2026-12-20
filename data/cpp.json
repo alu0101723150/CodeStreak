@@ -296,6 +296,93 @@
           ]
         }
       ]
+    },
+    {
+      "id": "u11",
+      "titulo": "Unidad 11",
+      "subtitulo": "Plantillas, punteros y referencias",
+      "lecciones": [
+        {
+          "id": "cpp-u11-l1",
+          "titulo": "Plantillas, punteros y referencias",
+          "descripcion": "Copias frente a referencias, sobrecarga con plantillas, aritmética de punteros, const y *this.",
+          "objetivos": [
+            "Saber cuándo hay copia y cuándo referencia",
+            "Leer declaraciones con const y punteros",
+            "Escribir plantillas de función genéricas"
+          ],
+          "preguntas": [
+            "cpp-u11-01",
+            "cpp-u11-02",
+            "cpp-u11-03",
+            "cpp-u11-04",
+            "cpp-u11-05",
+            "cpp-u11-06",
+            "cpp-u11-07",
+            "cpp-u11-08",
+            "cpp-u11-09",
+            "cpp-u11-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u12",
+      "titulo": "Unidad 12",
+      "subtitulo": "STL y polimorfismo",
+      "lecciones": [
+        {
+          "id": "cpp-u12-l1",
+          "titulo": "STL y polimorfismo",
+          "descripcion": "map y set, enlace estático y dinámico, destructor virtual, comparadores e invalidación de iteradores.",
+          "objetivos": [
+            "Evitar inserciones ocultas con operator[]",
+            "Predecir qué método se llama",
+            "Guardar objetos polimórficos en contenedores"
+          ],
+          "preguntas": [
+            "cpp-u12-01",
+            "cpp-u12-02",
+            "cpp-u12-03",
+            "cpp-u12-04",
+            "cpp-u12-05",
+            "cpp-u12-06",
+            "cpp-u12-07",
+            "cpp-u12-08",
+            "cpp-u12-09",
+            "cpp-u12-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u13",
+      "titulo": "Unidad 13",
+      "subtitulo": "Mantener código ajeno",
+      "lecciones": [
+        {
+          "id": "cpp-u13-l1",
+          "titulo": "Fallos típicos al mantener código",
+          "descripcion": "Referencias colgantes, división entera, slicing, size_t, copia profunda, explicit y comparación de double.",
+          "objetivos": [
+            "Detectar los fallos clásicos al revisar código",
+            "Arreglarlos con RAII y buenas firmas",
+            "Comparar decimales con margen"
+          ],
+          "preguntas": [
+            "cpp-u13-01",
+            "cpp-u13-02",
+            "cpp-u13-03",
+            "cpp-u13-04",
+            "cpp-u13-05",
+            "cpp-u13-06",
+            "cpp-u13-07",
+            "cpp-u13-08",
+            "cpp-u13-09",
+            "cpp-u13-10"
+          ]
+        }
+      ]
     }
   ],
   "preguntas": [
@@ -2618,6 +2705,705 @@
         "clases-abstractas",
         "interfaces",
         "override"
+      ]
+    },
+    {
+      "id": "cpp-u11-01",
+      "curso": "cpp",
+      "unidad": "Unidad 11 · Plantillas, punteros y referencias",
+      "nivel": 11,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  std::vector<int> v{1, 2, 3};\n  for (auto x : v) x *= 2;\n  for (auto& y : v) y += 1;\n  for (int z : v) std::cout << z << ' ';\n}",
+      "opciones": [
+        "2 3 4",
+        "4 6 8",
+        "3 5 7",
+        "1 2 3"
+      ],
+      "respuesta": 0,
+      "explicacion": "auto x copia cada elemento: multiplicar la copia no cambia el vector. auto& y es una referencia al elemento real, así que el += 1 sí se queda. Es uno de los fallos más comunes al mantener bucles.",
+      "dificultad": 2,
+      "temas": [
+        "referencias",
+        "range-for"
+      ]
+    },
+    {
+      "id": "cpp-u11-02",
+      "curso": "cpp",
+      "unidad": "Unidad 11 · Plantillas, punteros y referencias",
+      "nivel": 11,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "template <typename T>\nstd::string f(T) { return \"plantilla\"; }\n\nstd::string f(int) { return \"int\"; }\n\nint main() {\n  std::cout << f(1) << ' ' << f(1.0) << ' ' << f<>(1);\n}",
+      "opciones": [
+        "int plantilla plantilla",
+        "int plantilla int",
+        "plantilla plantilla plantilla",
+        "int int int"
+      ],
+      "respuesta": 0,
+      "explicacion": "Si una función normal encaja exactamente, gana a la plantilla: f(1) llama a f(int). Con 1.0 solo encaja la plantilla (T = double). f<>(1) fuerza a usar la plantilla aunque haya una función normal.",
+      "dificultad": 3,
+      "temas": [
+        "plantillas",
+        "sobrecarga"
+      ]
+    },
+    {
+      "id": "cpp-u11-03",
+      "curso": "cpp",
+      "unidad": "Unidad 11 · Plantillas, punteros y referencias",
+      "nivel": 11,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  int a[] = {10, 20, 30};\n  int* p = a;\n  p += 2;\n  std::cout << *p << ' ' << p - a << ' ' << *(p - 1);\n}",
+      "opciones": [
+        "30 2 20",
+        "30 8 20",
+        "12 2 20",
+        "30 2 10"
+      ],
+      "respuesta": 0,
+      "explicacion": "La aritmética de punteros cuenta en ELEMENTOS, no en bytes: p += 2 apunta a a[2] (30), la resta de punteros da 2 elementos y *(p - 1) es a[1] (20).",
+      "dificultad": 2,
+      "temas": [
+        "punteros",
+        "aritmetica"
+      ]
+    },
+    {
+      "id": "cpp-u11-04",
+      "curso": "cpp",
+      "unidad": "Unidad 11 · Plantillas, punteros y referencias",
+      "nivel": 11,
+      "tipo": "concepto",
+      "enunciado": "¿Qué permite y qué prohíbe const int* p?",
+      "codigo": null,
+      "opciones": [
+        "Puedes cambiar a dónde apunta p, pero no modificar *p",
+        "Puedes modificar *p, pero p siempre apunta al mismo sitio",
+        "No puedes cambiar ni p ni *p",
+        "Solo puede apuntar a variables declaradas const"
+      ],
+      "respuesta": 0,
+      "explicacion": "Se lee de derecha a izquierda: p es un puntero a int constante. El dato es de solo lectura a través de p, pero p puede reasignarse. int* const p es lo contrario (puntero fijo) y const int* const p fija ambos.",
+      "dificultad": 2,
+      "temas": [
+        "const",
+        "punteros"
+      ]
+    },
+    {
+      "id": "cpp-u11-05",
+      "curso": "cpp",
+      "unidad": "Unidad 11 · Plantillas, punteros y referencias",
+      "nivel": 11,
+      "tipo": "completa-codigo",
+      "enunciado": "La función solo lee el vector, que puede ser enorme. Completa la firma para no copiarlo y no permitir cambios.",
+      "codigo": "void imprime(____ std::vector<int>& v);",
+      "opciones": [
+        "const",
+        "static",
+        "mutable",
+        "volatile"
+      ],
+      "respuesta": 0,
+      "explicacion": "Pasar por const T& evita la copia y garantiza (y documenta) que la función no modifica el argumento. Además permite pasar temporales, que no se pueden ligar a una referencia no const.",
+      "dificultad": 1,
+      "temas": [
+        "const",
+        "referencias"
+      ]
+    },
+    {
+      "id": "cpp-u11-06",
+      "curso": "cpp",
+      "unidad": "Unidad 11 · Plantillas, punteros y referencias",
+      "nivel": 11,
+      "tipo": "rellena-hueco",
+      "enunciado": "Completa el return para poder encadenar llamadas: c.incrementa().incrementa();",
+      "codigo": "class Contador {\n  int n = 0;\npublic:\n  Contador& incrementa() {\n    ++n;\n    return ____;\n  }\n};",
+      "respuesta": [
+        "*this"
+      ],
+      "explicacion": "this es un puntero al objeto actual; *this es el propio objeto. Devolverlo por referencia (Contador&) permite encadenar sin copias, como hace operator<< con los streams.",
+      "dificultad": 2,
+      "temas": [
+        "this",
+        "referencias"
+      ]
+    },
+    {
+      "id": "cpp-u11-07",
+      "curso": "cpp",
+      "unidad": "Unidad 11 · Plantillas, punteros y referencias",
+      "nivel": 11,
+      "tipo": "verdadero-falso",
+      "enunciado": "Tras int& r = a; la instrucción r = b; hace que r pase a referirse a b.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. Una referencia se liga para siempre al inicializarse. r = b copia el VALOR de b en a. Si necesitas cambiar a qué apunta, usa un puntero (o std::reference_wrapper).",
+      "dificultad": 2,
+      "temas": [
+        "referencias"
+      ]
+    },
+    {
+      "id": "cpp-u11-08",
+      "curso": "cpp",
+      "unidad": "Unidad 11 · Plantillas, punteros y referencias",
+      "nivel": 11,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada tipo de parámetro con cuándo usarlo.",
+      "codigo": null,
+      "pares": [
+        [
+          "const T&",
+          "Leer un objeto grande sin copiarlo"
+        ],
+        [
+          "T&",
+          "Modificar el argumento del que llama"
+        ],
+        [
+          "T&&",
+          "Aprovechar un temporal y mover sus recursos"
+        ],
+        [
+          "T*",
+          "Argumento opcional que puede ser nullptr"
+        ]
+      ],
+      "explicacion": "Son las convenciones habituales: const T& para entrada, T& para entrada/salida, T&& para robar recursos de temporales (movimiento) y puntero cuando \"no hay objeto\" es un valor válido.",
+      "dificultad": 2,
+      "temas": [
+        "referencias",
+        "punteros",
+        "movimiento"
+      ]
+    },
+    {
+      "id": "cpp-u11-09",
+      "curso": "cpp",
+      "unidad": "Unidad 11 · Plantillas, punteros y referencias",
+      "nivel": 11,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas de una plantilla que intercambia dos valores moviendo en vez de copiar.",
+      "codigo": null,
+      "lineas": [
+        "template <typename T>",
+        "void intercambia(T& a, T& b) {",
+        "  T tmp = std::move(a);",
+        "  a = std::move(b);",
+        "  b = std::move(tmp);",
+        "}"
+      ],
+      "explicacion": "Primero se guarda a en tmp (moviéndolo), luego a recibe b y por último b recibe lo que había en tmp. Con std::move, un std::string o un vector se intercambian sin copiar su contenido. Es lo que hace std::swap.",
+      "dificultad": 2,
+      "temas": [
+        "plantillas",
+        "movimiento"
+      ]
+    },
+    {
+      "id": "cpp-u11-10",
+      "curso": "cpp",
+      "unidad": "Unidad 11 · Plantillas, punteros y referencias",
+      "nivel": 11,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe una plantilla de función maximo(a, b) que reciba dos const T& y devuelva el mayor (usando solo el operador <).",
+      "codigo": null,
+      "solucion": "template <typename T>\nconst T& maximo(const T& a, const T& b) {\n  return a < b ? b : a;\n}",
+      "comprobacion": [
+        {
+          "regex": "template\\s*<\\s*(typename|class)\\s+T\\s*>",
+          "mensaje": "Empieza con template <typename T>"
+        },
+        {
+          "regex": "maximo\\s*\\(\\s*const\\s+T\\s*&\\s*a\\s*,\\s*const\\s+T\\s*&\\s*b\\s*\\)",
+          "mensaje": "Recibe (const T& a, const T& b)"
+        },
+        {
+          "regex": "a\\s*<\\s*b|b\\s*<\\s*a",
+          "mensaje": "Compara solo con <"
+        },
+        {
+          "regex": "return",
+          "mensaje": "Devuelve el mayor"
+        }
+      ],
+      "explicacion": "Pedir solo operator< hace que la plantilla funcione con cualquier tipo ordenable (int, string, tus clases). Si son iguales devuelve a, igual que std::max.",
+      "dificultad": 2,
+      "temas": [
+        "plantillas"
+      ]
+    },
+    {
+      "id": "cpp-u12-01",
+      "curso": "cpp",
+      "unidad": "Unidad 12 · STL y polimorfismo",
+      "nivel": 12,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  std::map<std::string, int> m{{\"b\", 2}, {\"a\", 1}};\n  std::cout << m[\"c\"] << ' ' << m.size() << ' ';\n  for (const auto& [k, v] : m) std::cout << k;\n}",
+      "opciones": [
+        "0 3 abc",
+        "0 2 ab",
+        "0 3 bac",
+        "Error: la clave c no existe"
+      ],
+      "respuesta": 0,
+      "explicacion": "operator[] de map INSERTA la clave con valor por defecto (0) si no existe, por eso el tamaño pasa a 3. map recorre las claves ordenadas. Para consultar sin insertar usa find, count o contains (C++20).",
+      "dificultad": 3,
+      "temas": [
+        "map",
+        "operator[]"
+      ]
+    },
+    {
+      "id": "cpp-u12-02",
+      "curso": "cpp",
+      "unidad": "Unidad 12 · STL y polimorfismo",
+      "nivel": 12,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "struct Base {\n  virtual std::string a() const { return \"Ba\"; }\n  std::string b() const { return \"Bb\"; }\n  virtual ~Base() = default;\n};\nstruct Der : Base {\n  std::string a() const override { return \"Da\"; }\n  std::string b() const { return \"Db\"; }\n};\nint main() {\n  Der d;\n  const Base& r = d;\n  std::cout << r.a() << ' ' << r.b();\n}",
+      "opciones": [
+        "Da Bb",
+        "Da Db",
+        "Ba Bb",
+        "Ba Db"
+      ],
+      "respuesta": 0,
+      "explicacion": "Con una referencia a la base, solo los métodos virtual se resuelven según el objeto real (enlace dinámico): a() da Da. b() no es virtual, así que se elige por el tipo de la referencia (enlace estático): Bb.",
+      "dificultad": 2,
+      "temas": [
+        "polimorfismo",
+        "virtual"
+      ]
+    },
+    {
+      "id": "cpp-u12-03",
+      "curso": "cpp",
+      "unidad": "Unidad 12 · STL y polimorfismo",
+      "nivel": 12,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  std::set<int> s{3, 1, 3, 2};\n  std::cout << s.size() << ' ' << *s.begin() << ' ' << *s.rbegin();\n}",
+      "opciones": [
+        "3 1 3",
+        "4 3 2",
+        "4 1 3",
+        "3 3 2"
+      ],
+      "respuesta": 0,
+      "explicacion": "set no guarda repetidos y mantiene los elementos ordenados: {1, 2, 3}. begin() apunta al menor y rbegin() al mayor.",
+      "dificultad": 1,
+      "temas": [
+        "set"
+      ]
+    },
+    {
+      "id": "cpp-u12-04",
+      "curso": "cpp",
+      "unidad": "Unidad 12 · STL y polimorfismo",
+      "nivel": 12,
+      "tipo": "concepto",
+      "enunciado": "Borras con delete un Derivada* guardado en un Base*. ¿Por qué Base debe tener destructor virtual?",
+      "codigo": null,
+      "opciones": [
+        "Para que se llame también al destructor de Derivada y no se pierdan sus recursos",
+        "Para que el objeto se pueda copiar",
+        "Porque sin él no compila la herencia pública",
+        "Para que delete sea más rápido"
+      ],
+      "respuesta": 0,
+      "explicacion": "Sin destructor virtual, delete sobre un Base* solo ejecuta ~Base (comportamiento indefinido): los recursos de Derivada no se liberan. Regla: toda clase pensada para usarse polimórficamente lleva virtual ~Base() = default.",
+      "dificultad": 2,
+      "temas": [
+        "destructor-virtual",
+        "polimorfismo"
+      ]
+    },
+    {
+      "id": "cpp-u12-05",
+      "curso": "cpp",
+      "unidad": "Unidad 12 · STL y polimorfismo",
+      "nivel": 12,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa para ordenar el vector de mayor a menor.",
+      "codigo": "std::sort(v.begin(), v.end(), ____);",
+      "opciones": [
+        "std::greater<int>()",
+        "std::less<int>()",
+        "std::greater<int>",
+        ">"
+      ],
+      "respuesta": 0,
+      "explicacion": "sort recibe un OBJETO comparador: std::greater<int>() (con paréntesis, es una instancia) ordena descendente. less es el orden por defecto, std::greater<int> sin () es un tipo y no compila, y > suelto no es una expresión.",
+      "dificultad": 2,
+      "temas": [
+        "sort",
+        "comparador"
+      ]
+    },
+    {
+      "id": "cpp-u12-06",
+      "curso": "cpp",
+      "unidad": "Unidad 12 · STL y polimorfismo",
+      "nivel": 12,
+      "tipo": "rellena-hueco",
+      "enunciado": "Completa el bucle clásico con iteradores.",
+      "codigo": "for (auto it = m.____(); it != m.end(); ++it)\n  std::cout << it->first;",
+      "respuesta": [
+        "begin",
+        "cbegin"
+      ],
+      "explicacion": "begin() devuelve un iterador al primer elemento y end() uno que apunta PASADO el último (no se desreferencia). cbegin/cend dan iteradores de solo lectura.",
+      "dificultad": 1,
+      "temas": [
+        "iteradores"
+      ]
+    },
+    {
+      "id": "cpp-u12-07",
+      "curso": "cpp",
+      "unidad": "Unidad 12 · STL y polimorfismo",
+      "nivel": 12,
+      "tipo": "verdadero-falso",
+      "enunciado": "Un push_back en un std::vector puede invalidar todos los iteradores, punteros y referencias a sus elementos.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. Si size() supera capacity(), el vector reserva memoria nueva y mueve los elementos: todo lo que apuntaba a la memoria vieja queda colgando. Si sabes el tamaño, llama antes a reserve().",
+      "dificultad": 2,
+      "temas": [
+        "vector",
+        "invalidacion"
+      ]
+    },
+    {
+      "id": "cpp-u12-08",
+      "curso": "cpp",
+      "unidad": "Unidad 12 · STL y polimorfismo",
+      "nivel": 12,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada contenedor con su característica principal.",
+      "codigo": null,
+      "pares": [
+        [
+          "std::vector",
+          "Memoria contigua y acceso por índice en O(1)"
+        ],
+        [
+          "std::list",
+          "Insertar en medio en O(1) con un iterador"
+        ],
+        [
+          "std::map",
+          "Claves ordenadas, búsqueda en O(log n)"
+        ],
+        [
+          "std::unordered_map",
+          "Tabla hash, búsqueda media en O(1)"
+        ]
+      ],
+      "explicacion": "vector es la opción por defecto. list solo compensa si insertas o borras mucho en medio. map mantiene el orden de las claves y unordered_map es más rápido de media pero sin orden.",
+      "dificultad": 2,
+      "temas": [
+        "contenedores",
+        "stl"
+      ]
+    },
+    {
+      "id": "cpp-u12-09",
+      "curso": "cpp",
+      "unidad": "Unidad 12 · STL y polimorfismo",
+      "nivel": 12,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas para guardar figuras de distinto tipo y que imprima 3.14 4.",
+      "codigo": null,
+      "lineas": [
+        "std::vector<std::unique_ptr<Figura>> v;",
+        "v.push_back(std::make_unique<Circulo>(1.0));",
+        "v.push_back(std::make_unique<Cuadrado>(2.0));",
+        "for (const auto& f : v) std::cout << f->area() << ' ';"
+      ],
+      "explicacion": "Un contenedor polimórfico guarda punteros (aquí unique_ptr, que libera solo) a la base. El orden de los push_back decide el orden de salida y el bucle llama a area() virtual de cada figura.",
+      "dificultad": 2,
+      "temas": [
+        "polimorfismo",
+        "unique_ptr",
+        "vector"
+      ]
+    },
+    {
+      "id": "cpp-u12-10",
+      "curso": "cpp",
+      "unidad": "Unidad 12 · STL y polimorfismo",
+      "nivel": 12,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe std::map<std::string, int> cuenta(const std::vector<std::string>& v) que cuente cuántas veces aparece cada palabra.",
+      "codigo": null,
+      "solucion": "std::map<std::string, int> cuenta(const std::vector<std::string>& v) {\n  std::map<std::string, int> m;\n  for (const auto& s : v) {\n    ++m[s];\n  }\n  return m;\n}",
+      "comprobacion": [
+        {
+          "regex": "std::map\\s*<\\s*std::string\\s*,\\s*int\\s*>\\s+cuenta\\s*\\(\\s*const\\s+std::vector\\s*<\\s*std::string\\s*>\\s*&\\s*v\\s*\\)",
+          "mensaje": "Respeta la firma pedida"
+        },
+        {
+          "regex": "for\\s*\\(",
+          "mensaje": "Recorre el vector con un for"
+        },
+        {
+          "regex": "\\+\\+\\s*\\w+\\s*\\[|\\[\\s*\\w+\\s*\\]\\s*(\\+\\+|\\+=\\s*1)",
+          "mensaje": "Suma 1 con ++m[s] o m[s] += 1"
+        },
+        {
+          "regex": "return",
+          "mensaje": "Devuelve el mapa"
+        }
+      ],
+      "explicacion": "Aquí operator[] es justo lo que quieres: si la palabra no está la inserta con 0 y el ++ la deja en 1. El map sale ordenado alfabéticamente.",
+      "dificultad": 2,
+      "temas": [
+        "map",
+        "contar"
+      ]
+    },
+    {
+      "id": "cpp-u13-01",
+      "curso": "cpp",
+      "unidad": "Unidad 13 · Mantener código ajeno",
+      "nivel": 13,
+      "tipo": "concepto",
+      "enunciado": "Revisando código encuentras: int& doble(int x) { int r = 2 * x; return r; }. ¿Cuál es el problema?",
+      "codigo": null,
+      "opciones": [
+        "Devuelve una referencia a una variable local que deja de existir al salir (referencia colgante)",
+        "No compila porque x no es una referencia",
+        "Hace una copia innecesaria de r",
+        "Ninguno, es correcto"
+      ],
+      "respuesta": 0,
+      "explicacion": "r vive en la pila de doble y se destruye al volver, así que la referencia apunta a memoria inválida: usarla es comportamiento indefinido. La solución es devolver por valor (int doble(int x)), que además no cuesta nada gracias a la elisión de copias.",
+      "dificultad": 2,
+      "temas": [
+        "referencias",
+        "bugs"
+      ]
+    },
+    {
+      "id": "cpp-u13-02",
+      "curso": "cpp",
+      "unidad": "Unidad 13 · Mantener código ajeno",
+      "nivel": 13,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  int a = 7, b = 2;\n  double r = a / b;\n  std::cout << r << ' ' << static_cast<double>(a) / b;\n}",
+      "opciones": [
+        "3 3.5",
+        "3.5 3.5",
+        "3 3",
+        "3.0 3.5"
+      ],
+      "respuesta": 0,
+      "explicacion": "a / b con dos int es división ENTERA (3) y luego se convierte a double: 3. Para dividir con decimales, al menos un operando debe ser double antes de dividir, por eso static_cast<double>(a) / b da 3.5.",
+      "dificultad": 2,
+      "temas": [
+        "conversiones",
+        "bugs"
+      ]
+    },
+    {
+      "id": "cpp-u13-03",
+      "curso": "cpp",
+      "unidad": "Unidad 13 · Mantener código ajeno",
+      "nivel": 13,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "struct A {\n  virtual std::string n() const { return \"A\"; }\n  virtual ~A() = default;\n};\nstruct B : A {\n  std::string n() const override { return \"B\"; }\n};\nvoid por_valor(A a) { std::cout << a.n(); }\nvoid por_ref(const A& a) { std::cout << a.n(); }\nint main() {\n  B b;\n  por_valor(b);\n  por_ref(b);\n}",
+      "opciones": [
+        "AB",
+        "BB",
+        "AA",
+        "BA"
+      ],
+      "respuesta": 0,
+      "explicacion": "Pasar un B por valor a un parámetro A copia solo la parte A (object slicing): el objeto dentro de por_valor ES un A. Por referencia no hay copia y el virtual llega a B. Por eso los objetos polimórficos se pasan por referencia o puntero.",
+      "dificultad": 3,
+      "temas": [
+        "slicing",
+        "polimorfismo"
+      ]
+    },
+    {
+      "id": "cpp-u13-04",
+      "curso": "cpp",
+      "unidad": "Unidad 13 · Mantener código ajeno",
+      "nivel": 13,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla (en un sistema de 64 bits)?",
+      "codigo": "int main() {\n  std::vector<int> v;\n  std::cout << v.size() - 1;\n}",
+      "opciones": [
+        "18446744073709551615",
+        "-1",
+        "0",
+        "Error de compilación"
+      ],
+      "respuesta": 0,
+      "explicacion": "size() devuelve size_t, que no tiene signo: 0 - 1 da la vuelta al valor máximo (2⁶⁴ − 1). Por eso for (size_t i = 0; i < v.size() - 1; ++i) con un vector vacío recorre memoria que no existe. Escribe i + 1 < v.size().",
+      "dificultad": 3,
+      "temas": [
+        "size_t",
+        "bugs"
+      ]
+    },
+    {
+      "id": "cpp-u13-05",
+      "curso": "cpp",
+      "unidad": "Unidad 13 · Mantener código ajeno",
+      "nivel": 13,
+      "tipo": "completa-codigo",
+      "enunciado": "Constructor de copia que hace una copia PROFUNDA del array dinámico. Completa el destino de std::copy.",
+      "codigo": "class Buffer {\n  std::size_t n;\n  int* datos;\npublic:\n  Buffer(const Buffer& o) : n(o.n), datos(new int[o.n]) {\n    std::copy(o.datos, o.datos + n, ____);\n  }\n};",
+      "opciones": [
+        "datos",
+        "o.datos",
+        "this",
+        "&n"
+      ],
+      "respuesta": 0,
+      "explicacion": "Se reserva memoria propia (new int[o.n]) y se copian ahí los elementos del otro objeto: el destino es datos, el array recién creado. Si solo copiaras el puntero, los dos objetos liberarían la misma memoria (doble delete).",
+      "dificultad": 3,
+      "temas": [
+        "regla-de-tres",
+        "copia-profunda"
+      ]
+    },
+    {
+      "id": "cpp-u13-06",
+      "curso": "cpp",
+      "unidad": "Unidad 13 · Mantener código ajeno",
+      "nivel": 13,
+      "tipo": "rellena-hueco",
+      "enunciado": "Evita que un double se convierta solo en Metros (por ejemplo en Metros m = 3.0;).",
+      "codigo": "struct Metros {\n  ____ Metros(double v) : valor(v) {}\n  double valor;\n};",
+      "respuesta": [
+        "explicit"
+      ],
+      "explicacion": "Un constructor de un argumento sirve también de conversión implícita, lo que provoca llamadas a funciones con tipos equivocados sin que nadie se entere. explicit obliga a escribir Metros{3.0} o Metros(3.0).",
+      "dificultad": 2,
+      "temas": [
+        "explicit",
+        "conversiones"
+      ]
+    },
+    {
+      "id": "cpp-u13-07",
+      "curso": "cpp",
+      "unidad": "Unidad 13 · Mantener código ajeno",
+      "nivel": 13,
+      "tipo": "verdadero-falso",
+      "enunciado": "Hacer delete sobre un puntero que vale nullptr rompe el programa.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. delete nullptr (y delete[] nullptr) no hace nada, así que no hace falta comprobar antes con if (p). Lo peligroso es borrar dos veces el mismo puntero no nulo; por eso se le asigna nullptr tras borrarlo, o mejor se usa unique_ptr.",
+      "dificultad": 2,
+      "temas": [
+        "delete",
+        "nullptr"
+      ]
+    },
+    {
+      "id": "cpp-u13-08",
+      "curso": "cpp",
+      "unidad": "Unidad 13 · Mantener código ajeno",
+      "nivel": 13,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada fallo típico con su arreglo.",
+      "codigo": null,
+      "pares": [
+        [
+          "new sin su delete (fuga de memoria)",
+          "Usar std::unique_ptr o std::make_unique"
+        ],
+        [
+          "Devolver una referencia a una variable local",
+          "Devolver por valor"
+        ],
+        [
+          "Comparar dos double con ==",
+          "Comparar con un margen: std::abs(a - b) < eps"
+        ],
+        [
+          "Clase base polimórfica sin destructor virtual",
+          "Añadir virtual ~Base() = default"
+        ]
+      ],
+      "explicacion": "Son los cuatro fallos más frecuentes al heredar código C++. Casi todos se evitan con RAII (punteros inteligentes) y con las reglas de diseño de clases polimórficas.",
+      "dificultad": 2,
+      "temas": [
+        "bugs",
+        "mantenimiento"
+      ]
+    },
+    {
+      "id": "cpp-u13-09",
+      "curso": "cpp",
+      "unidad": "Unidad 13 · Mantener código ajeno",
+      "nivel": 13,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas para que suma() incremente el contador protegido por un mutex con RAII.",
+      "codigo": null,
+      "lineas": [
+        "std::mutex m;",
+        "int contador = 0;",
+        "void suma() {",
+        "  std::lock_guard<std::mutex> lock(m);",
+        "  ++contador;",
+        "}"
+      ],
+      "explicacion": "Las variables compartidas se declaran antes de la función. Dentro, el lock_guard bloquea el mutex al construirse y lo libera al destruirse al final del bloque, aunque salte una excepción: no hace falta unlock().",
+      "dificultad": 2,
+      "temas": [
+        "mutex",
+        "raii"
+      ]
+    },
+    {
+      "id": "cpp-u13-10",
+      "curso": "cpp",
+      "unidad": "Unidad 13 · Mantener código ajeno",
+      "nivel": 13,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe bool casi_igual(double a, double b) que devuelva true si |a − b| < 1e-9.",
+      "codigo": null,
+      "solucion": "bool casi_igual(double a, double b) {\n  return std::abs(a - b) < 1e-9;\n}",
+      "comprobacion": [
+        {
+          "regex": "bool\\s+casi_igual\\s*\\(\\s*double\\s+a\\s*,\\s*double\\s+b\\s*\\)",
+          "mensaje": "Respeta la firma bool casi_igual(double a, double b)"
+        },
+        {
+          "regex": "(std::)?(abs|fabs)\\s*\\(",
+          "mensaje": "Usa std::abs (o std::fabs) de la diferencia"
+        },
+        {
+          "regex": "<\\s*1e-9|<\\s*0\\.000000001|1e-9\\s*>",
+          "mensaje": "Compara con el margen 1e-9"
+        },
+        {
+          "regex": "return",
+          "mensaje": "Devuelve el resultado"
+        }
+      ],
+      "explicacion": "0.1 + 0.2 no es exactamente 0.3 en binario, así que == da false. Comparar la diferencia con un margen pequeño (epsilon) es la forma correcta de comparar decimales.",
+      "dificultad": 2,
+      "temas": [
+        "double",
+        "bugs"
       ]
     }
   ]

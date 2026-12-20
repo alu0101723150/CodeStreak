@@ -36,6 +36,8 @@ const Iconos = (() => {
 
     /* ----- Interfaz (línea) ----- */
     volver: linea('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+    descargar: linea('<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>'),
+    subir: linea('<path d="M12 15V3M7 8l5-5 5 5M4 20h16"/>'),
     atras: linea('<path d="M15 18l-6-6 6-6"/>'),
     cerrar: linea('<path d="M18 6 6 18M6 6l12 12"/>'),
     flecha: linea('<path d="M9 18l6-6-6-6"/>'),
@@ -77,5 +79,14 @@ const Iconos = (() => {
     </svg>`;
   }
 
-  return { ...I, hexagono };
+  /* Logo oficial: monograma CS cuadriculado (C azul, S morado y llama encima).
+   * Los degradados #gLogoC y #gLogoS están definidos una sola vez en index.html. */
+  const logo = (clase = 'monograma') =>
+    `<svg class="${clase}" viewBox="1200 390 620 570" aria-hidden="true" focusable="false">
+      <path fill="url(#gLogoC)" d="M1218 545 1290 475H1550L1468 557H1345L1305 600V768L1345 806H1530L1448 890H1295L1218 815Z"/>
+      <path fill="url(#gLogoS)" d="M1470 612 1537 545H1800V575L1752 625H1555V700H1727L1802 775V870L1727 945H1455L1537 862H1717V785H1540L1470 715Z"/>
+      <path fill="url(#gLogoS)" d="M1642 529 1757 405 1750 462 1757 512 1788 478 1802 529H1722V502L1695 529Z"/>
+    </svg>`;
+
+  return { ...I, hexagono, logo };
 })();

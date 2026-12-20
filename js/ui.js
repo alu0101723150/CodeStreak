@@ -23,7 +23,7 @@ const UI = (() => {
   function logo() {
     return `
       <a class="logo" href="#/inicio" aria-label="CodeStreak, inicio">
-        <span class="logo__marca" aria-hidden="true">${Iconos.codigo}</span>
+        <span class="logo__marca" aria-hidden="true">${Iconos.logo()}</span>
         <span class="logo__txt">Code<span>Streak</span></span>
       </a>`;
   }
@@ -76,10 +76,11 @@ const UI = (() => {
     return (partes[0][0] + (partes[1]?.[0] || '')).toUpperCase();
   }
   function avatar(tam = 'm', datos = Ajustes.todos) {
-    const a = datos.avatar || { tipo: 'color', valor: 0 };
+    const a = datos.avatar || { tipo: 'logo' };
     if (a.tipo === 'foto' && a.datos) {
       return `<span class="avatar avatar--${tam}"><img src="${esc(a.datos)}" alt=""></span>`;
     }
+    if (a.tipo !== 'color') return `<span class="avatar avatar--logo avatar--${tam}">${Iconos.logo()}</span>`;
     const [c1, c2] = AVATARES[a.valor % AVATARES.length];
     return `<span class="avatar avatar--${tam}" style="--a1:${c1};--a2:${c2}"><span class="avatar__txt">${esc(iniciales(datos.nombre))}</span></span>`;
   }

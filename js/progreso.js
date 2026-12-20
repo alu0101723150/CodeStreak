@@ -2,8 +2,10 @@
  * estadísticas por pregunta y por tema, exámenes y guardado en localStorage.
  *
  * Todo el estado del usuario vive en un único objeto guardado bajo CLAVE.
- * La versión 2 (Fase 3) amplía la 1 sin perder nada: al cargar un progreso
+ * Cada versión amplía la anterior sin perder nada: al cargar un progreso
  * antiguo se migra solo (ver migrar()).
+ *   v2 (Fase 3): protector, calendario, estadísticas por pregunta, exámenes, logros.
+ *   v3 (Fase 4): historial de fallos con aciertos seguidos para «Repasar falladas».
  */
 const Progreso = (() => {
   const CLAVE = 'codestreak:progreso:v1';   // se mantiene la clave para no perder el progreso de las Fases 1-2
@@ -11,8 +13,12 @@ const Progreso = (() => {
   const XP = {
     porAcierto: 10,
     bonusPerfecta: 10,
-    factorRepaso: 0.5     // repetir lección, repaso y repaso por tema suman la mitad
+    factorRepaso: 0.5     // repetir lección, repaso, repaso por tema y falladas suman la mitad
   };
+  /* Repasar falladas: una fallada sale de la lista al acertarla 1 vez si solo la
+   * fallaste una vez, o 2 veces seguidas si la has fallado 2 o más (el primer
+   * acierto solo le baja la prioridad). */
+  const FALLADAS = { porSesion: 10, aciertosParaSalir: veces => (veces >= 2 ? 2 : 1), vidaMediaDias: 5 };
   const PROTECTOR = {
     inicial: 1,           // protectores con los que se empieza
     maximo: 2,            // como mucho se guardan 2
@@ -25,7 +31,7 @@ const Progreso = (() => {
 
   function nuevoEstado() {
     return {
-      version: 2,
+      version: 3,
       creado: claveDia(),
       xpTotal: 0,
       racha: { actual: 0, mejor: 0, ultimoDia: null },
@@ -35,7 +41,7 @@ const Progreso = (() => {
       cursos: {},           // cursoId -> { lecciones: { leccionId -> registro } }
       preguntas: {},        // preguntaId -> { v: veces, a: aciertos, u: 1|0 (última bien), d: día }
       totales: { respondidas: 0, aciertos: 0 },
-      fallos: {},           // preguntaId -> { veces, ultimoDia } (compatibilidad Fase 1-2)
+      fallos: {},           // preguntaId -> { veces, ultimoDia, ultimaVez (ms), seguidas (aciertos desde el último fallo) }
       examenes: [],         // { dia, hora, aciertos, total, nota, segundos, limite, unidades }
       logros: {}            // logroId -> día en que se consiguió
     };
@@ -77,6 +83,17 @@ const Progreso = (() => {
       }
       e.creado = [...(e.diasActivos || [])].sort()[0] || base.creado;
       e.version = 2;
+    }
+    if (e.version < 3) {
+      // Fase 4: cada fallo guarda cuántas veces seguidas se ha acertado desde
+      // entonces. Si la última respuesta conocida fue un acierto, cuenta como 1.
+      e.fallos = e.fallos || {};
+      for (const [id, f] of Object.entries(e.fallos)) {
+        f.veces = f.veces || 1;
+        f.seguidas = e.preguntas?.[id]?.u ? 1 : 0;
+        f.ultimaVez = f.ultimaVez || (f.ultimoDia ? deClave(f.ultimoDia).getTime() + 12 * 36e5 : Date.now());
+      }
+      e.version = 3;
     }
     return e;
   }
@@ -247,6 +264,29 @@ const Progreso = (() => {
     return candidatas.sort((a, b) => a.prioridad - b.prioridad).slice(0, n).map(x => x.p);
   }
 
+  /* ---------- Repasar falladas ----------
+   * Prioridad = veces que la has fallado + hasta 3 puntos por lo reciente del
+   * último fallo (se reduce a la mitad cada 5 días) − 1,5 por cada acierto seguido. */
+  const pendiente = f => (f.seguidas || 0) < FALLADAS.aciertosParaSalir(f.veces);
+  function prioridadFallo(f, ahora = Date.now()) {
+    const dias = Math.max(0, (ahora - (f.ultimaVez || ahora)) / 864e5);
+    return f.veces + 3 * Math.pow(0.5, dias / FALLADAS.vidaMediaDias) - 1.5 * (f.seguidas || 0);
+  }
+  /* Falladas pendientes de un curso, de mayor a menor prioridad. */
+  function falladasPendientes(curso) {
+    const ahora = Date.now();
+    const lista = [];
+    for (const l of curso.lecciones) {
+      for (const p of l.preguntas) {
+        const f = estado.fallos[p.id];
+        if (f && pendiente(f)) lista.push({ p, f, prioridad: prioridadFallo(f, ahora) });
+      }
+    }
+    return lista.sort((a, b) => b.prioridad - a.prioridad);
+  }
+  const preguntasFalladas = (curso, n = FALLADAS.porSesion) => falladasPendientes(curso).slice(0, n).map(x => x.p);
+  const numFalladas = curso => falladasPendientes(curso).length;
+
   /* ---------- Registro de una sesión ----------
    * tipo: 'leccion' | 'repaso' | 'tema' | 'examen'
    * resultados: [{ id, acierto }] de cada pregunta (para estadísticas por tema). */
@@ -278,14 +318,18 @@ const Progreso = (() => {
     let xp = aciertos * XP.porAcierto + (perfecta && tipo !== 'examen' ? XP.bonusPerfecta : 0);
     if (esRepaso) xp = Math.round(xp * XP.factorRepaso);
 
-    // Estadísticas por pregunta
+    // Estadísticas por pregunta e historial de fallos
+    let falladasSuperadas = 0;
     for (const { id, acierto } of resultados) {
       const s = estado.preguntas[id] || { v: 0, a: 0, u: 0 };
       s.v += 1; s.a += acierto ? 1 : 0; s.u = acierto ? 1 : 0; s.d = hoy;
       estado.preguntas[id] = s;
+      const f = estado.fallos[id];
       if (!acierto) {
-        const f = estado.fallos[id] || { veces: 0 };
-        estado.fallos[id] = { veces: f.veces + 1, ultimoDia: hoy };
+        estado.fallos[id] = { veces: (f?.veces || 0) + 1, ultimoDia: hoy, ultimaVez: Date.now(), seguidas: 0 };
+      } else if (f && pendiente(f)) {
+        f.seguidas = (f.seguidas || 0) + 1;
+        if (!pendiente(f)) falladasSuperadas++;
       }
     }
     estado.totales.respondidas += total;
@@ -321,10 +365,49 @@ const Progreso = (() => {
     guardar();
 
     return {
-      xp, perfecta, esRepaso, aciertos, total, tipo, nota, segundos,
+      xp, perfecta, esRepaso, aciertos, total, tipo, nota, segundos, falladasSuperadas,
       rachaAntes, rachaDespues: rachaActual(), rachaNueva, protectorGanado,
       valoracionAntes, valoracionDespues: valoracion(curso)
     };
+  }
+
+  /* ---------- Copia de seguridad (exportar / importar) ----------
+   * validarCopia comprueba un progreso leído de un archivo ANTES de tocar nada:
+   * devuelve una lista de problemas (vacía si es válido). Solo se aceptan
+   * progresos de esta app (versión 1 a 3); los antiguos se migran como siempre. */
+  const esObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const esNum = x => typeof x === 'number' && Number.isFinite(x) && x >= 0;
+  const esDia = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
+  function validarCopia(p) {
+    const err = [];
+    if (!esObj(p)) return ['No contiene un progreso.'];
+    if (p.version !== undefined && (!Number.isInteger(p.version) || p.version < 1 || p.version > 3))
+      err.push('La versión del progreso no es compatible con esta app.');
+    if (!esNum(p.xpTotal)) err.push('Falta la XP total o no es un número.');
+    if (!esObj(p.racha) || !esNum(p.racha.actual) || !esNum(p.racha.mejor ?? 0)
+        || !(p.racha.ultimoDia === null || p.racha.ultimoDia === undefined || esDia(p.racha.ultimoDia)))
+      err.push('La racha no tiene el formato esperado.');
+    if (!Array.isArray(p.diasActivos) || !p.diasActivos.every(esDia)) err.push('La lista de días activos no es válida.');
+    if (!esObj(p.cursos) || !Object.values(p.cursos).every(c => esObj(c) && esObj(c.lecciones)
+        && Object.values(c.lecciones).every(r => esObj(r) && esNum(r.mejorAcierto ?? 0) && esNum(r.veces ?? 0))))
+      err.push('Los registros de cursos y lecciones no son válidos.');
+    for (const k of ['dias', 'preguntas', 'fallos', 'logros', 'totales', 'protector'])
+      if (p[k] !== undefined && !esObj(p[k])) err.push(`El apartado «${k}» no es válido.`);
+    if (p.examenes !== undefined && !Array.isArray(p.examenes)) err.push('El historial de exámenes no es válido.');
+    if (esObj(p.preguntas) && !Object.values(p.preguntas).every(x => esObj(x) && esNum(x.v) && esNum(x.a)))
+      err.push('Las estadísticas por pregunta no son válidas.');
+    if (esObj(p.fallos) && !Object.values(p.fallos).every(x => esObj(x) && esNum(x.veces ?? 1)))
+      err.push('El historial de fallos no es válido.');
+    return err;
+  }
+  const exportar = () => JSON.parse(JSON.stringify(estado));
+  function importar(p) {
+    const err = validarCopia(p);
+    if (err.length) throw new Error(err.join(' '));
+    estado = migrar(JSON.parse(JSON.stringify(p)));
+    revisarRacha();
+    guardar();
+    return estado;
   }
 
   /* Marca logros nuevos; devuelve los ids que se acaban de conseguir. */
@@ -344,6 +427,8 @@ const Progreso = (() => {
     estadoLeccion, leccionActual, leccionesCompletadas, leccionesDominadas, registroLeccion,
     valoracion, metaValoracion, puntosValoracion, aciertosTotales,
     dominioTemas, preguntasRepasoTema,
+    falladasPendientes, preguntasFalladas, numFalladas, prioridadFallo,
+    exportar, importar, validarCopia,
     registrarSesion, marcarLogros, hoyDetalle,
     get xpTotal() { return estado.xpTotal; },
     get mejorRacha() { return estado.racha.mejor; },
@@ -356,6 +441,7 @@ const Progreso = (() => {
     get logros() { return estado.logros; },
     get creado() { return estado.creado; },
     get almacenamientoDisponible() { return almacenamientoDisponible; },
-    XP, PROTECTOR
+    get fallos() { return estado.fallos; },
+    XP, PROTECTOR, FALLADAS
   };
 })();

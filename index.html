@@ -21,8 +21,9 @@
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#050A1F">
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/iconos/icono-192.png">
+  <meta name="theme-color" content="#050B24">
+  <link rel="icon" type="image/svg+xml" href="assets/logo/icono-app.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/iconos/favicon-32.png">
   <!-- iPhone: icono y modo app al añadir a la pantalla de inicio -->
   <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -39,13 +40,14 @@
   <!-- Pantalla de bienvenida (se va sola al cargar) -->
   <div id="splash" class="splash" aria-hidden="true">
     <div class="splash__marca">
-      <svg viewBox="0 0 120 80" class="splash__logo">
-        <defs><linearGradient id="gSplash" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#3D8BFF"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient></defs>
-        <path d="M34 16 10 40l24 24M86 16l24 24-24 24M68 6 52 74" fill="none" stroke="url(#gSplash)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      <svg class="splash__logo" viewBox="1200 390 620 570" aria-hidden="true">
+        <path fill="url(#gLogoC)" d="M1218 545 1290 475H1550L1468 557H1345L1305 600V768L1345 806H1530L1448 890H1295L1218 815Z"/>
+        <path fill="url(#gLogoS)" d="M1470 612 1537 545H1800V575L1752 625H1555V700H1727L1802 775V870L1727 945H1455L1537 862H1717V785H1540L1470 715Z"/>
+        <path fill="url(#gLogoS)" d="M1642 529 1757 405 1750 462 1757 512 1788 478 1802 529H1722V502L1695 529Z"/>
       </svg>
       <p class="splash__txt">Code<span>Streak</span></p>
-      <i class="splash__linea"></i>
+      <p class="splash__lema">Aprende. Practica. Avanza.</p>
+      <i class="splash__carga"><i></i></i>
     </div>
   </div>
 
@@ -72,10 +74,16 @@
   <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="gFuego" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0" stop-color="#FF4D1F"/><stop offset=".6" stop-color="#FF9F1C"/><stop offset="1" stop-color="#FFD166"/>
+        <stop offset="0" stop-color="#2E7CF6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#C22EF5"/>
+      </linearGradient>
+      <linearGradient id="gLogoC" gradientUnits="userSpaceOnUse" x1="1218" y1="475" x2="1530" y2="890">
+        <stop offset="0" stop-color="#00B2FA"/><stop offset="1" stop-color="#2E7CF6"/>
+      </linearGradient>
+      <linearGradient id="gLogoS" gradientUnits="userSpaceOnUse" x1="1470" y1="405" x2="1802" y2="945">
+        <stop offset="0" stop-color="#9A35F8"/><stop offset="1" stop-color="#C22EF5"/>
       </linearGradient>
       <linearGradient id="gActivo" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#4D8BFF"/><stop offset="1" stop-color="#9B6BFF"/>
+        <stop offset="0" stop-color="#2E7CF6"/><stop offset="1" stop-color="#8B5CF6"/>
       </linearGradient>
     </defs>
   </svg>

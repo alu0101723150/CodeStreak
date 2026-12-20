@@ -68,6 +68,26 @@
       </article>`;
   }
 
+  /* Repasar falladas: una tarjeta con un botón por curso que tenga falladas. */
+  function tarjetaFalladas() {
+    const cursos = Datos.cursos().map(c => ({ c, n: Progreso.numFalladas(c) }));
+    const total = cursos.reduce((s, x) => s + x.n, 0);
+    if (!total && !Object.keys(Progreso.fallos).length) return '';
+    return `
+      <section class="tarjeta falladas">
+        <div class="falladas-cta">
+          <span class="falladas-cta__icono">${Iconos.repetir}</span>
+          <div class="falladas-cta__txt">
+            <p class="falladas-cta__titulo">Repasar falladas</p>
+            <p class="falladas-cta__sub">${total ? `Tienes <b class="num">${total}</b> ${total === 1 ? 'pregunta fallada' : 'preguntas falladas'} por corregir.`
+              : '¡Todo corregido! No te queda ninguna fallada pendiente.'}</p>
+          </div>
+        </div>
+        ${total ? `<div class="falladas-cursos">${cursos.filter(x => x.n).map(({ c, n }) =>
+          `<a class="boton boton--secundario" href="#/leccion/${c.id}/falladas">${Iconos.play} ${esc(c.nombre)} <small>(${n})</small></a>`).join('')}</div>` : ''}
+      </section>`;
+  }
+
   Vistas.inicio = function () {
     const ruby = Datos.curso('ruby');
     const ultimo = Progreso.examenes.at(-1);
@@ -77,6 +97,7 @@
       ${tarjetaRacha()}
       <h2 class="seccion-titulo">Tus cursos</h2>
       ${Datos.cursos().map(tarjetaCurso).join('')}
+      ${tarjetaFalladas()}
       ${ruby?.lecciones.length ? `
         <a class="tarjeta examen-cta" href="#/examen">
           <span class="examen-cta__icono">${Iconos.cronometro}</span>
