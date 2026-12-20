@@ -3,22 +3,35 @@
   "nombre": "Ruby",
   "descripcion": "Desde cero, para LPP",
   "icono": "💎",
-  "color": "#D6336C",
-  "fuente": "LPP · Solucionario Temas 1 y 2",
+  "sigla": "rb",
+  "color": "#FF4D8D",
+  "fuente": "Hojas LPP ej01-ej05 · Teoría LPP Temas 1-4 · Chuleta P11",
   "unidades": [
     {
       "id": "t1",
       "titulo": "Tema 1",
-      "subtitulo": "Paradigmas, traductores y Git",
+      "subtitulo": "Modelos de programación, traductores y Git",
       "lecciones": [
         {
           "id": "ruby-t1-l1",
           "titulo": "Paradigmas, traductores y Git",
+          "descripcion": "Imperativo y declarativo, compilador e intérprete, y el flujo de trabajo con Git.",
+          "objetivos": [
+            "Distinguir compilado, interpretado, mixto y transpilado",
+            "Conocer las fases del compilador",
+            "Usar ramas, merge y rebase"
+          ],
           "preguntas": [
             "lpp-t1-01",
             "lpp-t1-02",
             "lpp-t1-03",
-            "lpp-t1-04"
+            "lpp-t1-04",
+            "lpp-t1-11",
+            "lpp-t1-12",
+            "lpp-t1-13",
+            "lpp-t1-14",
+            "lpp-t1-15",
+            "lpp-t1-16"
           ]
         }
       ]
@@ -26,24 +39,50 @@
     {
       "id": "t2",
       "titulo": "Tema 2",
-      "subtitulo": "Programación estructurada y Ruby básico",
+      "subtitulo": "Programación imperativa y Ruby básico",
       "lecciones": [
         {
           "id": "ruby-t2-l1",
           "titulo": "Ruby básico I",
+          "descripcion": "Cadenas, números, arrays, hashes, símbolos y tus primeros métodos.",
+          "objetivos": [
+            "Interpolar cadenas y usar símbolos",
+            "Recorrer arrays y hashes",
+            "Definir métodos con valores por defecto"
+          ],
           "preguntas": [
             "lpp-t2-05",
             "lpp-t2-06",
-            "lpp-t2-07"
+            "lpp-t2-07",
+            "lpp-t2-11",
+            "lpp-t2-12",
+            "lpp-t2-13",
+            "lpp-t2-14",
+            "lpp-t2-15",
+            "lpp-t2-16",
+            "lpp-t2-17"
           ]
         },
         {
           "id": "ruby-t2-l2",
           "titulo": "Ruby básico II y pruebas",
+          "descripcion": "Estructuras de control, Test::Unit y tareas con Rake.",
+          "objetivos": [
+            "Usar case, rangos y while",
+            "Escribir pruebas con Test::Unit",
+            "Definir tareas en el Rakefile"
+          ],
           "preguntas": [
             "lpp-t2-08",
             "lpp-t2-09",
-            "lpp-t2-10"
+            "lpp-t2-10",
+            "lpp-t2-18",
+            "lpp-t2-19",
+            "lpp-t2-20",
+            "lpp-t2-21",
+            "lpp-t2-22",
+            "lpp-t2-23",
+            "lpp-t2-24"
           ]
         }
       ]
@@ -51,14 +90,82 @@
     {
       "id": "t3",
       "titulo": "Tema 3",
-      "subtitulo": "Concurrencia y TDD",
-      "lecciones": []
+      "subtitulo": "Concurrencia, TDD e integración continua",
+      "lecciones": [
+        {
+          "id": "ruby-t3-l1",
+          "titulo": "Concurrencia y TDD",
+          "descripcion": "Hilos, Mutex, problemas de la concurrencia y desarrollo dirigido por pruebas con RSpec.",
+          "objetivos": [
+            "Reconocer carreras, deadlock e inanición",
+            "Sincronizar hilos con Mutex",
+            "Escribir expectativas de RSpec"
+          ],
+          "preguntas": [
+            "lpp-t3-01",
+            "lpp-t3-02",
+            "lpp-t3-03",
+            "lpp-t3-04",
+            "lpp-t3-05",
+            "lpp-t3-06",
+            "lpp-t3-07",
+            "lpp-t3-08",
+            "lpp-t3-09",
+            "lpp-t3-10"
+          ]
+        }
+      ]
     },
     {
       "id": "t4",
       "titulo": "Tema 4",
       "subtitulo": "Programación orientada a objetos",
-      "lecciones": []
+      "lecciones": [
+        {
+          "id": "ruby-t4-l1",
+          "titulo": "Clases, herencia e igualdad",
+          "descripcion": "initialize, métodos de acceso, variables de clase, super, visibilidad e igualdad.",
+          "objetivos": [
+            "Definir clases con attr_*",
+            "Entender @, @@ y super",
+            "Diferenciar ==, eql?, equal? y ==="
+          ],
+          "preguntas": [
+            "lpp-t4-01",
+            "lpp-t4-02",
+            "lpp-t4-03",
+            "lpp-t4-04",
+            "lpp-t4-05",
+            "lpp-t4-06",
+            "lpp-t4-07",
+            "lpp-t4-08",
+            "lpp-t4-09",
+            "lpp-t4-10"
+          ]
+        },
+        {
+          "id": "ruby-t4-l2",
+          "titulo": "Módulos, mixins y búsqueda de métodos",
+          "descripcion": "include, extend, prepend, Comparable, Enumerable, Struct y asserts de la P11.",
+          "objetivos": [
+            "Predecir la cadena de ancestors",
+            "Usar Comparable y Enumerable",
+            "Elegir el assert adecuado"
+          ],
+          "preguntas": [
+            "lpp-t4-11",
+            "lpp-t4-12",
+            "lpp-t4-13",
+            "lpp-t4-14",
+            "lpp-t4-15",
+            "lpp-t4-16",
+            "lpp-t4-17",
+            "lpp-t4-18",
+            "lpp-t4-19",
+            "lpp-t4-20"
+          ]
+        }
+      ]
     },
     {
       "id": "t5",
@@ -295,6 +402,1188 @@
       ],
       "tipo": "completa-codigo",
       "unidad": "Tema 2 · Pruebas unitarias"
+    },
+    {
+      "id": "lpp-t1-11",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "verdadero-falso",
+      "enunciado": "Un transpilador traduce un programa de un lenguaje de alto nivel a otro lenguaje de alto nivel.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. El compilador traduce a ensamblador o código máquina; el transpilador va de alto nivel a alto nivel (por ejemplo, TypeScript → JavaScript).",
+      "dificultad": 1,
+      "temas": [
+        "traductores",
+        "transpilador"
+      ]
+    },
+    {
+      "id": "lpp-t1-12",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada fase del compilador con lo que hace.",
+      "codigo": null,
+      "pares": [
+        [
+          "Análisis léxico",
+          "Lee carácter a carácter y genera tokens"
+        ],
+        [
+          "Análisis sintáctico",
+          "Construye el árbol sintáctico con la gramática"
+        ],
+        [
+          "Análisis semántico",
+          "Comprueba tipos y ámbito de las variables"
+        ],
+        [
+          "Generación de código",
+          "Emite instrucciones de bajo nivel (ensamblador)"
+        ]
+      ],
+      "explicacion": "Análisis (léxico → sintáctico → semántico) y síntesis (generación de código y optimización). En int r = 2 + y; el semántico falla si y no está declarada.",
+      "dificultad": 2,
+      "temas": [
+        "compilador",
+        "fases"
+      ]
+    },
+    {
+      "id": "lpp-t1-13",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena los comandos: crea la rama error, haz un commit en ella, intégrala en master con fast-forward y bórrala.",
+      "codigo": null,
+      "lineas": [
+        "git branch error",
+        "git checkout error",
+        "git commit -am \"Arregla E/S\"",
+        "git checkout master",
+        "git merge error",
+        "git branch -d error"
+      ],
+      "explicacion": "Primero se crea la rama y se activa (checkout). Tras el commit se vuelve a master y git merge error la avanza (fast-forward). Solo después se puede borrar con git branch -d, porque ya está fusionada.",
+      "dificultad": 2,
+      "temas": [
+        "git",
+        "ramas",
+        "merge"
+      ]
+    },
+    {
+      "id": "lpp-t1-14",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe la opción que permite poner el mensaje del commit sin abrir el editor.",
+      "codigo": "git commit ____ \"Primera versión\"",
+      "respuesta": [
+        "-m",
+        "--message"
+      ],
+      "explicacion": "git commit -m \"mensaje\" guarda la versión con ese mensaje directamente. Sin -m, git abre el editor para que lo escribas.",
+      "dificultad": 1,
+      "temas": [
+        "git",
+        "commit"
+      ]
+    },
+    {
+      "id": "lpp-t1-15",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "concepto",
+      "enunciado": "¿Qué diferencia al rebase del merge?",
+      "codigo": null,
+      "opciones": [
+        "El rebase deja una historia lineal reaplicando (reescribiendo) los commits sobre la punta de otra rama",
+        "El rebase crea siempre un commit de fusión con dos padres",
+        "El rebase borra la rama al terminar",
+        "No hay diferencia en el historial, solo en el nombre del comando"
+      ],
+      "respuesta": 0,
+      "explicacion": "merge conserva la bifurcación con un commit de fusión; rebase reaplica los cambios (C4 → C4') sobre la otra rama y deja la historia lineal. Por eso no se debe hacer rebase de commits ya publicados.",
+      "dificultad": 2,
+      "temas": [
+        "git",
+        "rebase",
+        "merge"
+      ]
+    },
+    {
+      "id": "lpp-t1-16",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "concepto",
+      "enunciado": "¿Qué hace el montador o enlazador (linker)?",
+      "codigo": null,
+      "opciones": [
+        "Une los ficheros objeto con las dependencias y librerías para crear el ejecutable",
+        "Traduce el programa fuente a programa objeto",
+        "Ejecuta el programa línea a línea",
+        "Guarda las versiones de los ficheros a lo largo del tiempo"
+      ],
+      "respuesta": 0,
+      "explicacion": "Editor → fuente → compilador → objeto → montador (+ librerías) → ejecutable. En C++: g++ -c main.cpp compila a objeto y g++ main.o -o main monta el ejecutable.",
+      "dificultad": 1,
+      "temas": [
+        "herramientas",
+        "linker"
+      ]
+    },
+    {
+      "id": "lpp-t2-11",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "puts 'Suma: #{1 + 1}'",
+      "opciones": [
+        "Suma: 2",
+        "Suma: #{1 + 1}",
+        "Suma: 1 + 1",
+        "Error de sintaxis"
+      ],
+      "respuesta": 1,
+      "explicacion": "La interpolación #{...} solo funciona con comillas dobles. Con comillas simples la cadena se imprime tal cual.",
+      "dificultad": 1,
+      "temas": [
+        "cadenas",
+        "interpolacion"
+      ]
+    },
+    {
+      "id": "lpp-t2-12",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada literal numérico de Ruby con su valor en decimal.",
+      "codigo": null,
+      "pares": [
+        [
+          "010",
+          "8"
+        ],
+        [
+          "0x1F",
+          "31"
+        ],
+        [
+          "0b1111",
+          "15"
+        ],
+        [
+          "1_000_000",
+          "1000000"
+        ]
+      ],
+      "explicacion": "Un 0 delante indica octal (010 = 8), 0x hexadecimal (0x1F = 31) y 0b binario (0b1111 = 15). Los subguiones solo sirven para leer mejor: 1_000_000 es un millón.",
+      "dificultad": 2,
+      "temas": [
+        "numeros",
+        "literales"
+      ]
+    },
+    {
+      "id": "lpp-t2-13",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "verdadero-falso",
+      "enunciado": "En Ruby, el número 0 se considera falso en una condición (como en C++).",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. En Ruby solo nil y false son falsos; 0, \"\" y [] son verdaderos. Es una trampa típica viniendo de C++.",
+      "dificultad": 1,
+      "temas": [
+        "condicionales",
+        "nil"
+      ]
+    },
+    {
+      "id": "lpp-t2-14",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "comparador",
+      "enunciado": "Este bucle de C++ imprime 0, 1 y 2. ¿Cuál es su equivalente en Ruby?",
+      "codigo": null,
+      "codigoCpp": "for (int i = 0; i < 3; i++) {\n  std::cout << i << std::endl;\n}",
+      "opciones": [
+        "3.times { |i| puts i }",
+        "for i in 0..3 do puts i end",
+        "3.each { |i| puts i }",
+        "(1..3).each { |i| puts i }"
+      ],
+      "respuesta": 0,
+      "explicacion": "3.times cede 0, 1 y 2 al bloque. 0..3 incluye el 3 (para excluirlo sería 0...3), Integer no tiene each y (1..3) empieza en 1.",
+      "dificultad": 2,
+      "temas": [
+        "bucles",
+        "bloques",
+        "cpp-ruby"
+      ]
+    },
+    {
+      "id": "lpp-t2-15",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe lo que falta para imprimir el nombre guardado en el hash.",
+      "codigo": "persona = { nombre: \"Ana\", edad: 20 }\nputs persona[____]",
+      "respuesta": [
+        ":nombre"
+      ],
+      "explicacion": "Con la sintaxis nombre: \"Ana\" las claves son símbolos, así que se accede con persona[:nombre]. persona[\"nombre\"] devolvería nil.",
+      "dificultad": 1,
+      "temas": [
+        "hash",
+        "simbolos"
+      ]
+    },
+    {
+      "id": "lpp-t2-16",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "a = [10, 20, 30]\nputs a[-1] + a.first",
+      "opciones": [
+        "40",
+        "50",
+        "30",
+        "Error: índice negativo"
+      ],
+      "respuesta": 0,
+      "explicacion": "Los índices negativos cuentan desde el final: a[-1] es 30. a.first es 10. 30 + 10 = 40.",
+      "dificultad": 1,
+      "temas": [
+        "arrays",
+        "indices"
+      ]
+    },
+    {
+      "id": "lpp-t2-17",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe un método cuadrado(n) que devuelva n al cuadrado.",
+      "codigo": null,
+      "solucion": "def cuadrado(n)\n  n * n\nend",
+      "comprobacion": [
+        {
+          "regex": "def\\s+cuadrado\\s*\\(?\\s*n\\s*\\)?",
+          "mensaje": "Define el método con def cuadrado(n)"
+        },
+        {
+          "regex": "n\\s*\\*\\s*n|n\\s*\\*\\*\\s*2",
+          "mensaje": "Calcula n * n (o n ** 2)"
+        },
+        {
+          "regex": "\\bend\\b",
+          "mensaje": "Cierra el método con end"
+        }
+      ],
+      "explicacion": "En Ruby no se declaran tipos y no hace falta return: el método devuelve la última expresión evaluada.",
+      "dificultad": 2,
+      "temas": [
+        "metodos"
+      ]
+    },
+    {
+      "id": "lpp-t2-18",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Pruebas unitarias y Rake",
+      "nivel": 3,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas para escribir una prueba con Test::Unit.",
+      "codigo": null,
+      "lineas": [
+        "require 'test/unit'",
+        "class TestFiguras < Test::Unit::TestCase",
+        "  def test_perimetro",
+        "    assert_equal(16, 4 * 4)",
+        "  end",
+        "end"
+      ],
+      "explicacion": "Se carga la librería, la clase de pruebas hereda de Test::Unit::TestCase y cada método de prueba empieza por test_. Dentro van las aserciones.",
+      "dificultad": 2,
+      "temas": [
+        "test-unit"
+      ]
+    },
+    {
+      "id": "lpp-t2-19",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Pruebas unitarias y Rake",
+      "nivel": 3,
+      "tipo": "concepto",
+      "enunciado": "¿En qué fichero se definen las tareas que ejecuta rake?",
+      "codigo": null,
+      "opciones": [
+        "Rakefile",
+        "Makefile",
+        "Gemfile",
+        "rake.yml"
+      ],
+      "respuesta": 0,
+      "explicacion": "rake lee las tareas (task) del Rakefile del proyecto. rake a secas ejecuta la tarea default y rake tu ejecuta la tarea llamada tu.",
+      "dificultad": 1,
+      "temas": [
+        "rake"
+      ]
+    },
+    {
+      "id": "lpp-t2-20",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Pruebas unitarias y Rake",
+      "nivel": 3,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe lo que falta para que la tarea tu sea la tarea por defecto.",
+      "codigo": "desc \"Pruebas unitarias figuras\"\ntask :tu do\n  sh \"ruby -I. test/tc_figuras.rb\"\nend\n\ntask default: ____",
+      "respuesta": [
+        ":tu"
+      ],
+      "explicacion": "task default: :tu hace que al ejecutar rake sin argumentos se lance la tarea :tu. Las tareas se nombran con símbolos.",
+      "dificultad": 1,
+      "temas": [
+        "rake"
+      ]
+    },
+    {
+      "id": "lpp-t2-21",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Pruebas unitarias y Rake",
+      "nivel": 3,
+      "tipo": "verdadero-falso",
+      "enunciado": "assert_in_delta(0.3, 0.1 + 0.2, 0.001) pasa la prueba, aunque assert_equal(0.3, 0.1 + 0.2) falla.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. 0.1 + 0.2 vale 0.30000000000000004 por la representación en coma flotante. assert_in_delta acepta una diferencia menor que delta.",
+      "dificultad": 2,
+      "temas": [
+        "test-unit",
+        "flotantes"
+      ]
+    },
+    {
+      "id": "lpp-t2-22",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 3,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "nota = 7\nputs case nota\n     when 0...5 then \"Suspenso\"\n     when 5...7 then \"Aprobado\"\n     else \"Notable\"\n     end",
+      "opciones": [
+        "Suspenso",
+        "Aprobado",
+        "Notable",
+        "nil"
+      ],
+      "respuesta": 2,
+      "explicacion": "Con tres puntos el rango excluye el final: 5...7 contiene 5 y 6, pero no 7. Por eso se llega al else. case devuelve un valor, que imprime puts.",
+      "dificultad": 2,
+      "temas": [
+        "case",
+        "rangos"
+      ]
+    },
+    {
+      "id": "lpp-t2-23",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Pruebas unitarias y Rake",
+      "nivel": 3,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada aserción de Test::Unit con lo que comprueba.",
+      "codigo": null,
+      "pares": [
+        [
+          "assert(cond)",
+          "La condición es verdadera"
+        ],
+        [
+          "assert_equal(esperado, real)",
+          "esperado == real"
+        ],
+        [
+          "assert_nil(x)",
+          "x es nil"
+        ],
+        [
+          "assert_raise(Error) { ... }",
+          "El bloque lanza esa excepción"
+        ]
+      ],
+      "explicacion": "Para decidir: ¿valor? assert_equal. ¿nil? assert_nil. ¿error? assert_raise. assert solo mira si la condición es verdadera.",
+      "dificultad": 1,
+      "temas": [
+        "test-unit",
+        "aserciones"
+      ]
+    },
+    {
+      "id": "lpp-t2-24",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 3,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe un bucle while que imprima los números del 1 al 3 con puts, usando la variable i.",
+      "codigo": null,
+      "solucion": "i = 1\nwhile i <= 3\n  puts i\n  i += 1\nend",
+      "comprobacion": [
+        {
+          "regex": "i\\s*=\\s*1",
+          "mensaje": "Empieza con i = 1"
+        },
+        {
+          "regex": "\\bwhile\\b",
+          "mensaje": "Usa while"
+        },
+        {
+          "regex": "puts\\s*\\(?\\s*i",
+          "mensaje": "Imprime i con puts"
+        },
+        {
+          "regex": "i\\s*\\+=\\s*1|i\\s*=\\s*i\\s*\\+\\s*1",
+          "mensaje": "Incrementa i (i += 1)"
+        },
+        {
+          "regex": "\\bend\\b",
+          "mensaje": "Cierra el bucle con end"
+        }
+      ],
+      "explicacion": "while repite mientras la condición sea verdadera y se cierra con end. Ruby no tiene i++: se usa i += 1.",
+      "dificultad": 2,
+      "temas": [
+        "bucles",
+        "while"
+      ]
+    },
+    {
+      "id": "lpp-t3-01",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 4,
+      "tipo": "concepto",
+      "enunciado": "¿Qué es una condición de carrera?",
+      "codigo": null,
+      "opciones": [
+        "Dos hilos acceden a la vez a la misma región crítica y modifican el mismo recurso compartido",
+        "Un hilo con menor prioridad nunca consigue los recursos",
+        "Dos hilos se esperan mutuamente y ninguno avanza",
+        "Un hilo termina antes que el programa principal"
+      ],
+      "respuesta": 0,
+      "explicacion": "Ejemplo: x = x + 1 son tres instrucciones máquina; si dos hilos las intercalan se puede perder una suma. Las otras opciones son inanición, deadlock y un caso normal.",
+      "dificultad": 1,
+      "temas": [
+        "concurrencia",
+        "condicion-de-carrera"
+      ]
+    },
+    {
+      "id": "lpp-t3-02",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 4,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada problema de la programación concurrente con su descripción.",
+      "codigo": null,
+      "pares": [
+        [
+          "Exclusión mutua",
+          "Solo un hilo a la vez en la región crítica"
+        ],
+        [
+          "Secuencialización",
+          "Un hilo espera a que otro le avise (wait/signal)"
+        ],
+        [
+          "Deadlock",
+          "Cada hilo espera un recurso que tiene el otro"
+        ],
+        [
+          "Inanición",
+          "Un hilo de menor prioridad nunca obtiene el recurso"
+        ]
+      ],
+      "explicacion": "Deadlock: espera circular, todos bloqueados (filósofos). Inanición: los demás avanzan pero uno no, por prioridades injustas.",
+      "dificultad": 2,
+      "temas": [
+        "concurrencia",
+        "deadlock",
+        "inanicion"
+      ]
+    },
+    {
+      "id": "lpp-t3-03",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 4,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el método de Mutex que garantiza que solo un hilo ejecuta el bloque a la vez.",
+      "codigo": "m = Mutex.new\nhilos = 2.times.map do\n  Thread.new { m.____ { x += 1 } }\nend",
+      "respuesta": [
+        "synchronize"
+      ],
+      "explicacion": "m.synchronize { ... } bloquea el mutex, ejecuta el bloque y lo libera. Así x += 1 se hace en exclusión mutua.",
+      "dificultad": 1,
+      "temas": [
+        "mutex",
+        "exclusion-mutua"
+      ]
+    },
+    {
+      "id": "lpp-t3-04",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 4,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "def inc(n)\n  n + 1\nend\nmutex = Mutex.new\nsum = 0\nthreads = (1..10).collect do\n  Thread.new do\n    10_000.times do\n      mutex.synchronize { sum = inc(sum) }\n    end\n  end\nend\nthreads.each(&:join)\nprint sum",
+      "opciones": [
+        "100000",
+        "Un número variable, menor que 100000",
+        "10000",
+        "0"
+      ],
+      "respuesta": 0,
+      "explicacion": "10 hilos × 10 000 incrementos = 100 000. Gracias al Mutex ningún incremento se pierde, y join hace que el principal espere a que todos acaben antes de imprimir.",
+      "dificultad": 2,
+      "temas": [
+        "mutex",
+        "thread"
+      ]
+    },
+    {
+      "id": "lpp-t3-05",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 4,
+      "tipo": "verdadero-falso",
+      "enunciado": "Cuando un hilo de Ruby termina normalmente, su método status devuelve false.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. status devuelve \"run\" o \"sleep\" mientras vive, false si terminó normalmente y nil si terminó con una excepción.",
+      "dificultad": 2,
+      "temas": [
+        "thread",
+        "ciclo-de-vida"
+      ]
+    },
+    {
+      "id": "lpp-t3-06",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 4,
+      "tipo": "concepto",
+      "enunciado": "S1: a = x + y   S2: b = z + 1   S3: c = a + b\nSegún las condiciones de Bernstein, ¿qué pareja puede ejecutarse de forma concurrente?",
+      "codigo": null,
+      "opciones": [
+        "S1 y S2",
+        "S1 y S3",
+        "S2 y S3",
+        "Ninguna"
+      ],
+      "respuesta": 0,
+      "explicacion": "S1 y S2 no comparten variables: L(S1)∩E(S2), E(S1)∩L(S2) y E(S1)∩E(S2) están vacíos. S3 lee a y b, que escriben S1 y S2, así que debe ir después.",
+      "dificultad": 2,
+      "temas": [
+        "bernstein",
+        "concurrencia"
+      ]
+    },
+    {
+      "id": "lpp-t3-07",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 4,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas de esta especificación de RSpec.",
+      "codigo": null,
+      "lineas": [
+        "require_relative '../lib/figuras'",
+        "context \"Perímetro del cuadrado\" do",
+        "  it \"devuelve 16 para lado 4\" do",
+        "    expect(perimetro_cuadrado(4)).to eq(16)",
+        "  end",
+        "end"
+      ],
+      "explicacion": "Primero se carga el código a probar. context agrupa las pruebas, it describe una prueba concreta y dentro va la expectativa expect(...).to eq(...). En TDD esta prueba se escribe antes que perimetro_cuadrado.",
+      "dificultad": 1,
+      "temas": [
+        "rspec",
+        "tdd"
+      ]
+    },
+    {
+      "id": "lpp-t3-08",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 4,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el matcher de RSpec que comprueba que la colección contiene el 2.",
+      "codigo": "expect([1, 2, 3]).to ____(2)",
+      "respuesta": [
+        "include"
+      ],
+      "explicacion": "include(x) comprueba que la colección contiene x. Otros matchers: eq (igualdad), be_nil, match(/re/) y raise_error.",
+      "dificultad": 1,
+      "temas": [
+        "rspec",
+        "matchers"
+      ]
+    },
+    {
+      "id": "lpp-t3-09",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 4,
+      "tipo": "concepto",
+      "enunciado": "En RSpec, ¿qué diferencia hay entre before :each y before :all?",
+      "codigo": null,
+      "opciones": [
+        "before :each se ejecuta antes de cada prueba; before :all, una sola vez antes de todas",
+        "before :each se ejecuta después de cada prueba",
+        "before :all se ejecuta antes de cada prueba de todos los ficheros",
+        "Son sinónimos"
+      ],
+      "respuesta": 0,
+      "explicacion": "before va dentro de un context y prepara datos. Con :each se repite antes de cada it; con :all se hace una sola vez para todo el context.",
+      "dificultad": 1,
+      "temas": [
+        "rspec",
+        "before"
+      ]
+    },
+    {
+      "id": "lpp-t3-10",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 4,
+      "tipo": "concepto",
+      "enunciado": "¿Dónde se definen los workflows de GitHub Actions y en qué formato?",
+      "codigo": null,
+      "opciones": [
+        "En .github/workflows/, en ficheros YAML (.yml)",
+        "En el Rakefile, en Ruby",
+        "En .git/hooks/, en Bash",
+        "En el Gemfile, en JSON"
+      ],
+      "respuesta": 0,
+      "explicacion": "Los ficheros .yml de .github/workflows/ indican cuándo se lanzan (on: [push]), en qué plataforma (runs-on) y qué pasos ejecutan (uses / run).",
+      "dificultad": 1,
+      "temas": [
+        "integracion-continua",
+        "github-actions"
+      ]
+    },
+    {
+      "id": "lpp-t4-01",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 5,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe lo que falta para que p.x = 5 funcione.",
+      "codigo": "class Punto\n  ____ :x, :y\n  def initialize(x, y)\n    @x, @y = x, y\n  end\nend\np = Punto.new(1, 2)\np.x = 5",
+      "respuesta": [
+        "attr_accessor"
+      ],
+      "explicacion": "p.x = 5 necesita un setter. attr_accessor genera getter y setter; attr_reader solo el getter y attr_writer solo el setter.",
+      "dificultad": 1,
+      "temas": [
+        "clases",
+        "attr_accessor"
+      ]
+    },
+    {
+      "id": "lpp-t4-02",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "class A\n  @@valor = 1\n  def self.valor\n    @@valor\n  end\nend\n\nclass B < A\n  @@valor = 2\nend\n\nputs A.valor",
+      "opciones": [
+        "1",
+        "2",
+        "nil",
+        "Error"
+      ],
+      "respuesta": 1,
+      "explicacion": "Una variable de clase @@ la comparten la clase y todas sus subclases. Al hacer @@valor = 2 dentro de B se cambia la misma variable que usa A.",
+      "dificultad": 3,
+      "temas": [
+        "variables-de-clase",
+        "herencia"
+      ]
+    },
+    {
+      "id": "lpp-t4-03",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla? Fíjate en que ahora es @valor, no @@valor.",
+      "codigo": "class A\n  @valor = 1\n  def self.valor\n    @valor\n  end\nend\n\nclass B < A\n  @valor = 2\nend\n\nputs A.valor\nputs B.valor",
+      "opciones": [
+        "1 y 2 (en dos líneas)",
+        "2 y 2 (en dos líneas)",
+        "1 y 1 (en dos líneas)",
+        "nil y 2 (en dos líneas)"
+      ],
+      "respuesta": 0,
+      "explicacion": "Un @valor escrito en el cuerpo de la clase es una variable de instancia del objeto-clase: A tiene la suya y B la suya. No se comparte como @@valor.",
+      "dificultad": 3,
+      "temas": [
+        "variables-de-instancia-de-clase",
+        "herencia"
+      ]
+    },
+    {
+      "id": "lpp-t4-04",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 5,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada forma de comparar con lo que comprueba.",
+      "codigo": null,
+      "pares": [
+        [
+          "a.equal?(b)",
+          "¿Es el mismo objeto?"
+        ],
+        [
+          "a == b",
+          "¿Tienen el mismo valor?"
+        ],
+        [
+          "a.eql?(b)",
+          "¿Mismo valor y misma clase?"
+        ],
+        [
+          "Integer === a",
+          "¿Encaja como en case/when?"
+        ]
+      ],
+      "explicacion": "1 == 1.0 es true pero 1.eql?(1.0) es false. \"a\".equal?(\"a\") es false porque son dos objetos. === es la igualdad de caso.",
+      "dificultad": 2,
+      "temas": [
+        "igualdad",
+        "eql",
+        "equal"
+      ]
+    },
+    {
+      "id": "lpp-t4-05",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 5,
+      "tipo": "verdadero-falso",
+      "enunciado": "En Ruby, una subclase no puede llamar a un método private de su superclase.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. A diferencia de C++, en Ruby los métodos private se heredan y la subclase los puede llamar, siempre sin receptor explícito.",
+      "dificultad": 2,
+      "temas": [
+        "visibilidad",
+        "private",
+        "herencia"
+      ]
+    },
+    {
+      "id": "lpp-t4-06",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 5,
+      "tipo": "concepto",
+      "enunciado": "Formas de super en Ruby: ¿qué hace super escrito sin paréntesis?",
+      "codigo": null,
+      "opciones": [
+        "Llama al método del padre pasándole los mismos argumentos que recibió el método actual",
+        "Llama al método del padre sin argumentos",
+        "Llama al constructor de Object",
+        "Es un error: super siempre lleva paréntesis"
+      ],
+      "respuesta": 0,
+      "explicacion": "super reenvía los mismos argumentos, super() no pasa ninguno y super(x, y) pasa los que indiques.",
+      "dificultad": 2,
+      "temas": [
+        "herencia",
+        "super"
+      ]
+    },
+    {
+      "id": "lpp-t4-07",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 5,
+      "tipo": "comparador",
+      "enunciado": "¿Cuál es el equivalente en Ruby de esta clase de C++?",
+      "codigo": null,
+      "codigoCpp": "class Persona {\npublic:\n  Persona(std::string n) : nombre(n) {}\n  std::string getNombre() const { return nombre; }\nprivate:\n  std::string nombre;\n};",
+      "opciones": [
+        "class Persona\n  attr_reader :nombre\n  def initialize(nombre)\n    @nombre = nombre\n  end\nend",
+        "class Persona\n  attr_reader :nombre\n  def initialize(nombre)\n    nombre = nombre\n  end\nend",
+        "class Persona\n  attr_reader :nombre\n  def Persona(nombre)\n    @nombre = nombre\n  end\nend",
+        "class Persona\n  attr_writer :nombre\n  def initialize(nombre)\n    @nombre = nombre\n  end\nend"
+      ],
+      "respuesta": 0,
+      "explicacion": "El constructor es initialize, el atributo es la variable de instancia @nombre y el getter lo genera attr_reader. Sin @ se crea una variable local; attr_writer solo genera el setter.",
+      "dificultad": 2,
+      "temas": [
+        "clases",
+        "cpp-ruby",
+        "initialize"
+      ]
+    },
+    {
+      "id": "lpp-t4-08",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "class Point\n  def initialize(x, y)\n    @x, @y = x, y\n  end\n  def to_s\n    \"(#{@x}, #{@y})\"\n  end\nend\n\nclass Point3D < Point\n  def initialize(x, y, z)\n    super(x, y)\n    @z = z\n  end\n  def to_s\n    \"#{super} z=#{@z}\"\n  end\nend\n\nputs Point3D.new(1, 2, 3)",
+      "opciones": [
+        "(1, 2) z=3",
+        "(1, 2, 3)",
+        "z=3",
+        "#<Point3D>"
+      ],
+      "respuesta": 0,
+      "explicacion": "super(x, y) llama al initialize de Point. En to_s, super devuelve el to_s del padre, \"(1, 2)\", y se le añade z=3. puts usa to_s.",
+      "dificultad": 2,
+      "temas": [
+        "herencia",
+        "super",
+        "to_s"
+      ]
+    },
+    {
+      "id": "lpp-t4-09",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 5,
+      "tipo": "concepto",
+      "enunciado": "Ruby no tiene la palabra abstract. ¿Cómo se marca por convención un método que las subclases deben implementar?",
+      "codigo": null,
+      "opciones": [
+        "El método lanza NotImplementedError",
+        "Se declara con = 0, como en C++",
+        "Se pone abstract delante de def",
+        "Se deja el método sin end"
+      ],
+      "respuesta": 0,
+      "explicacion": "def area; raise NotImplementedError; end. Las subclases concretas lo redefinen. En C++ sería virtual double area() const = 0;",
+      "dificultad": 1,
+      "temas": [
+        "clases-abstractas"
+      ]
+    },
+    {
+      "id": "lpp-t4-10",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 5,
+      "tipo": "escribe-codigo",
+      "enunciado": "Define una clase Contador cuyo initialize ponga @cuenta a 0 y con un método incrementar que le sume 1.",
+      "codigo": null,
+      "solucion": "class Contador\n  def initialize\n    @cuenta = 0\n  end\n\n  def incrementar\n    @cuenta += 1\n  end\nend",
+      "comprobacion": [
+        {
+          "regex": "class\\s+Contador",
+          "mensaje": "Define la clase con class Contador"
+        },
+        {
+          "regex": "def\\s+initialize",
+          "mensaje": "Incluye el método initialize"
+        },
+        {
+          "regex": "@cuenta\\s*=\\s*0",
+          "mensaje": "Inicializa @cuenta = 0 (con @)"
+        },
+        {
+          "regex": "def\\s+incrementar",
+          "mensaje": "Define el método incrementar"
+        },
+        {
+          "regex": "@cuenta\\s*\\+=\\s*1|@cuenta\\s*=\\s*@cuenta\\s*\\+\\s*1",
+          "mensaje": "Suma 1 a @cuenta"
+        }
+      ],
+      "explicacion": "initialize es el constructor que llama new. La @ hace que cuenta sea de instancia: sin ella sería una variable local que desaparece al salir del método.",
+      "dificultad": 2,
+      "temas": [
+        "clases",
+        "initialize"
+      ]
+    },
+    {
+      "id": "lpp-t4-11",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Módulos y búsqueda de métodos",
+      "nivel": 6,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "module A; def hola; \"A\"; end; end\nmodule B; def hola; \"B\"; end; end\n\nclass Persona\n  include A\n  include B\nend\n\nputs Persona.new.hola",
+      "opciones": [
+        "B",
+        "A",
+        "AB",
+        "Error: método duplicado"
+      ],
+      "respuesta": 0,
+      "explicacion": "El último módulo incluido se busca primero: ancestors es [Persona, B, A, Object, ...]. Por eso gana el hola de B.",
+      "dificultad": 2,
+      "temas": [
+        "modulos",
+        "include",
+        "ancestors"
+      ]
+    },
+    {
+      "id": "lpp-t4-12",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Módulos y búsqueda de métodos",
+      "nivel": 6,
+      "tipo": "ordena-lineas",
+      "enunciado": "class Persona < Base\n  include A\n  include B\n  prepend Log\nend\nOrdena dónde busca Ruby un método de instancia, del primero al último.",
+      "codigo": null,
+      "lineas": [
+        "Log",
+        "Persona",
+        "B",
+        "A",
+        "Base",
+        "Object"
+      ],
+      "explicacion": "prepend se busca antes que la propia clase; después van los include (el último primero), luego la superclase y Object. Persona.ancestors lo confirma.",
+      "dificultad": 3,
+      "temas": [
+        "busqueda-de-metodos",
+        "prepend",
+        "ancestors"
+      ]
+    },
+    {
+      "id": "lpp-t4-13",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Módulos y búsqueda de métodos",
+      "nivel": 6,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada construcción con lo que aporta.",
+      "codigo": null,
+      "pares": [
+        [
+          "include M",
+          "Métodos de instancia, buscados después de la clase"
+        ],
+        [
+          "prepend M",
+          "Métodos de instancia, buscados antes de la clase"
+        ],
+        [
+          "extend M",
+          "Métodos de clase"
+        ],
+        [
+          "def obj.truco",
+          "Método singleton de un solo objeto"
+        ]
+      ],
+      "explicacion": "include y prepend afectan a las instancias, extend a la clase (su singleton class). Un método singleton solo existe para ese objeto y se busca antes que todo lo demás.",
+      "dificultad": 2,
+      "temas": [
+        "modulos",
+        "include",
+        "extend",
+        "prepend",
+        "singleton"
+      ]
+    },
+    {
+      "id": "lpp-t4-14",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Módulos y búsqueda de métodos",
+      "nivel": 6,
+      "tipo": "rellena-hueco",
+      "enunciado": "Comparable solo exige definir un operador. Escríbelo.",
+      "codigo": "class Persona\n  include Comparable\n  attr_reader :edad\n  def ____(otra)\n    edad <=> otra.edad\n  end\nend",
+      "respuesta": [
+        "<=>"
+      ],
+      "explicacion": "El operador nave espacial <=> devuelve -1, 0 o 1 (o nil). A partir de él Comparable genera <, <=, >, >=, == y between?.",
+      "dificultad": 1,
+      "temas": [
+        "comparable",
+        "nave-espacial"
+      ]
+    },
+    {
+      "id": "lpp-t4-15",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Módulos y búsqueda de métodos",
+      "nivel": 6,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "class Persona\n  include Comparable\n  attr_reader :edad\n  def initialize(nombre, edad)\n    @nombre, @edad = nombre, edad\n  end\n  def <=>(otra)\n    edad <=> otra.edad\n  end\nend\n\nana = Persona.new(\"Ana\", 20)\neva = Persona.new(\"Eva\", 20)\nputs ana == eva\nputs ana.equal?(eva)",
+      "opciones": [
+        "true y false (en dos líneas)",
+        "false y false (en dos líneas)",
+        "true y true (en dos líneas)",
+        "false y true (en dos líneas)"
+      ],
+      "respuesta": 0,
+      "explicacion": "Con Comparable, == significa \"<=> devuelve 0\": tienen la misma edad, así que es true. equal? compara identidad y son dos objetos distintos.",
+      "dificultad": 3,
+      "temas": [
+        "comparable",
+        "igualdad"
+      ]
+    },
+    {
+      "id": "lpp-t4-16",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Módulos y búsqueda de métodos",
+      "nivel": 6,
+      "tipo": "verdadero-falso",
+      "enunciado": "Para que una clase tenga map, select, sort y min al incluir Enumerable, basta con que defina each.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. Todos los métodos de Enumerable se construyen llamando a tu each, que debe hacer yield de cada elemento. Para sort, min y max los elementos deben ser comparables.",
+      "dificultad": 1,
+      "temas": [
+        "enumerable",
+        "each"
+      ]
+    },
+    {
+      "id": "lpp-t4-17",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Módulos y búsqueda de métodos",
+      "nivel": 6,
+      "tipo": "comparador",
+      "enunciado": "En C++ se evita el choque de nombres con un namespace. ¿Cómo se hace en Ruby?",
+      "codigo": null,
+      "codigoCpp": "namespace Ana {\n  class Matriz {};\n}\nAna::Matriz m;",
+      "opciones": [
+        "module Ana\n  class Matriz\n  end\nend\nm = Ana::Matriz.new",
+        "namespace Ana\n  class Matriz\n  end\nend\nm = Ana::Matriz.new",
+        "class Ana\n  include Matriz\nend\nm = Ana.new",
+        "module Ana::Matriz\nend\nm = Ana::Matriz.new"
+      ],
+      "respuesta": 0,
+      "explicacion": "Los módulos de Ruby hacen de espacio de nombres: Ana::Matriz y Luis::Matriz no chocan. Ruby no tiene la palabra namespace, y un módulo no se puede instanciar con new.",
+      "dificultad": 2,
+      "temas": [
+        "modulos",
+        "namespace",
+        "cpp-ruby"
+      ]
+    },
+    {
+      "id": "lpp-t4-18",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Módulos y búsqueda de métodos",
+      "nivel": 6,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "Point = Struct.new(:x, :y)\np1 = Point.new(1, 2)\np2 = p1\np2.x = 99\nputs p1.x",
+      "opciones": [
+        "99",
+        "1",
+        "nil",
+        "Error: Struct es inmutable"
+      ],
+      "respuesta": 0,
+      "explicacion": "p2 = p1 copia la referencia, no el objeto: los dos apuntan al mismo Struct, que es mutable. Para una copia independiente se usa p1.dup.",
+      "dificultad": 2,
+      "temas": [
+        "struct",
+        "mutabilidad",
+        "referencias"
+      ]
+    },
+    {
+      "id": "lpp-t4-19",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Módulos y búsqueda de métodos",
+      "nivel": 6,
+      "tipo": "concepto",
+      "enunciado": "¿Qué assert usarías para comprobar que fusionar devuelve un objeto distinto de norte (no el mismo)?",
+      "codigo": null,
+      "opciones": [
+        "refute_same norte, total",
+        "refute_equal norte, total",
+        "assert_nil total",
+        "assert_kind_of norte, total"
+      ],
+      "respuesta": 0,
+      "explicacion": "assert_same / refute_same comparan identidad (equal?). assert_equal / refute_equal usan ==, que puede dar true con objetos distintos de igual valor.",
+      "dificultad": 2,
+      "temas": [
+        "test-unit",
+        "aserciones",
+        "identidad"
+      ]
+    },
+    {
+      "id": "lpp-t4-20",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Módulos y búsqueda de métodos",
+      "nivel": 6,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe una clase Lista que incluya Enumerable, guarde los elementos en @elementos (initialize(*elementos)) y defina each haciendo yield de cada uno.",
+      "codigo": null,
+      "solucion": "class Lista\n  include Enumerable\n\n  def initialize(*elementos)\n    @elementos = elementos\n  end\n\n  def each\n    @elementos.each { |e| yield e }\n  end\nend",
+      "comprobacion": [
+        {
+          "regex": "class\\s+Lista",
+          "mensaje": "Define class Lista"
+        },
+        {
+          "regex": "include\\s+Enumerable",
+          "mensaje": "Incluye Enumerable"
+        },
+        {
+          "regex": "def\\s+initialize\\s*\\(\\s*\\*\\s*\\w+\\s*\\)",
+          "mensaje": "initialize debe recibir *elementos"
+        },
+        {
+          "regex": "@elementos\\s*=",
+          "mensaje": "Guarda los elementos en @elementos"
+        },
+        {
+          "regex": "def\\s+each",
+          "mensaje": "Define el método each"
+        },
+        {
+          "regex": "\\byield\\b",
+          "mensaje": "each debe hacer yield de cada elemento"
+        }
+      ],
+      "explicacion": "Con each definido, include Enumerable te da gratis map, select, sort, min, include?, reduce... Cada uno llama por dentro a tu each.",
+      "dificultad": 3,
+      "temas": [
+        "enumerable",
+        "yield",
+        "mixins"
+      ]
     }
   ]
 }

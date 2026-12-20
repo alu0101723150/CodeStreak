@@ -5,8 +5,6 @@
  * Añadir un curso = añadir su JSON y su id en data/cursos.json.
  */
 const Datos = (() => {
-  const CAMPOS_OBLIGATORIOS = ['id', 'tipo', 'enunciado', 'opciones', 'respuesta', 'explicacion'];
-
   const cursos = [];          // en el orden de data/cursos.json
   const porId = new Map();    // id de curso -> curso
 
@@ -16,15 +14,36 @@ const Datos = (() => {
     return resp.json();
   }
 
+  /* Campos que necesita cada tipo de ejercicio, además de id, tipo, enunciado y explicacion. */
+  const esIndice = p => Array.isArray(p.opciones) && p.opciones.length >= 2 &&
+    Number.isInteger(p.respuesta) && p.respuesta >= 0 && p.respuesta < p.opciones.length;
+  const VALIDAR = {
+    'concepto': esIndice,
+    'completa-codigo': p => esIndice(p) && typeof p.codigo === 'string' && p.codigo.includes('____'),
+    'salida-por-pantalla': p => esIndice(p) && typeof p.codigo === 'string',
+    'comparador': p => esIndice(p) && typeof p.codigoCpp === 'string',
+    'verdadero-falso': p => typeof p.respuesta === 'boolean',
+    'ordena-lineas': p => Array.isArray(p.lineas) && p.lineas.length >= 2,
+    'rellena-hueco': p => typeof p.codigo === 'string' && p.codigo.includes('____') &&
+      (typeof p.respuesta === 'string' || (Array.isArray(p.respuesta) && p.respuesta.length > 0)),
+    'empareja': p => Array.isArray(p.pares) && p.pares.length >= 2 && p.pares.every(x => Array.isArray(x) && x.length === 2),
+    'escribe-codigo': p => typeof p.solucion === 'string' && Array.isArray(p.comprobacion) &&
+      p.comprobacion.length > 0 && p.comprobacion.every(c => { try { new RegExp(c.regex); return !!c.mensaje; } catch { return false; } })
+  };
+
   /* Regla de oro: ninguna pregunta entra sin explicación ni con datos rotos. */
   function preguntaValida(p) {
-    const falta = CAMPOS_OBLIGATORIOS.filter(c => p[c] === undefined || p[c] === null || p[c] === '');
+    const falta = ['id', 'tipo', 'enunciado', 'explicacion'].filter(c => !p[c]);
     if (falta.length) {
       console.warn(`Pregunta ${p.id || '(sin id)'} descartada: falta ${falta.join(', ')}`);
       return false;
     }
-    if (!Array.isArray(p.opciones) || p.respuesta < 0 || p.respuesta >= p.opciones.length) {
-      console.warn(`Pregunta ${p.id} descartada: respuesta fuera de las opciones`);
+    if (!VALIDAR[p.tipo]) {
+      console.warn(`Pregunta ${p.id} descartada: tipo desconocido "${p.tipo}"`);
+      return false;
+    }
+    if (!VALIDAR[p.tipo](p)) {
+      console.warn(`Pregunta ${p.id} descartada: datos incompletos para el tipo ${p.tipo}`);
       return false;
     }
     return true;

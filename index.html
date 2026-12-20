@@ -8,18 +8,45 @@
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#6C5CE7">
+  <meta name="theme-color" content="#050B24" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#DCE7FF" media="(prefers-color-scheme: light)">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/iconos/icono-192.png">
   <!-- iPhone: icono y modo app al añadir a la pantalla de inicio -->
   <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="CodeStreak">
 
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+  <!-- Fondo tecnológico: rejilla, ondas y cuadrados flotantes (solo decorativo) -->
+  <div class="fondo" aria-hidden="true">
+    <svg class="fondo__onda fondo__onda--arriba" viewBox="0 0 600 300" preserveAspectRatio="none">
+      <defs><linearGradient id="ondaA" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2F6BFF" stop-opacity=".55"/><stop offset="1" stop-color="#2F6BFF" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 0h600c-40 60-120 90-230 95S140 130 90 190 30 280 0 300z" fill="url(#ondaA)"/>
+      <path d="M0 210c60-70 120-90 220-100s200-40 260-110" fill="none" stroke="#4D7CFF" stroke-opacity=".5" stroke-width="1.5"/>
+    </svg>
+    <svg class="fondo__onda fondo__onda--abajo" viewBox="0 0 600 300" preserveAspectRatio="none">
+      <defs><linearGradient id="ondaB" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#7B3CFF" stop-opacity=".7"/><stop offset="1" stop-color="#2F6BFF" stop-opacity=".25"/></linearGradient></defs>
+      <path d="M600 300H0c60-50 150-70 260-75s190-40 250-120S580 40 600 30z" fill="url(#ondaB)"/>
+      <path d="M90 300c70-60 160-70 260-80s170-60 250-170" fill="none" stroke="#8B5CFF" stroke-opacity=".6" stroke-width="1.5"/>
+    </svg>
+    <i class="fondo__cubo" style="--t:8%;--l:84%;--s:34px"></i>
+    <i class="fondo__cubo" style="--t:15%;--l:91%;--s:18px"></i>
+    <i class="fondo__cubo" style="--t:70%;--l:4%;--s:28px"></i>
+    <i class="fondo__cubo" style="--t:78%;--l:12%;--s:16px"></i>
+    <i class="fondo__rombo" style="--t:30%;--l:-4%"></i>
+    <i class="fondo__rombo" style="--t:55%;--l:88%"></i>
+  </div>
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="gFuego" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FF5A1F"/><stop offset=".6" stop-color="#FF9F1C"/><stop offset="1" stop-color="#FFD166"/>
+    </linearGradient></defs>
+  </svg>
   <div class="app">
     <section id="pantalla-inicio" class="pantalla" aria-label="Inicio">
       <p class="cargando">Cargando…</p>
@@ -30,14 +57,21 @@
     <section id="pantalla-progreso" class="pantalla" aria-label="Progreso" hidden></section>
 
     <nav id="nav" class="nav" aria-label="Navegación principal" hidden>
-      <a href="#/inicio" class="nav__item" data-pantalla="inicio"><span aria-hidden="true">🏠</span> Inicio</a>
-      <a href="#/progreso" class="nav__item" data-pantalla="progreso"><span aria-hidden="true">📈</span> Progreso</a>
+      <a href="#/inicio" class="nav__item" data-pantalla="inicio">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Inicio</span></a>
+      <a href="#/progreso" class="nav__item" data-pantalla="progreso">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Progreso</span></a>
     </nav>
   </div>
 
-  <!-- Orden de carga: datos → progreso → motor de lecciones → navegación -->
+  <!-- Orden de carga: utilidades → datos → progreso → tipos de ejercicio → motor → navegación -->
+  <script src="js/resaltado.js"></script>
+  <script src="js/iconos.js"></script>
   <script src="js/datos.js"></script>
   <script src="js/progreso.js"></script>
+  <script src="js/ejercicios.js"></script>
   <script src="js/leccion.js"></script>
   <script src="js/app.js"></script>
 </body>

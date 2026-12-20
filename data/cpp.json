@@ -3,37 +3,153 @@
   "nombre": "C++",
   "descripcion": "Mantenimiento avanzado",
   "icono": "⚙️",
-  "color": "#3E63DD",
+  "sigla": "C++",
+  "color": "#3D8BFF",
   "unidades": [
     {
       "id": "u1",
       "titulo": "Unidad 1",
       "subtitulo": "Clases y objetos",
-      "lecciones": []
+      "lecciones": [
+        {
+          "id": "cpp-u1-l1",
+          "titulo": "Clases y objetos",
+          "descripcion": "Constructores, destructores, const, static, friend y sobrecarga de operadores.",
+          "objetivos": [
+            "Predecir el ciclo de vida de un objeto",
+            "Usar const y static",
+            "Sobrecargar operadores"
+          ],
+          "preguntas": [
+            "cpp-u1-01",
+            "cpp-u1-02",
+            "cpp-u1-03",
+            "cpp-u1-04",
+            "cpp-u1-05",
+            "cpp-u1-06",
+            "cpp-u1-07",
+            "cpp-u1-08",
+            "cpp-u1-09",
+            "cpp-u1-10"
+          ]
+        }
+      ]
     },
     {
       "id": "u2",
       "titulo": "Unidad 2",
       "subtitulo": "Herencia y polimorfismo",
-      "lecciones": []
+      "lecciones": [
+        {
+          "id": "cpp-u2-l1",
+          "titulo": "Herencia y polimorfismo",
+          "descripcion": "virtual, override, clases abstractas y orden de construcción.",
+          "objetivos": [
+            "Distinguir enlace estático y dinámico",
+            "Declarar clases abstractas",
+            "Ordenar constructores y destructores"
+          ],
+          "preguntas": [
+            "cpp-u2-01",
+            "cpp-u2-02",
+            "cpp-u2-03",
+            "cpp-u2-04",
+            "cpp-u2-05",
+            "cpp-u2-06",
+            "cpp-u2-07",
+            "cpp-u2-08",
+            "cpp-u2-09",
+            "cpp-u2-10"
+          ]
+        }
+      ]
     },
     {
       "id": "u3",
       "titulo": "Unidad 3",
       "subtitulo": "Plantillas",
-      "lecciones": []
+      "lecciones": [
+        {
+          "id": "cpp-u3-l1",
+          "titulo": "Plantillas",
+          "descripcion": "Plantillas de función y de clase, deducción de tipos y especialización.",
+          "objetivos": [
+            "Escribir plantillas de función",
+            "Entender la deducción de T",
+            "Especializar una plantilla"
+          ],
+          "preguntas": [
+            "cpp-u3-01",
+            "cpp-u3-02",
+            "cpp-u3-03",
+            "cpp-u3-04",
+            "cpp-u3-05",
+            "cpp-u3-06",
+            "cpp-u3-07",
+            "cpp-u3-08",
+            "cpp-u3-09",
+            "cpp-u3-10"
+          ]
+        }
+      ]
     },
     {
       "id": "u4",
       "titulo": "Unidad 4",
       "subtitulo": "Punteros, referencias y memoria",
-      "lecciones": []
+      "lecciones": [
+        {
+          "id": "cpp-u4-l1",
+          "titulo": "Punteros, referencias y memoria",
+          "descripcion": "Punteros, referencias, new/delete y punteros inteligentes.",
+          "objetivos": [
+            "Diferenciar puntero y referencia",
+            "Gestionar memoria dinámica",
+            "Usar unique_ptr y shared_ptr"
+          ],
+          "preguntas": [
+            "cpp-u4-01",
+            "cpp-u4-02",
+            "cpp-u4-03",
+            "cpp-u4-04",
+            "cpp-u4-05",
+            "cpp-u4-06",
+            "cpp-u4-07",
+            "cpp-u4-08",
+            "cpp-u4-09",
+            "cpp-u4-10"
+          ]
+        }
+      ]
     },
     {
       "id": "u5",
       "titulo": "Unidad 5",
       "subtitulo": "STL",
-      "lecciones": []
+      "lecciones": [
+        {
+          "id": "cpp-u5-l1",
+          "titulo": "Contenedores y algoritmos",
+          "descripcion": "vector, map, string, iteradores y algoritmos de <algorithm> y <numeric>.",
+          "objetivos": [
+            "Elegir el contenedor adecuado",
+            "Recorrer con iteradores",
+            "Usar algoritmos con lambdas"
+          ],
+          "preguntas": [
+            "cpp-u5-01",
+            "cpp-u5-02",
+            "cpp-u5-03",
+            "cpp-u5-04",
+            "cpp-u5-05",
+            "cpp-u5-06",
+            "cpp-u5-07",
+            "cpp-u5-08",
+            "cpp-u5-09",
+            "cpp-u5-10"
+          ]
+        }
+      ]
     },
     {
       "id": "u6",
@@ -42,5 +158,1172 @@
       "lecciones": []
     }
   ],
-  "preguntas": []
+  "preguntas": [
+    {
+      "id": "cpp-u1-01",
+      "curso": "cpp",
+      "unidad": "Unidad 1 · Clases y objetos",
+      "nivel": 1,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "struct A {\n  A()  { std::cout << \"C\"; }\n  ~A() { std::cout << \"D\"; }\n};\n\nint main() {\n  A a;\n  { A b; }\n  std::cout << \"-\";\n}",
+      "opciones": [
+        "CCD-D",
+        "CC-DD",
+        "CDC-D",
+        "CCDD-"
+      ],
+      "respuesta": 0,
+      "explicacion": "a se construye (C); b se construye (C) y se destruye al cerrar su bloque (D); se imprime -; al acabar main se destruye a (D).",
+      "dificultad": 2,
+      "temas": [
+        "constructor",
+        "destructor",
+        "ambito"
+      ]
+    },
+    {
+      "id": "cpp-u1-02",
+      "curso": "cpp",
+      "unidad": "Unidad 1 · Clases y objetos",
+      "nivel": 1,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe la palabra que promete que area() no modifica el objeto, para poder llamarla sobre un const Rect&.",
+      "codigo": "class Rect {\n  int ancho, alto;\npublic:\n  int area() ____ { return ancho * alto; }\n};",
+      "respuesta": [
+        "const"
+      ],
+      "explicacion": "Una función miembro const no puede modificar los atributos y es la única que se puede llamar sobre objetos o referencias const.",
+      "dificultad": 1,
+      "temas": [
+        "const",
+        "funciones-miembro"
+      ]
+    },
+    {
+      "id": "cpp-u1-03",
+      "curso": "cpp",
+      "unidad": "Unidad 1 · Clases y objetos",
+      "nivel": 1,
+      "tipo": "concepto",
+      "enunciado": "¿Qué tiene de especial un atributo static de una clase?",
+      "codigo": null,
+      "opciones": [
+        "Existe una sola copia compartida por todos los objetos de la clase",
+        "No se puede modificar nunca",
+        "Cada objeto tiene su propia copia, pero se inicializa a 0",
+        "Solo se puede usar dentro del constructor"
+      ],
+      "respuesta": 0,
+      "explicacion": "Un atributo static pertenece a la clase, no a cada objeto (como @@total en Ruby). Hay que definirlo fuera de la clase (int C::n = 0;) salvo que sea inline o constexpr.",
+      "dificultad": 1,
+      "temas": [
+        "static"
+      ]
+    },
+    {
+      "id": "cpp-u1-04",
+      "curso": "cpp",
+      "unidad": "Unidad 1 · Clases y objetos",
+      "nivel": 1,
+      "tipo": "verdadero-falso",
+      "enunciado": "Si defines un constructor con parámetros, el compilador sigue generando también el constructor por defecto.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. En cuanto declaras cualquier constructor, el compilador deja de generar el constructor por defecto. Si lo quieres, escribe Clase() = default;",
+      "dificultad": 2,
+      "temas": [
+        "constructor",
+        "default"
+      ]
+    },
+    {
+      "id": "cpp-u1-05",
+      "curso": "cpp",
+      "unidad": "Unidad 1 · Clases y objetos",
+      "nivel": 1,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada elemento de una clase con su función.",
+      "codigo": null,
+      "pares": [
+        [
+          "Constructor",
+          "Inicializa el objeto al crearlo"
+        ],
+        [
+          "Destructor",
+          "Libera recursos cuando el objeto muere"
+        ],
+        [
+          "friend",
+          "Da acceso a los miembros privados a una función o clase externa"
+        ],
+        [
+          "this",
+          "Puntero al objeto sobre el que se llama el método"
+        ]
+      ],
+      "explicacion": "El destructor ~Clase() se llama automáticamente al salir del ámbito o con delete. friend rompe la encapsulación de forma controlada, por ejemplo para operator<<.",
+      "dificultad": 1,
+      "temas": [
+        "clases",
+        "friend",
+        "this"
+      ]
+    },
+    {
+      "id": "cpp-u1-06",
+      "curso": "cpp",
+      "unidad": "Unidad 1 · Clases y objetos",
+      "nivel": 1,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa la sobrecarga del operador para poder escribir a + b con dos Vec2.",
+      "codigo": "struct Vec2 {\n  double x, y;\n  Vec2 ____(const Vec2& o) const {\n    return {x + o.x, y + o.y};\n  }\n};",
+      "opciones": [
+        "operator+",
+        "operator+=",
+        "+operator",
+        "overload+"
+      ],
+      "respuesta": 0,
+      "explicacion": "Los operadores se sobrecargan con operator seguido del símbolo. operator+ devuelve un objeto nuevo; operator+= modificaría *this y devolvería una referencia.",
+      "dificultad": 2,
+      "temas": [
+        "sobrecarga-de-operadores"
+      ]
+    },
+    {
+      "id": "cpp-u1-07",
+      "curso": "cpp",
+      "unidad": "Unidad 1 · Clases y objetos",
+      "nivel": 1,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "struct C {\n  static int n;\n  C() { ++n; }\n};\nint C::n = 0;\n\nint main() {\n  C a, b;\n  C v[3];\n  std::cout << C::n;\n}",
+      "opciones": [
+        "5",
+        "2",
+        "3",
+        "1"
+      ],
+      "respuesta": 0,
+      "explicacion": "n es compartido por todos los objetos. Se construyen a, b y los 3 elementos del array: 5 llamadas al constructor.",
+      "dificultad": 2,
+      "temas": [
+        "static",
+        "constructor"
+      ]
+    },
+    {
+      "id": "cpp-u1-08",
+      "curso": "cpp",
+      "unidad": "Unidad 1 · Clases y objetos",
+      "nivel": 1,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena lo que ocurre con este bloque:\n{ Punto p(1, 2); p.mover(3, 0); }",
+      "codigo": null,
+      "lineas": [
+        "Se reserva espacio para p en la pila",
+        "Se ejecuta el constructor Punto(int, int)",
+        "Se llama a p.mover(3, 0)",
+        "Al llegar a } se ejecuta el destructor ~Punto()",
+        "Se libera el espacio de p en la pila"
+      ],
+      "explicacion": "Un objeto automático vive en la pila: se reserva su espacio, se construye, se usa y al salir del ámbito se destruye y se libera. Es la base de RAII.",
+      "dificultad": 2,
+      "temas": [
+        "ciclo-de-vida",
+        "pila",
+        "raii"
+      ]
+    },
+    {
+      "id": "cpp-u1-09",
+      "curso": "cpp",
+      "unidad": "Unidad 1 · Clases y objetos",
+      "nivel": 1,
+      "tipo": "concepto",
+      "enunciado": "¿Dónde hay que dar valor a un atributo const int id; de una clase?",
+      "codigo": null,
+      "opciones": [
+        "En la lista de inicialización del constructor (o con un inicializador en la declaración)",
+        "Dentro del cuerpo del constructor con id = 5;",
+        "En cualquier método, una sola vez",
+        "No se puede tener un atributo const"
+      ],
+      "respuesta": 0,
+      "explicacion": "Un const solo se puede inicializar, no asignar. El cuerpo del constructor asigna, así que hay que usar Clase(int v) : id(v) {} o const int id = 5; en la declaración.",
+      "dificultad": 2,
+      "temas": [
+        "const",
+        "lista-de-inicializacion"
+      ]
+    },
+    {
+      "id": "cpp-u1-10",
+      "curso": "cpp",
+      "unidad": "Unidad 1 · Clases y objetos",
+      "nivel": 1,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe una clase Contador con un atributo privado int n inicializado a 0 y un método público void inc() que lo incremente.",
+      "codigo": null,
+      "solucion": "class Contador {\npublic:\n  void inc() { ++n; }\nprivate:\n  int n = 0;\n};",
+      "comprobacion": [
+        {
+          "regex": "class\\s+Contador",
+          "mensaje": "Define class Contador"
+        },
+        {
+          "regex": "public\\s*:",
+          "mensaje": "Añade una sección public:"
+        },
+        {
+          "regex": "private\\s*:",
+          "mensaje": "El atributo debe ir en private:"
+        },
+        {
+          "regex": "int\\s+n\\s*(=\\s*0|\\{\\s*0?\\s*\\})",
+          "mensaje": "Declara int n inicializado a 0"
+        },
+        {
+          "regex": "void\\s+inc\\s*\\(\\s*\\)",
+          "mensaje": "Declara void inc()"
+        },
+        {
+          "regex": "\\+\\+\\s*n|n\\s*\\+\\+|n\\s*\\+=\\s*1",
+          "mensaje": "inc() debe incrementar n"
+        },
+        {
+          "regex": "\\}\\s*;",
+          "mensaje": "La clase termina en };"
+        }
+      ],
+      "explicacion": "En C++ la clase acaba en };. El inicializador int n = 0; evita tener que escribir un constructor solo para eso.",
+      "dificultad": 2,
+      "temas": [
+        "clases",
+        "encapsulacion"
+      ]
+    },
+    {
+      "id": "cpp-u2-01",
+      "curso": "cpp",
+      "unidad": "Unidad 2 · Herencia y polimorfismo",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "struct Animal {\n  virtual std::string habla() const { return \"...\"; }\n  virtual ~Animal() = default;\n};\nstruct Perro : Animal {\n  std::string habla() const override { return \"Guau\"; }\n};\n\nint main() {\n  Perro p;\n  Animal& a = p;\n  std::cout << a.habla();\n}",
+      "opciones": [
+        "Guau",
+        "...",
+        "Guau...",
+        "Error de compilación"
+      ],
+      "respuesta": 0,
+      "explicacion": "habla es virtual: a través de una referencia (o puntero) a la base se ejecuta la versión del tipo real del objeto, Perro. Es el enlace dinámico.",
+      "dificultad": 2,
+      "temas": [
+        "polimorfismo",
+        "virtual"
+      ]
+    },
+    {
+      "id": "cpp-u2-02",
+      "curso": "cpp",
+      "unidad": "Unidad 2 · Herencia y polimorfismo",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla? Ojo: ahora habla no es virtual.",
+      "codigo": "struct Animal {\n  std::string habla() const { return \"...\"; }\n};\nstruct Perro : Animal {\n  std::string habla() const { return \"Guau\"; }\n};\n\nint main() {\n  Perro p;\n  Animal* a = &p;\n  std::cout << a->habla();\n}",
+      "opciones": [
+        "...",
+        "Guau",
+        "Guau...",
+        "Error de compilación"
+      ],
+      "respuesta": 0,
+      "explicacion": "Sin virtual el enlace es estático: se usa el tipo del puntero (Animal*), no el del objeto. Perro::habla oculta a la de Animal pero no la sobrescribe.",
+      "dificultad": 3,
+      "temas": [
+        "polimorfismo",
+        "enlace-estatico"
+      ]
+    },
+    {
+      "id": "cpp-u2-03",
+      "curso": "cpp",
+      "unidad": "Unidad 2 · Herencia y polimorfismo",
+      "nivel": 2,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe lo que falta para que area sea una función virtual pura.",
+      "codigo": "class Forma {\npublic:\n  virtual double area() const ____;\n};",
+      "respuesta": [
+        "= 0",
+        "=0"
+      ],
+      "explicacion": "= 0 declara una función virtual pura: la clase pasa a ser abstracta y las derivadas concretas deben implementarla.",
+      "dificultad": 2,
+      "temas": [
+        "virtual-pura",
+        "clases-abstractas"
+      ]
+    },
+    {
+      "id": "cpp-u2-04",
+      "curso": "cpp",
+      "unidad": "Unidad 2 · Herencia y polimorfismo",
+      "nivel": 2,
+      "tipo": "verdadero-falso",
+      "enunciado": "Una clase con al menos una función virtual pura no se puede instanciar.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. Es una clase abstracta: solo se pueden crear objetos de derivadas que implementen todas las funciones virtuales puras, aunque sí se usan punteros y referencias a ella.",
+      "dificultad": 1,
+      "temas": [
+        "clases-abstractas"
+      ]
+    },
+    {
+      "id": "cpp-u2-05",
+      "curso": "cpp",
+      "unidad": "Unidad 2 · Herencia y polimorfismo",
+      "nivel": 2,
+      "tipo": "concepto",
+      "enunciado": "¿Por qué la clase base de una jerarquía polimórfica debe tener destructor virtual?",
+      "codigo": null,
+      "opciones": [
+        "Para que delete sobre un puntero a la base llame también al destructor de la derivada",
+        "Para que el constructor de la derivada se ejecute primero",
+        "Porque si no la clase no compila",
+        "Para que el objeto se destruya en la pila en lugar del heap"
+      ],
+      "respuesta": 0,
+      "explicacion": "Con Base* p = new Derivada; delete p; sin destructor virtual solo se ejecuta ~Base(): comportamiento indefinido y posibles fugas de recursos de la derivada.",
+      "dificultad": 2,
+      "temas": [
+        "destructor-virtual",
+        "polimorfismo"
+      ]
+    },
+    {
+      "id": "cpp-u2-06",
+      "curso": "cpp",
+      "unidad": "Unidad 2 · Herencia y polimorfismo",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "struct B {\n  B()  { std::cout << \"B\"; }\n  ~B() { std::cout << \"~B\"; }\n};\nstruct D : B {\n  D()  { std::cout << \"D\"; }\n  ~D() { std::cout << \"~D\"; }\n};\n\nint main() { D d; }",
+      "opciones": [
+        "BD~D~B",
+        "DB~B~D",
+        "BD~B~D",
+        "DB~D~B"
+      ],
+      "respuesta": 0,
+      "explicacion": "Se construye primero la base y luego la derivada; la destrucción va en orden inverso: primero ~D y después ~B.",
+      "dificultad": 2,
+      "temas": [
+        "herencia",
+        "constructor",
+        "destructor"
+      ]
+    },
+    {
+      "id": "cpp-u2-07",
+      "curso": "cpp",
+      "unidad": "Unidad 2 · Herencia y polimorfismo",
+      "nivel": 2,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada palabra clave con su efecto.",
+      "codigo": null,
+      "pares": [
+        [
+          "virtual",
+          "Activa el enlace dinámico del método"
+        ],
+        [
+          "override",
+          "Comprueba que se sobrescribe un método virtual de la base"
+        ],
+        [
+          "final",
+          "Impide seguir sobrescribiendo el método o heredando de la clase"
+        ],
+        [
+          "= 0",
+          "Declara una función virtual pura"
+        ]
+      ],
+      "explicacion": "override no cambia el comportamiento pero hace que el compilador avise si la firma no coincide con ninguna virtual de la base: evita errores silenciosos.",
+      "dificultad": 2,
+      "temas": [
+        "virtual",
+        "override",
+        "final"
+      ]
+    },
+    {
+      "id": "cpp-u2-08",
+      "curso": "cpp",
+      "unidad": "Unidad 2 · Herencia y polimorfismo",
+      "nivel": 2,
+      "tipo": "ordena-lineas",
+      "enunciado": "class Derivada : public Base { Miembro m; };\nOrdena lo que ocurre desde que se crea Derivada d; hasta que se destruye.",
+      "codigo": null,
+      "lineas": [
+        "Constructor de Base",
+        "Constructor del miembro m",
+        "Cuerpo del constructor de Derivada",
+        "Cuerpo del destructor de Derivada",
+        "Destructor del miembro m",
+        "Destructor de Base"
+      ],
+      "explicacion": "Construcción: bases, después miembros (en orden de declaración) y por último el cuerpo del constructor. La destrucción es exactamente el orden inverso.",
+      "dificultad": 3,
+      "temas": [
+        "herencia",
+        "orden-de-construccion"
+      ]
+    },
+    {
+      "id": "cpp-u2-09",
+      "curso": "cpp",
+      "unidad": "Unidad 2 · Herencia y polimorfismo",
+      "nivel": 2,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa el constructor de Perro para que llame al constructor de Animal con el nombre.",
+      "codigo": "class Perro : public Animal {\npublic:\n  Perro(std::string n) ____ {}\n};",
+      "opciones": [
+        ": Animal(n)",
+        ": super(n)",
+        "= Animal(n)",
+        ": base(n)"
+      ],
+      "respuesta": 0,
+      "explicacion": "En C++ el constructor de la base se llama en la lista de inicialización: Perro(std::string n) : Animal(n) {}. Es el equivalente a super(n) de Ruby.",
+      "dificultad": 2,
+      "temas": [
+        "herencia",
+        "lista-de-inicializacion"
+      ]
+    },
+    {
+      "id": "cpp-u2-10",
+      "curso": "cpp",
+      "unidad": "Unidad 2 · Herencia y polimorfismo",
+      "nivel": 2,
+      "tipo": "escribe-codigo",
+      "enunciado": "Declara una clase abstracta Forma con un método virtual puro double area() const y un destructor virtual.",
+      "codigo": null,
+      "solucion": "class Forma {\npublic:\n  virtual double area() const = 0;\n  virtual ~Forma() = default;\n};",
+      "comprobacion": [
+        {
+          "regex": "(class|struct)\\s+Forma",
+          "mensaje": "Define class Forma"
+        },
+        {
+          "regex": "virtual\\s+double\\s+area\\s*\\(\\s*\\)\\s*const\\s*=\\s*0",
+          "mensaje": "area debe ser virtual double area() const = 0"
+        },
+        {
+          "regex": "virtual\\s+~\\s*Forma\\s*\\(\\s*\\)",
+          "mensaje": "Añade un destructor virtual ~Forma()"
+        },
+        {
+          "regex": "\\}\\s*;",
+          "mensaje": "La clase termina en };"
+        }
+      ],
+      "explicacion": "= 0 la hace abstracta y el destructor virtual garantiza que delete sobre un Forma* destruya bien a las derivadas. = default o {} valen para el cuerpo.",
+      "dificultad": 2,
+      "temas": [
+        "clases-abstractas",
+        "destructor-virtual"
+      ]
+    },
+    {
+      "id": "cpp-u3-01",
+      "curso": "cpp",
+      "unidad": "Unidad 3 · Plantillas",
+      "nivel": 3,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe la palabra que convierte esta función en una plantilla.",
+      "codigo": "____ <typename T>\nT maximo(T a, T b) {\n  return a > b ? a : b;\n}",
+      "respuesta": [
+        "template"
+      ],
+      "explicacion": "template <typename T> declara un parámetro de tipo T. El compilador genera una versión de maximo para cada tipo con el que se use.",
+      "dificultad": 1,
+      "temas": [
+        "plantillas"
+      ]
+    },
+    {
+      "id": "cpp-u3-02",
+      "curso": "cpp",
+      "unidad": "Unidad 3 · Plantillas",
+      "nivel": 3,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "template <typename T>\nT maximo(T a, T b) { return a > b ? a : b; }\n\nint main() {\n  std::cout << maximo(3, 7) << \" \" << maximo<double>(2, 2.5);\n}",
+      "opciones": [
+        "7 2.5",
+        "7 2",
+        "3 2.5",
+        "Error de compilación"
+      ],
+      "respuesta": 0,
+      "explicacion": "maximo(3, 7) deduce T = int. Con maximo<double> el tipo se fija explícitamente: el 2 se convierte a 2.0 y gana 2.5.",
+      "dificultad": 2,
+      "temas": [
+        "plantillas",
+        "deduccion"
+      ]
+    },
+    {
+      "id": "cpp-u3-03",
+      "curso": "cpp",
+      "unidad": "Unidad 3 · Plantillas",
+      "nivel": 3,
+      "tipo": "verdadero-falso",
+      "enunciado": "Con template <typename T> T maximo(T a, T b), la llamada maximo(3, 2.5) compila y T se deduce como double.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. El primer argumento deduce T = int y el segundo T = double: conflicto y error de compilación. Se arregla con maximo<double>(3, 2.5).",
+      "dificultad": 3,
+      "temas": [
+        "plantillas",
+        "deduccion"
+      ]
+    },
+    {
+      "id": "cpp-u3-04",
+      "curso": "cpp",
+      "unidad": "Unidad 3 · Plantillas",
+      "nivel": 3,
+      "tipo": "concepto",
+      "enunciado": "¿Por qué la definición de una plantilla suele ir entera en el fichero de cabecera (.h)?",
+      "codigo": null,
+      "opciones": [
+        "Porque el compilador necesita ver la definición completa para instanciarla con cada tipo",
+        "Porque las plantillas no se pueden compilar en un .cpp",
+        "Porque así el ejecutable ocupa menos",
+        "Porque el enlazador no admite plantillas"
+      ],
+      "respuesta": 0,
+      "explicacion": "Una plantilla no es código hasta que se instancia. Cada .cpp que use Caja<int> necesita ver la definición para generar ese código.",
+      "dificultad": 2,
+      "temas": [
+        "plantillas",
+        "cabeceras"
+      ]
+    },
+    {
+      "id": "cpp-u3-05",
+      "curso": "cpp",
+      "unidad": "Unidad 3 · Plantillas",
+      "nivel": 3,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa la declaración de una Pila de enteros a partir de la plantilla de clase Pila.",
+      "codigo": "template <typename T>\nclass Pila { /* ... */ };\n\nPila____ p;",
+      "opciones": [
+        "<int>",
+        "(int)",
+        "[int]",
+        "{int}"
+      ],
+      "respuesta": 0,
+      "explicacion": "Los argumentos de plantilla van entre ángulos: Pila<int>, como std::vector<int>.",
+      "dificultad": 1,
+      "temas": [
+        "plantillas-de-clase"
+      ]
+    },
+    {
+      "id": "cpp-u3-06",
+      "curso": "cpp",
+      "unidad": "Unidad 3 · Plantillas",
+      "nivel": 3,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "template <typename T>\nstd::string tipo(T) { return \"otro\"; }\n\ntemplate <>\nstd::string tipo<int>(int) { return \"int\"; }\n\nint main() {\n  std::cout << tipo(1) << \" \" << tipo(1.0) << \" \" << tipo('a');\n}",
+      "opciones": [
+        "int otro otro",
+        "int otro int",
+        "otro otro otro",
+        "int int int"
+      ],
+      "respuesta": 0,
+      "explicacion": "template <> define una especialización completa para int. 1.0 es double y 'a' es char, así que usan la plantilla general aunque char se pueda convertir a int.",
+      "dificultad": 3,
+      "temas": [
+        "especializacion"
+      ]
+    },
+    {
+      "id": "cpp-u3-07",
+      "curso": "cpp",
+      "unidad": "Unidad 3 · Plantillas",
+      "nivel": 3,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada construcción con su significado.",
+      "codigo": null,
+      "pares": [
+        [
+          "template <typename T>",
+          "Parámetro de tipo"
+        ],
+        [
+          "template <int N>",
+          "Parámetro no-tipo (un valor constante)"
+        ],
+        [
+          "template <>",
+          "Especialización completa"
+        ],
+        [
+          "Caja<int>",
+          "Instanciación de la plantilla con int"
+        ]
+      ],
+      "explicacion": "Los parámetros no-tipo se usan, por ejemplo, en std::array<int, 5>. La especialización da una implementación distinta para un tipo concreto.",
+      "dificultad": 2,
+      "temas": [
+        "plantillas",
+        "especializacion"
+      ]
+    },
+    {
+      "id": "cpp-u3-08",
+      "curso": "cpp",
+      "unidad": "Unidad 3 · Plantillas",
+      "nivel": 3,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas de una función plantilla que suma los elementos de un vector.",
+      "codigo": null,
+      "lineas": [
+        "template <typename T>",
+        "T suma(const std::vector<T>& v) {",
+        "  T total{};",
+        "  for (const T& x : v) total += x;",
+        "  return total;",
+        "}"
+      ],
+      "explicacion": "La cabecera template va justo antes de la función. T total{} inicializa a cero (o al valor por defecto del tipo) antes de acumular.",
+      "dificultad": 2,
+      "temas": [
+        "plantillas",
+        "vector"
+      ]
+    },
+    {
+      "id": "cpp-u3-09",
+      "curso": "cpp",
+      "unidad": "Unidad 3 · Plantillas",
+      "nivel": 3,
+      "tipo": "concepto",
+      "enunciado": "¿Cuándo se comprueba que el tipo T tiene las operaciones que usa una plantilla (por ejemplo, operator>)?",
+      "codigo": null,
+      "opciones": [
+        "En tiempo de compilación, al instanciar la plantilla con ese tipo",
+        "En tiempo de ejecución, como el duck typing de Ruby",
+        "Nunca: si falta, el programa se cuelga",
+        "Al enlazar, en el linker"
+      ],
+      "respuesta": 0,
+      "explicacion": "Las plantillas son el \"duck typing\" de C++, pero comprobado al compilar: si T no tiene operator>, maximo<T> da error de compilación. En Ruby el fallo aparece al ejecutar.",
+      "dificultad": 2,
+      "temas": [
+        "plantillas",
+        "duck-typing"
+      ]
+    },
+    {
+      "id": "cpp-u3-10",
+      "curso": "cpp",
+      "unidad": "Unidad 3 · Plantillas",
+      "nivel": 3,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe una función plantilla intercambia que intercambie dos valores de tipo T recibidos por referencia.",
+      "codigo": null,
+      "solucion": "template <typename T>\nvoid intercambia(T& a, T& b) {\n  T tmp = a;\n  a = b;\n  b = tmp;\n}",
+      "comprobacion": [
+        {
+          "regex": "template\\s*<\\s*(typename|class)\\s+T\\s*>",
+          "mensaje": "Empieza con template <typename T>"
+        },
+        {
+          "regex": "void\\s+intercambia\\s*\\(",
+          "mensaje": "La función se llama intercambia y devuelve void"
+        },
+        {
+          "regex": "intercambia\\s*\\(\\s*T\\s*&\\s*\\w+\\s*,\\s*T\\s*&\\s*\\w+\\s*\\)",
+          "mensaje": "Recibe dos T& (por referencia)"
+        },
+        {
+          "regex": "T\\s+\\w+\\s*=|std::swap|auto\\s+\\w+\\s*=",
+          "mensaje": "Usa una variable temporal (o std::swap)"
+        }
+      ],
+      "explicacion": "Hay que recibir por referencia (T&): por valor se intercambiarían copias y las variables originales no cambiarían.",
+      "dificultad": 2,
+      "temas": [
+        "plantillas",
+        "referencias"
+      ]
+    },
+    {
+      "id": "cpp-u4-01",
+      "curso": "cpp",
+      "unidad": "Unidad 4 · Punteros, referencias y memoria",
+      "nivel": 4,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  int x = 5;\n  int* p = &x;\n  *p = 8;\n  int& r = x;\n  r += 2;\n  std::cout << x;\n}",
+      "opciones": [
+        "10",
+        "5",
+        "8",
+        "7"
+      ],
+      "respuesta": 0,
+      "explicacion": "*p = 8 modifica x a través del puntero. r es otro nombre para x, así que r += 2 deja x en 10.",
+      "dificultad": 2,
+      "temas": [
+        "punteros",
+        "referencias"
+      ]
+    },
+    {
+      "id": "cpp-u4-02",
+      "curso": "cpp",
+      "unidad": "Unidad 4 · Punteros, referencias y memoria",
+      "nivel": 4,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada expresión con su significado.",
+      "codigo": null,
+      "pares": [
+        [
+          "&x",
+          "Dirección de memoria de x"
+        ],
+        [
+          "*p",
+          "Valor al que apunta p"
+        ],
+        [
+          "int& r = x;",
+          "Referencia: otro nombre para x"
+        ],
+        [
+          "nullptr",
+          "Puntero que no apunta a nada"
+        ]
+      ],
+      "explicacion": "& en una expresión obtiene la dirección; en una declaración crea una referencia. * en una expresión desreferencia; en una declaración crea un puntero.",
+      "dificultad": 1,
+      "temas": [
+        "punteros",
+        "referencias"
+      ]
+    },
+    {
+      "id": "cpp-u4-03",
+      "curso": "cpp",
+      "unidad": "Unidad 4 · Punteros, referencias y memoria",
+      "nivel": 4,
+      "tipo": "verdadero-falso",
+      "enunciado": "Una referencia se puede reasignar después para que pase a referirse a otra variable.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. Una referencia se liga a su variable al inicializarse y no cambia: r = y; copia el valor de y en x, no cambia a qué se refiere r. Un puntero sí se puede reasignar.",
+      "dificultad": 2,
+      "temas": [
+        "referencias"
+      ]
+    },
+    {
+      "id": "cpp-u4-04",
+      "curso": "cpp",
+      "unidad": "Unidad 4 · Punteros, referencias y memoria",
+      "nivel": 4,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe lo que falta para liberar correctamente el array.",
+      "codigo": "int* v = new int[10];\n// ... usar v ...\n____ v;",
+      "respuesta": [
+        "delete[]"
+      ],
+      "explicacion": "Lo creado con new[] se libera con delete[]; lo creado con new, con delete. Mezclarlos es comportamiento indefinido. Mejor aún: std::vector o std::unique_ptr<int[]>.",
+      "dificultad": 2,
+      "temas": [
+        "memoria-dinamica",
+        "delete"
+      ]
+    },
+    {
+      "id": "cpp-u4-05",
+      "curso": "cpp",
+      "unidad": "Unidad 4 · Punteros, referencias y memoria",
+      "nivel": 4,
+      "tipo": "concepto",
+      "enunciado": "Un recurso tiene un único dueño y debe liberarse solo cuando ese dueño desaparece. ¿Qué puntero inteligente usas?",
+      "codigo": null,
+      "opciones": [
+        "std::unique_ptr",
+        "std::shared_ptr",
+        "std::weak_ptr",
+        "std::auto_ptr"
+      ],
+      "respuesta": 0,
+      "explicacion": "unique_ptr expresa propiedad exclusiva, no se copia (solo se mueve) y no tiene sobrecoste. shared_ptr es para propiedad compartida; auto_ptr se eliminó en C++17.",
+      "dificultad": 2,
+      "temas": [
+        "punteros-inteligentes",
+        "unique_ptr"
+      ]
+    },
+    {
+      "id": "cpp-u4-06",
+      "curso": "cpp",
+      "unidad": "Unidad 4 · Punteros, referencias y memoria",
+      "nivel": 4,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "void f(int a)  { a = 1; }\nvoid g(int& a) { a = 2; }\n\nint main() {\n  int x = 0;\n  f(x);\n  std::cout << x;\n  g(x);\n  std::cout << x;\n}",
+      "opciones": [
+        "02",
+        "12",
+        "00",
+        "22"
+      ],
+      "respuesta": 0,
+      "explicacion": "f recibe una copia: x sigue a 0. g recibe una referencia y modifica la x original a 2.",
+      "dificultad": 2,
+      "temas": [
+        "paso-por-referencia",
+        "paso-por-valor"
+      ]
+    },
+    {
+      "id": "cpp-u4-07",
+      "curso": "cpp",
+      "unidad": "Unidad 4 · Punteros, referencias y memoria",
+      "nivel": 4,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  auto a = std::make_shared<int>(7);\n  auto b = a;\n  {\n    auto c = a;\n    std::cout << a.use_count();\n  }\n  std::cout << a.use_count();\n}",
+      "opciones": [
+        "32",
+        "33",
+        "21",
+        "11"
+      ],
+      "respuesta": 0,
+      "explicacion": "a, b y c comparten el mismo int: use_count es 3. Al cerrar el bloque se destruye c y baja a 2.",
+      "dificultad": 3,
+      "temas": [
+        "shared_ptr"
+      ]
+    },
+    {
+      "id": "cpp-u4-08",
+      "curso": "cpp",
+      "unidad": "Unidad 4 · Punteros, referencias y memoria",
+      "nivel": 4,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa para transferir la propiedad del unique_ptr p a q.",
+      "codigo": "std::unique_ptr<int> p = std::make_unique<int>(5);\nstd::unique_ptr<int> q = ____;",
+      "opciones": [
+        "std::move(p)",
+        "p",
+        "&p",
+        "*p"
+      ],
+      "respuesta": 0,
+      "explicacion": "unique_ptr no se puede copiar, solo mover. Tras std::move(p), q es el dueño y p queda vacío (nullptr).",
+      "dificultad": 2,
+      "temas": [
+        "unique_ptr",
+        "move"
+      ]
+    },
+    {
+      "id": "cpp-u4-09",
+      "curso": "cpp",
+      "unidad": "Unidad 4 · Punteros, referencias y memoria",
+      "nivel": 4,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas para usar memoria dinámica sin fugas y sin dejar un puntero colgante.",
+      "codigo": null,
+      "lineas": [
+        "int* p = new int(42);",
+        "std::cout << *p;",
+        "delete p;",
+        "p = nullptr;"
+      ],
+      "explicacion": "Se reserva, se usa, se libera y se anula el puntero para no usarlo por error tras el delete. En código moderno se prefiere std::unique_ptr, que lo hace solo (RAII).",
+      "dificultad": 2,
+      "temas": [
+        "memoria-dinamica",
+        "new",
+        "delete"
+      ]
+    },
+    {
+      "id": "cpp-u4-10",
+      "curso": "cpp",
+      "unidad": "Unidad 4 · Punteros, referencias y memoria",
+      "nivel": 4,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe una función void duplica(int& n) que duplique el valor de la variable que recibe.",
+      "codigo": null,
+      "solucion": "void duplica(int& n) {\n  n *= 2;\n}",
+      "comprobacion": [
+        {
+          "regex": "void\\s+duplica\\s*\\(\\s*int\\s*&\\s*\\w+\\s*\\)",
+          "mensaje": "La firma es void duplica(int& n)"
+        },
+        {
+          "regex": "\\w+\\s*\\*=\\s*2|\\w+\\s*=\\s*\\w+\\s*\\*\\s*2|\\w+\\s*=\\s*2\\s*\\*\\s*\\w+|\\w+\\s*\\+=\\s*\\w+",
+          "mensaje": "Multiplica n por 2"
+        }
+      ],
+      "explicacion": "Con int& n la función trabaja sobre la variable original del que llama. Con int n solo duplicaría una copia.",
+      "dificultad": 2,
+      "temas": [
+        "referencias",
+        "funciones"
+      ]
+    },
+    {
+      "id": "cpp-u5-01",
+      "curso": "cpp",
+      "unidad": "Unidad 5 · STL",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  std::vector<int> v = {3, 1, 2};\n  v.push_back(5);\n  std::sort(v.begin(), v.end());\n  std::cout << v.front() << v.back() << v.size();\n}",
+      "opciones": [
+        "154",
+        "354",
+        "153",
+        "524"
+      ],
+      "respuesta": 0,
+      "explicacion": "Tras push_back y sort, v = {1, 2, 3, 5}: front() es 1, back() es 5 y size() es 4.",
+      "dificultad": 2,
+      "temas": [
+        "vector",
+        "sort"
+      ]
+    },
+    {
+      "id": "cpp-u5-02",
+      "curso": "cpp",
+      "unidad": "Unidad 5 · STL",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  std::map<std::string, int> m;\n  m[\"pera\"] = 2;\n  m[\"manzana\"] = 5;\n  m[\"kiwi\"] = 1;\n  for (const auto& [k, val] : m) std::cout << k[0];\n}",
+      "opciones": [
+        "kmp",
+        "pmk",
+        "mkp",
+        "El orden no está definido"
+      ],
+      "respuesta": 0,
+      "explicacion": "std::map mantiene las claves ordenadas (aquí, alfabéticamente): kiwi, manzana, pera. Un unordered_map no garantizaría ningún orden.",
+      "dificultad": 2,
+      "temas": [
+        "map",
+        "orden"
+      ]
+    },
+    {
+      "id": "cpp-u5-03",
+      "curso": "cpp",
+      "unidad": "Unidad 5 · STL",
+      "nivel": 5,
+      "tipo": "verdadero-falso",
+      "enunciado": "Leer m[\"uva\"] en un std::map<std::string, int> que no tiene esa clave lanza una excepción.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. operator[] inserta la clave con un valor por defecto (0) y lo devuelve. El que lanza std::out_of_range es m.at(\"uva\"). Para consultar sin insertar: find o count.",
+      "dificultad": 3,
+      "temas": [
+        "map",
+        "operator[]"
+      ]
+    },
+    {
+      "id": "cpp-u5-04",
+      "curso": "cpp",
+      "unidad": "Unidad 5 · STL",
+      "nivel": 5,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada contenedor con su característica principal.",
+      "codigo": null,
+      "pares": [
+        [
+          "std::vector",
+          "Array dinámico contiguo, acceso por índice O(1)"
+        ],
+        [
+          "std::map",
+          "Pares clave-valor ordenados por clave"
+        ],
+        [
+          "std::unordered_map",
+          "Tabla hash, sin orden"
+        ],
+        [
+          "std::set",
+          "Elementos únicos y ordenados"
+        ]
+      ],
+      "explicacion": "map y set suelen ser árboles equilibrados (búsqueda O(log n)); unordered_map es una tabla hash (O(1) en promedio). vector es el equivalente al Array de Ruby.",
+      "dificultad": 2,
+      "temas": [
+        "contenedores",
+        "stl"
+      ]
+    },
+    {
+      "id": "cpp-u5-05",
+      "curso": "cpp",
+      "unidad": "Unidad 5 · STL",
+      "nivel": 5,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el tipo más corto para declarar el iterador.",
+      "codigo": "std::vector<int> v = {1, 2, 3};\nfor (____ it = v.begin(); it != v.end(); ++it)\n  std::cout << *it;",
+      "respuesta": [
+        "auto",
+        "std::vector<int>::iterator"
+      ],
+      "explicacion": "auto deduce std::vector<int>::iterator a partir de v.begin(). Con *it se accede al elemento.",
+      "dificultad": 1,
+      "temas": [
+        "iteradores",
+        "auto"
+      ]
+    },
+    {
+      "id": "cpp-u5-06",
+      "curso": "cpp",
+      "unidad": "Unidad 5 · STL",
+      "nivel": 5,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa para contar cuántos elementos de v son mayores que 2.",
+      "codigo": "int n = std::____(v.begin(), v.end(),\n                  [](int x) { return x > 2; });",
+      "opciones": [
+        "count_if",
+        "count",
+        "find_if",
+        "accumulate"
+      ],
+      "respuesta": 0,
+      "explicacion": "count_if cuenta los elementos que cumplen el predicado. count compara con un valor, find_if devuelve un iterador al primero que cumple y accumulate suma.",
+      "dificultad": 2,
+      "temas": [
+        "algoritmos",
+        "lambdas"
+      ]
+    },
+    {
+      "id": "cpp-u5-07",
+      "curso": "cpp",
+      "unidad": "Unidad 5 · STL",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  std::string s = \"hola\";\n  s += \" mundo\";\n  std::cout << s.size() << s.substr(5, 3);\n}",
+      "opciones": [
+        "10mun",
+        "9mun",
+        "10mund",
+        "10 mu"
+      ],
+      "respuesta": 0,
+      "explicacion": "\"hola mundo\" tiene 10 caracteres. substr(5, 3) toma 3 caracteres empezando en la posición 5 (la m): \"mun\".",
+      "dificultad": 2,
+      "temas": [
+        "string",
+        "substr"
+      ]
+    },
+    {
+      "id": "cpp-u5-08",
+      "curso": "cpp",
+      "unidad": "Unidad 5 · STL",
+      "nivel": 5,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas para que el programa imprima 14.",
+      "codigo": null,
+      "lineas": [
+        "std::vector<int> v;",
+        "for (int i = 1; i <= 3; ++i) v.push_back(i * i);",
+        "int total = std::accumulate(v.begin(), v.end(), 0);",
+        "std::cout << total;"
+      ],
+      "explicacion": "v = {1, 4, 9} y accumulate los suma empezando en 0: 14. accumulate es el reduce(:+) de Ruby y está en <numeric>.",
+      "dificultad": 2,
+      "temas": [
+        "vector",
+        "accumulate"
+      ]
+    },
+    {
+      "id": "cpp-u5-09",
+      "curso": "cpp",
+      "unidad": "Unidad 5 · STL",
+      "nivel": 5,
+      "tipo": "concepto",
+      "enunciado": "¿Qué puede pasarles a los iteradores de un std::vector después de un push_back?",
+      "codigo": null,
+      "opciones": [
+        "Pueden quedar invalidados si el vector tiene que reservar más memoria",
+        "Nada: los iteradores de vector nunca se invalidan",
+        "Pasan a apuntar automáticamente al nuevo elemento",
+        "Se convierten en nullptr"
+      ],
+      "respuesta": 0,
+      "explicacion": "Si size() supera capacity(), el vector reserva otro bloque y mueve los elementos: iteradores, punteros y referencias anteriores quedan colgando.",
+      "dificultad": 3,
+      "temas": [
+        "vector",
+        "iteradores",
+        "invalidacion"
+      ]
+    },
+    {
+      "id": "cpp-u5-10",
+      "curso": "cpp",
+      "unidad": "Unidad 5 · STL",
+      "nivel": 5,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe una función int suma(const std::vector<int>& v) que devuelva la suma de sus elementos.",
+      "codigo": null,
+      "solucion": "int suma(const std::vector<int>& v) {\n  int total = 0;\n  for (int x : v) total += x;\n  return total;\n}",
+      "comprobacion": [
+        {
+          "regex": "int\\s+suma\\s*\\(\\s*const\\s+std::vector\\s*<\\s*int\\s*>\\s*&\\s*\\w+\\s*\\)",
+          "mensaje": "La firma es int suma(const std::vector<int>& v)"
+        },
+        {
+          "regex": "\\bfor\\s*\\(|accumulate|while\\s*\\(",
+          "mensaje": "Recorre el vector (for) o usa std::accumulate"
+        },
+        {
+          "regex": "\\breturn\\b",
+          "mensaje": "Devuelve el resultado con return"
+        }
+      ],
+      "explicacion": "Pasar por const& evita copiar el vector. Alternativa en una línea: return std::accumulate(v.begin(), v.end(), 0);",
+      "dificultad": 2,
+      "temas": [
+        "vector",
+        "funciones"
+      ]
+    }
+  ]
 }
