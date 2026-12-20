@@ -5,6 +5,7 @@
   "icono": "⚙️",
   "sigla": "C++",
   "color": "#3D8BFF",
+  "metaValoracion": 100,
   "unidades": [
     {
       "id": "u1",
@@ -154,8 +155,147 @@
     {
       "id": "u6",
       "titulo": "Unidad 6",
-      "subtitulo": "Excepciones y buenas prácticas",
-      "lecciones": []
+      "subtitulo": "Excepciones",
+      "lecciones": [
+        {
+          "id": "cpp-u6-l1",
+          "titulo": "Excepciones",
+          "descripcion": "throw, try/catch, jerarquía de std::exception, noexcept y RAII al lanzar.",
+          "objetivos": [
+            "Predecir qué catch captura cada excepción",
+            "Relanzar sin perder el tipo",
+            "Definir excepciones propias"
+          ],
+          "preguntas": [
+            "cpp-u6-01",
+            "cpp-u6-02",
+            "cpp-u6-03",
+            "cpp-u6-04",
+            "cpp-u6-05",
+            "cpp-u6-06",
+            "cpp-u6-07",
+            "cpp-u6-08",
+            "cpp-u6-09",
+            "cpp-u6-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "titulo": "Unidad 7",
+      "subtitulo": "Movimiento y punteros inteligentes",
+      "lecciones": [
+        {
+          "id": "cpp-u7-l1",
+          "titulo": "Semántica de movimiento",
+          "descripcion": "std::move, constructores de movimiento, elisión de copia, shared_ptr, weak_ptr y reglas de 0 y 5.",
+          "objetivos": [
+            "Distinguir copia y movimiento",
+            "Usar shared_ptr y weak_ptr",
+            "Aplicar las reglas del cero y del cinco"
+          ],
+          "preguntas": [
+            "cpp-u7-01",
+            "cpp-u7-02",
+            "cpp-u7-03",
+            "cpp-u7-04",
+            "cpp-u7-05",
+            "cpp-u7-06",
+            "cpp-u7-07",
+            "cpp-u7-08",
+            "cpp-u7-09",
+            "cpp-u7-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "titulo": "Unidad 8",
+      "subtitulo": "Algoritmos y lambdas",
+      "lecciones": [
+        {
+          "id": "cpp-u8-l1",
+          "titulo": "Algoritmos y lambdas",
+          "descripcion": "Capturas, mutable, sort con comparador, erase-remove y búsqueda binaria.",
+          "objetivos": [
+            "Elegir la captura correcta",
+            "Ordenar con criterios propios",
+            "Borrar con el idioma erase-remove"
+          ],
+          "preguntas": [
+            "cpp-u8-01",
+            "cpp-u8-02",
+            "cpp-u8-03",
+            "cpp-u8-04",
+            "cpp-u8-05",
+            "cpp-u8-06",
+            "cpp-u8-07",
+            "cpp-u8-08",
+            "cpp-u8-09",
+            "cpp-u8-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u9",
+      "titulo": "Unidad 9",
+      "subtitulo": "Plantillas y C++ moderno",
+      "lecciones": [
+        {
+          "id": "cpp-u9-l1",
+          "titulo": "Plantillas y C++ moderno",
+          "descripcion": "Plantillas variádicas, fold expressions, constexpr, if constexpr, optional y structured bindings.",
+          "objetivos": [
+            "Escribir plantillas variádicas",
+            "Decidir en compilación con if constexpr",
+            "Usar optional y structured bindings"
+          ],
+          "preguntas": [
+            "cpp-u9-01",
+            "cpp-u9-02",
+            "cpp-u9-03",
+            "cpp-u9-04",
+            "cpp-u9-05",
+            "cpp-u9-06",
+            "cpp-u9-07",
+            "cpp-u9-08",
+            "cpp-u9-09",
+            "cpp-u9-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u10",
+      "titulo": "Unidad 10",
+      "subtitulo": "Herencia avanzada",
+      "lecciones": [
+        {
+          "id": "cpp-u10-l1",
+          "titulo": "Herencia avanzada",
+          "descripcion": "Virtuales en constructores, slicing, final, dynamic_cast, herencia virtual y diseño.",
+          "objetivos": [
+            "Evitar el object slicing",
+            "Resolver el diamante con herencia virtual",
+            "Diseñar interfaces con override y final"
+          ],
+          "preguntas": [
+            "cpp-u10-01",
+            "cpp-u10-02",
+            "cpp-u10-03",
+            "cpp-u10-04",
+            "cpp-u10-05",
+            "cpp-u10-06",
+            "cpp-u10-07",
+            "cpp-u10-08",
+            "cpp-u10-09",
+            "cpp-u10-10"
+          ]
+        }
+      ]
     }
   ],
   "preguntas": [
@@ -1323,6 +1463,1161 @@
       "temas": [
         "vector",
         "funciones"
+      ]
+    },
+    {
+      "id": "cpp-u6-01",
+      "curso": "cpp",
+      "unidad": "Unidad 6 · Excepciones",
+      "nivel": 6,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  try {\n    throw std::runtime_error(\"fallo\");\n  } catch (const std::exception& e) {\n    std::cout << e.what();\n  }\n}",
+      "opciones": [
+        "fallo",
+        "std::runtime_error",
+        "exception",
+        "Nada: el programa aborta"
+      ],
+      "respuesta": 0,
+      "explicacion": "runtime_error hereda de std::exception, así que el catch por referencia a la base la captura. what() devuelve el mensaje con el que se construyó.",
+      "dificultad": 1,
+      "temas": [
+        "excepciones",
+        "what"
+      ]
+    },
+    {
+      "id": "cpp-u6-02",
+      "curso": "cpp",
+      "unidad": "Unidad 6 · Excepciones",
+      "nivel": 6,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  try {\n    throw 42;\n  }\n  catch (double) { std::cout << \"double\"; }\n  catch (int) { std::cout << \"int\"; }\n  catch (...) { std::cout << \"otro\"; }\n}",
+      "opciones": [
+        "int",
+        "double",
+        "otro",
+        "doubleint"
+      ],
+      "respuesta": 0,
+      "explicacion": "Los catch se prueban en orden y NO hay conversiones aritméticas: un int no entra en catch (double). Entra en catch (int) y ya no se miran los siguientes. catch (...) captura cualquier cosa y debe ir el último.",
+      "dificultad": 2,
+      "temas": [
+        "excepciones",
+        "catch"
+      ]
+    },
+    {
+      "id": "cpp-u6-03",
+      "curso": "cpp",
+      "unidad": "Unidad 6 · Excepciones",
+      "nivel": 6,
+      "tipo": "verdadero-falso",
+      "enunciado": "Si una excepción escapa de un destructor, el programa normalmente termina llamando a std::terminate.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. Desde C++11 los destructores son noexcept por defecto, y si una excepción sale de una función noexcept se llama a std::terminate. Por eso un destructor nunca debe lanzar.",
+      "dificultad": 3,
+      "temas": [
+        "excepciones",
+        "destructor",
+        "noexcept"
+      ]
+    },
+    {
+      "id": "cpp-u6-04",
+      "curso": "cpp",
+      "unidad": "Unidad 6 · Excepciones",
+      "nivel": 6,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "struct R {\n  char c;\n  R(char c) : c(c) { std::cout << c; }\n  ~R() { std::cout << '~' << c; }\n};\n\nint main() {\n  try {\n    R a('A');\n    R b('B');\n    throw 1;\n  } catch (int) {\n    std::cout << \" catch\";\n  }\n}",
+      "opciones": [
+        "AB~B~A catch",
+        "AB catch~B~A",
+        "AB catch",
+        "AB~A~B catch"
+      ],
+      "respuesta": 0,
+      "explicacion": "Al lanzar, antes de entrar en el catch se destruyen los objetos locales del try en orden inverso (desenrollado de pila). Es la base de RAII: los recursos se liberan aunque haya excepciones.",
+      "dificultad": 3,
+      "temas": [
+        "excepciones",
+        "raii",
+        "destructor"
+      ]
+    },
+    {
+      "id": "cpp-u6-05",
+      "curso": "cpp",
+      "unidad": "Unidad 6 · Excepciones",
+      "nivel": 6,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe la palabra que promete al compilador que esta función nunca lanza excepciones.",
+      "codigo": "int suma(int a, int b) ____ {\n  return a + b;\n}",
+      "respuesta": [
+        "noexcept"
+      ],
+      "explicacion": "noexcept documenta la garantía y permite optimizaciones (por ejemplo, vector mueve en vez de copiar si el constructor de movimiento es noexcept). Si aun así se lanza, se llama a std::terminate.",
+      "dificultad": 2,
+      "temas": [
+        "noexcept"
+      ]
+    },
+    {
+      "id": "cpp-u6-06",
+      "curso": "cpp",
+      "unidad": "Unidad 6 · Excepciones",
+      "nivel": 6,
+      "tipo": "concepto",
+      "enunciado": "¿Por qué se recomienda capturar con catch (const std::exception& e) y no con catch (std::exception e)?",
+      "codigo": null,
+      "opciones": [
+        "Para no copiar el objeto y no cortarlo (slicing): what() sigue siendo el de la excepción real",
+        "Porque por valor no compila",
+        "Porque por referencia la excepción se relanza sola",
+        "Para que el catch sea más rápido de escribir"
+      ],
+      "respuesta": 0,
+      "explicacion": "Por valor se copia solo la parte std::exception de un runtime_error (slicing) y se pierde el polimorfismo. Por referencia const no hay copia y e.what() llama a la versión de la clase real.",
+      "dificultad": 2,
+      "temas": [
+        "excepciones",
+        "slicing"
+      ]
+    },
+    {
+      "id": "cpp-u6-07",
+      "curso": "cpp",
+      "unidad": "Unidad 6 · Excepciones",
+      "nivel": 6,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada excepción estándar con cuándo se lanza.",
+      "codigo": null,
+      "pares": [
+        [
+          "std::out_of_range",
+          "v.at(i) con un índice fuera de rango"
+        ],
+        [
+          "std::bad_alloc",
+          "new no consigue memoria"
+        ],
+        [
+          "std::invalid_argument",
+          "std::stoi(\"abc\")"
+        ],
+        [
+          "std::runtime_error",
+          "Error que solo se detecta en ejecución (uso general)"
+        ]
+      ],
+      "explicacion": "Todas heredan de std::exception. at comprueba límites (operator[] no), stoi lanza invalid_argument si no hay número y bad_alloc indica falta de memoria.",
+      "dificultad": 2,
+      "temas": [
+        "excepciones",
+        "stl"
+      ]
+    },
+    {
+      "id": "cpp-u6-08",
+      "curso": "cpp",
+      "unidad": "Unidad 6 · Excepciones",
+      "nivel": 6,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa para registrar el error y relanzar la MISMA excepción, sin copiarla.",
+      "codigo": "try {\n  procesa();\n} catch (const std::exception& e) {\n  registra(e.what());\n  ____;\n}",
+      "opciones": [
+        "throw",
+        "throw e",
+        "std::rethrow()",
+        "return"
+      ],
+      "respuesta": 0,
+      "explicacion": "throw; sin operando relanza la excepción actual tal cual, con su tipo real. throw e lanzaría una COPIA de tipo std::exception (slicing): un catch posterior de runtime_error ya no la cogería.",
+      "dificultad": 3,
+      "temas": [
+        "excepciones",
+        "relanzar"
+      ]
+    },
+    {
+      "id": "cpp-u6-09",
+      "curso": "cpp",
+      "unidad": "Unidad 6 · Excepciones",
+      "nivel": 6,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas para definir una excepción propia que herede de std::runtime_error.",
+      "codigo": null,
+      "lineas": [
+        "class SaldoInsuficiente : public std::runtime_error {",
+        "public:",
+        "  SaldoInsuficiente() : std::runtime_error(\"saldo insuficiente\") {}",
+        "};"
+      ],
+      "explicacion": "Heredar de runtime_error da what() gratis: basta con pasar el mensaje al constructor de la base en la lista de inicialización. No olvides el ; tras la llave de la clase.",
+      "dificultad": 2,
+      "temas": [
+        "excepciones",
+        "herencia"
+      ]
+    },
+    {
+      "id": "cpp-u6-10",
+      "curso": "cpp",
+      "unidad": "Unidad 6 · Excepciones",
+      "nivel": 6,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe double divide(double a, double b) que lance std::invalid_argument si b es 0 y si no devuelva a / b.",
+      "codigo": null,
+      "solucion": "double divide(double a, double b) {\n  if (b == 0) {\n    throw std::invalid_argument(\"división entre cero\");\n  }\n  return a / b;\n}",
+      "comprobacion": [
+        {
+          "regex": "double\\s+divide\\s*\\(\\s*double\\s+a\\s*,\\s*double\\s+b\\s*\\)",
+          "mensaje": "Declara double divide(double a, double b)"
+        },
+        {
+          "regex": "if\\s*\\(\\s*(b\\s*==\\s*0|0\\s*==\\s*b|!\\s*b)",
+          "mensaje": "Comprueba si b es 0"
+        },
+        {
+          "regex": "throw\\s+std::invalid_argument\\s*\\(",
+          "mensaje": "Lanza std::invalid_argument(\"…\")"
+        },
+        {
+          "regex": "return\\s+a\\s*/\\s*b",
+          "mensaje": "Devuelve a / b"
+        }
+      ],
+      "explicacion": "throw corta la función y busca el catch más cercano. Lanzar un tipo estándar con mensaje permite capturarlo con catch (const std::exception& e).",
+      "dificultad": 2,
+      "temas": [
+        "excepciones",
+        "throw"
+      ]
+    },
+    {
+      "id": "cpp-u7-01",
+      "curso": "cpp",
+      "unidad": "Unidad 7 · Movimiento y punteros inteligentes",
+      "nivel": 7,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  auto p = std::make_unique<int>(5);\n  auto q = std::move(p);\n  std::cout << (p ? \"p\" : \"nulo\") << \" \" << *q;\n}",
+      "opciones": [
+        "nulo 5",
+        "p 5",
+        "Error de compilación",
+        "nulo 0"
+      ],
+      "respuesta": 0,
+      "explicacion": "unique_ptr no se puede copiar, solo mover: al moverlo, q pasa a ser el dueño y p queda garantizadamente a nullptr.",
+      "dificultad": 2,
+      "temas": [
+        "unique_ptr",
+        "move"
+      ]
+    },
+    {
+      "id": "cpp-u7-02",
+      "curso": "cpp",
+      "unidad": "Unidad 7 · Movimiento y punteros inteligentes",
+      "nivel": 7,
+      "tipo": "concepto",
+      "enunciado": "¿Para qué sirve el parámetro T&& en un constructor de movimiento T(T&& otro)?",
+      "codigo": null,
+      "opciones": [
+        "Para enlazar con temporales (rvalues) y poder «robarles» sus recursos en vez de copiarlos",
+        "Para recibir una referencia a una referencia",
+        "Para que el parámetro sea constante",
+        "Para obligar a pasar un puntero"
+      ],
+      "respuesta": 0,
+      "explicacion": "Una referencia a rvalue se enlaza con objetos que van a desaparecer. El constructor de movimiento se queda con su memoria (por ejemplo, el puntero interno de un vector) y deja el origen vacío, lo que evita una copia cara.",
+      "dificultad": 2,
+      "temas": [
+        "move",
+        "rvalue"
+      ]
+    },
+    {
+      "id": "cpp-u7-03",
+      "curso": "cpp",
+      "unidad": "Unidad 7 · Movimiento y punteros inteligentes",
+      "nivel": 7,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla? (compilado como C++17)",
+      "codigo": "struct S {\n  S() {}\n  S(const S&) { std::cout << \"C\"; }\n  S(S&&) noexcept { std::cout << \"M\"; }\n};\n\nint main() {\n  S a;\n  S b = a;\n  S c = std::move(a);\n  S d = S();\n}",
+      "opciones": [
+        "CM",
+        "CMM",
+        "CC",
+        "CMC"
+      ],
+      "respuesta": 0,
+      "explicacion": "b = a copia (C) y c = std::move(a) mueve (M). En S d = S() no se llama a ninguno: desde C++17 la elisión de copia está garantizada y el temporal se construye directamente en d.",
+      "dificultad": 3,
+      "temas": [
+        "move",
+        "elision"
+      ]
+    },
+    {
+      "id": "cpp-u7-04",
+      "curso": "cpp",
+      "unidad": "Unidad 7 · Movimiento y punteros inteligentes",
+      "nivel": 7,
+      "tipo": "verdadero-falso",
+      "enunciado": "std::move(x) por sí mismo mueve el contenido de x a otro sitio.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. std::move solo convierte x en una referencia a rvalue (un static_cast<T&&>). Lo que mueve de verdad es el constructor o la asignación de movimiento que se elige después gracias a esa conversión.",
+      "dificultad": 2,
+      "temas": [
+        "move"
+      ]
+    },
+    {
+      "id": "cpp-u7-05",
+      "curso": "cpp",
+      "unidad": "Unidad 7 · Movimiento y punteros inteligentes",
+      "nivel": 7,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el método de shared_ptr que dice cuántos dueños comparten el objeto.",
+      "codigo": "auto p = std::make_shared<int>(1);\nauto q = p;\nstd::cout << p.____();   // imprime 2",
+      "respuesta": [
+        "use_count"
+      ],
+      "explicacion": "shared_ptr lleva un contador de referencias: cada copia lo incrementa y cada destrucción lo decrementa. Cuando llega a 0, se libera el objeto.",
+      "dificultad": 2,
+      "temas": [
+        "shared_ptr"
+      ]
+    },
+    {
+      "id": "cpp-u7-06",
+      "curso": "cpp",
+      "unidad": "Unidad 7 · Movimiento y punteros inteligentes",
+      "nivel": 7,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  std::weak_ptr<int> w;\n  {\n    auto s = std::make_shared<int>(7);\n    w = s;\n    std::cout << w.expired();\n  }\n  std::cout << w.expired();\n}",
+      "opciones": [
+        "01",
+        "00",
+        "11",
+        "10"
+      ],
+      "respuesta": 0,
+      "explicacion": "weak_ptr observa sin ser dueño (no suma al contador). Dentro del bloque el objeto vive (expired() es false → 0); al salir, s se destruye, el contador llega a 0 y w caduca (1).",
+      "dificultad": 3,
+      "temas": [
+        "weak_ptr",
+        "shared_ptr"
+      ]
+    },
+    {
+      "id": "cpp-u7-07",
+      "curso": "cpp",
+      "unidad": "Unidad 7 · Movimiento y punteros inteligentes",
+      "nivel": 7,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada función especial de la «regla de los cinco» con su papel.",
+      "codigo": null,
+      "pares": [
+        [
+          "~T()",
+          "Libera los recursos del objeto"
+        ],
+        [
+          "T(const T&)",
+          "Constructor de copia"
+        ],
+        [
+          "T(T&&)",
+          "Constructor de movimiento"
+        ],
+        [
+          "T& operator=(T&&)",
+          "Asignación por movimiento"
+        ]
+      ],
+      "explicacion": "Si una clase gestiona un recurso a mano y necesitas escribir una de ellas, normalmente necesitas las cinco: destructor, copia, asignación por copia, movimiento y asignación por movimiento.",
+      "dificultad": 2,
+      "temas": [
+        "regla-de-cinco"
+      ]
+    },
+    {
+      "id": "cpp-u7-08",
+      "curso": "cpp",
+      "unidad": "Unidad 7 · Movimiento y punteros inteligentes",
+      "nivel": 7,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa para prohibir que los objetos NoCopiable se copien.",
+      "codigo": "class NoCopiable {\npublic:\n  NoCopiable() = default;\n  NoCopiable(const NoCopiable&) ____;\n  NoCopiable& operator=(const NoCopiable&) = delete;\n};",
+      "opciones": [
+        "= delete",
+        "= default",
+        "= 0",
+        "const"
+      ],
+      "respuesta": 0,
+      "explicacion": "= delete elimina la función: cualquier intento de copiar da error de compilación. = default pediría la versión generada y = 0 solo vale para funciones virtuales puras.",
+      "dificultad": 2,
+      "temas": [
+        "delete",
+        "copia"
+      ]
+    },
+    {
+      "id": "cpp-u7-09",
+      "curso": "cpp",
+      "unidad": "Unidad 7 · Movimiento y punteros inteligentes",
+      "nivel": 7,
+      "tipo": "concepto",
+      "enunciado": "¿Qué dice la «regla del cero»?",
+      "codigo": null,
+      "opciones": [
+        "Si tus atributos ya gestionan sus recursos (string, vector, unique_ptr…), no escribas ninguna de las funciones especiales",
+        "Inicializa siempre los atributos a cero",
+        "No uses punteros nunca",
+        "Una clase no debe tener ningún método virtual"
+      ],
+      "respuesta": 0,
+      "explicacion": "Delegar la gestión en tipos RAII hace que las versiones generadas por el compilador (copia, movimiento y destructor) sean correctas solas. Menos código y menos fugas.",
+      "dificultad": 3,
+      "temas": [
+        "regla-de-cero",
+        "raii"
+      ]
+    },
+    {
+      "id": "cpp-u7-10",
+      "curso": "cpp",
+      "unidad": "Unidad 7 · Movimiento y punteros inteligentes",
+      "nivel": 7,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe std::unique_ptr<int> crea(int v) que devuelva un unique_ptr a un int con valor v usando std::make_unique.",
+      "codigo": null,
+      "solucion": "std::unique_ptr<int> crea(int v) {\n  return std::make_unique<int>(v);\n}",
+      "comprobacion": [
+        {
+          "regex": "std::unique_ptr\\s*<\\s*int\\s*>\\s+crea\\s*\\(\\s*int\\s+v\\s*\\)",
+          "mensaje": "Declara std::unique_ptr<int> crea(int v)"
+        },
+        {
+          "regex": "make_unique\\s*<\\s*int\\s*>\\s*\\(\\s*v\\s*\\)",
+          "mensaje": "Crea el puntero con std::make_unique<int>(v)"
+        },
+        {
+          "regex": "return\\b",
+          "mensaje": "Devuelve el puntero con return"
+        }
+      ],
+      "explicacion": "Devolver un unique_ptr por valor es correcto: se mueve (o se elide) al salir de la función y la propiedad pasa a quien llama. make_unique evita escribir new.",
+      "dificultad": 2,
+      "temas": [
+        "unique_ptr",
+        "make_unique"
+      ]
+    },
+    {
+      "id": "cpp-u8-01",
+      "curso": "cpp",
+      "unidad": "Unidad 8 · Algoritmos y lambdas",
+      "nivel": 8,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  int x = 1;\n  auto porValor = [x] { return x; };\n  auto porRef = [&x] { return x; };\n  x = 5;\n  std::cout << porValor() << porRef();\n}",
+      "opciones": [
+        "15",
+        "55",
+        "11",
+        "51"
+      ],
+      "respuesta": 0,
+      "explicacion": "[x] copia x al CREAR la lambda (vale 1 para siempre); [&x] guarda una referencia y ve el valor actual (5).",
+      "dificultad": 2,
+      "temas": [
+        "lambdas",
+        "captura"
+      ]
+    },
+    {
+      "id": "cpp-u8-02",
+      "curso": "cpp",
+      "unidad": "Unidad 8 · Algoritmos y lambdas",
+      "nivel": 8,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  std::vector<int> v{3, 1, 2};\n  std::sort(v.begin(), v.end(), std::greater<int>());\n  for (int x : v) std::cout << x;\n}",
+      "opciones": [
+        "321",
+        "123",
+        "312",
+        "Error: sort no admite tercer argumento"
+      ],
+      "respuesta": 0,
+      "explicacion": "El tercer argumento de sort es el criterio «va antes que». std::greater<int> pone primero los mayores: orden descendente.",
+      "dificultad": 1,
+      "temas": [
+        "sort",
+        "algoritmos"
+      ]
+    },
+    {
+      "id": "cpp-u8-03",
+      "curso": "cpp",
+      "unidad": "Unidad 8 · Algoritmos y lambdas",
+      "nivel": 8,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el operador para que la lambda ordene de MAYOR a menor.",
+      "codigo": "std::sort(v.begin(), v.end(),\n          [](int a, int b) { return a ____ b; });",
+      "respuesta": [
+        ">"
+      ],
+      "explicacion": "El comparador debe devolver true si a debe ir antes que b. Con a > b los grandes van primero. Ojo: >= rompería la regla de orden estricto que exige sort.",
+      "dificultad": 1,
+      "temas": [
+        "sort",
+        "lambdas"
+      ]
+    },
+    {
+      "id": "cpp-u8-04",
+      "curso": "cpp",
+      "unidad": "Unidad 8 · Algoritmos y lambdas",
+      "nivel": 8,
+      "tipo": "verdadero-falso",
+      "enunciado": "std::remove(v.begin(), v.end(), 2) borra los 2 del vector y reduce su size().",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. Los algoritmos no pueden cambiar el tamaño del contenedor: remove compacta al principio los elementos que se quedan y devuelve el nuevo final lógico. Hay que hacer v.erase(eso, v.end()) (idioma erase-remove) o, en C++20, std::erase(v, 2).",
+      "dificultad": 3,
+      "temas": [
+        "remove",
+        "algoritmos"
+      ]
+    },
+    {
+      "id": "cpp-u8-05",
+      "curso": "cpp",
+      "unidad": "Unidad 8 · Algoritmos y lambdas",
+      "nivel": 8,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  std::vector<int> v{1, 2, 3, 2, 4};\n  v.erase(std::remove(v.begin(), v.end(), 2), v.end());\n  std::cout << v.size();\n}",
+      "opciones": [
+        "3",
+        "5",
+        "4",
+        "2"
+      ],
+      "respuesta": 0,
+      "explicacion": "Es el idioma erase-remove: remove deja {1, 3, 4, ?, ?} y devuelve un iterador al primer «?»; erase borra desde ahí hasta el final. Quedan 3 elementos.",
+      "dificultad": 2,
+      "temas": [
+        "remove",
+        "erase"
+      ]
+    },
+    {
+      "id": "cpp-u8-06",
+      "curso": "cpp",
+      "unidad": "Unidad 8 · Algoritmos y lambdas",
+      "nivel": 8,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada algoritmo con lo que hace.",
+      "codigo": null,
+      "pares": [
+        [
+          "std::find_if",
+          "Iterador al primer elemento que cumple el predicado"
+        ],
+        [
+          "std::count_if",
+          "Cuántos elementos cumplen el predicado"
+        ],
+        [
+          "std::transform",
+          "Aplica una función a cada elemento"
+        ],
+        [
+          "std::accumulate",
+          "Pliega el rango en un único valor (suma por defecto)"
+        ]
+      ],
+      "explicacion": "find_if y count_if están en <algorithm>; accumulate está en <numeric>. transform es el map de otros lenguajes y accumulate el reduce/inject.",
+      "dificultad": 2,
+      "temas": [
+        "algoritmos"
+      ]
+    },
+    {
+      "id": "cpp-u8-07",
+      "curso": "cpp",
+      "unidad": "Unidad 8 · Algoritmos y lambdas",
+      "nivel": 8,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa para que la lambda pueda modificar su copia de n y cada llamada devuelva 1, 2, 3…",
+      "codigo": "auto siguiente = [n = 0]() ____ { return ++n; };",
+      "opciones": [
+        "mutable",
+        "const",
+        "static",
+        "noexcept"
+      ],
+      "respuesta": 0,
+      "explicacion": "El operator() de una lambda es const por defecto, así que no puede cambiar lo capturado por valor. mutable lo permite; el estado se guarda dentro de la propia lambda entre llamadas.",
+      "dificultad": 3,
+      "temas": [
+        "lambdas",
+        "mutable"
+      ]
+    },
+    {
+      "id": "cpp-u8-08",
+      "curso": "cpp",
+      "unidad": "Unidad 8 · Algoritmos y lambdas",
+      "nivel": 8,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  int n = 0;\n  auto f = [n]() mutable { return ++n; };\n  f();\n  f();\n  std::cout << f() << n;\n}",
+      "opciones": [
+        "30",
+        "33",
+        "10",
+        "Error: n es const"
+      ],
+      "respuesta": 0,
+      "explicacion": "Con [n] la lambda tiene su PROPIA copia de n; mutable deja incrementarla (1, 2, 3), pero la n de main no cambia y sigue valiendo 0.",
+      "dificultad": 3,
+      "temas": [
+        "lambdas",
+        "captura",
+        "mutable"
+      ]
+    },
+    {
+      "id": "cpp-u8-09",
+      "curso": "cpp",
+      "unidad": "Unidad 8 · Algoritmos y lambdas",
+      "nivel": 8,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas para que el programa imprima 5 (el primer elemento que no es menor que 4).",
+      "codigo": null,
+      "lineas": [
+        "std::vector<int> v{5, 3, 8, 1};",
+        "std::sort(v.begin(), v.end());",
+        "auto it = std::lower_bound(v.begin(), v.end(), 4);",
+        "std::cout << *it;"
+      ],
+      "explicacion": "lower_bound hace búsqueda binaria y exige el rango ORDENADO, así que sort tiene que ir antes. En {1, 3, 5, 8} el primer elemento ≥ 4 es 5.",
+      "dificultad": 3,
+      "temas": [
+        "lower_bound",
+        "sort",
+        "algoritmos"
+      ]
+    },
+    {
+      "id": "cpp-u8-10",
+      "curso": "cpp",
+      "unidad": "Unidad 8 · Algoritmos y lambdas",
+      "nivel": 8,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe una lambda llamada esPar que reciba un int y devuelva si es par (termina la línea con ;).",
+      "codigo": null,
+      "solucion": "auto esPar = [](int x) { return x % 2 == 0; };",
+      "comprobacion": [
+        {
+          "regex": "auto\\s+esPar\\s*=\\s*\\[\\s*\\]",
+          "mensaje": "Empieza con auto esPar = [] (no necesita capturar nada)"
+        },
+        {
+          "regex": "\\(\\s*int\\s+\\w+\\s*\\)",
+          "mensaje": "Recibe un parámetro int"
+        },
+        {
+          "regex": "return\\s+.*(%\\s*2\\s*==\\s*0|%\\s*2\\s*!=\\s*1|&\\s*1\\s*\\)?\\s*==\\s*0)",
+          "mensaje": "Devuelve x % 2 == 0"
+        },
+        {
+          "regex": "\\}\\s*;\\s*$",
+          "mensaje": "Termina con };"
+        }
+      ],
+      "explicacion": "Una lambda es un objeto función: [] (captura), (parámetros) y { cuerpo }. El tipo de retorno (bool) se deduce del return. Se puede pasar a count_if, find_if, etc.",
+      "dificultad": 1,
+      "temas": [
+        "lambdas"
+      ]
+    },
+    {
+      "id": "cpp-u9-01",
+      "curso": "cpp",
+      "unidad": "Unidad 9 · Plantillas y C++ moderno",
+      "nivel": 9,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "int main() {\n  std::map<std::string, int> m{{\"b\", 2}, {\"a\", 1}};\n  for (const auto& [clave, valor] : m)\n    std::cout << clave << valor;\n}",
+      "opciones": [
+        "a1b2",
+        "b2a1",
+        "ab12",
+        "Error: no se puede desempaquetar un par"
+      ],
+      "respuesta": 0,
+      "explicacion": "Los structured bindings de C++17 desempaquetan cada std::pair en clave y valor. std::map guarda las claves ordenadas, así que sale primero \"a\".",
+      "dificultad": 2,
+      "temas": [
+        "structured-bindings",
+        "map"
+      ]
+    },
+    {
+      "id": "cpp-u9-02",
+      "curso": "cpp",
+      "unidad": "Unidad 9 · Plantillas y C++ moderno",
+      "nivel": 9,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "template <typename... Ts>\nauto suma(Ts... xs) {\n  return (xs + ...);\n}\n\nint main() {\n  std::cout << suma(1, 2, 3, 4);\n}",
+      "opciones": [
+        "10",
+        "4",
+        "1234",
+        "Error: ... no es una expresión"
+      ],
+      "respuesta": 0,
+      "explicacion": "Ts... es un paquete de parámetros (plantilla variádica) y (xs + ...) es una fold expression de C++17: se expande a 1 + (2 + (3 + 4)).",
+      "dificultad": 3,
+      "temas": [
+        "variadicas",
+        "fold"
+      ]
+    },
+    {
+      "id": "cpp-u9-03",
+      "curso": "cpp",
+      "unidad": "Unidad 9 · Plantillas y C++ moderno",
+      "nivel": 9,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el operador que da el número de tipos de un paquete de parámetros.",
+      "codigo": "template <typename... Ts>\nconstexpr std::size_t cuenta(Ts...) {\n  return ____(Ts);\n}\n// cuenta(1, 'a', 2.0) == 3",
+      "respuesta": [
+        "sizeof..."
+      ],
+      "explicacion": "sizeof...(Ts) se evalúa en compilación y vale el número de elementos del paquete. No confundir con sizeof, que da bytes.",
+      "dificultad": 3,
+      "temas": [
+        "variadicas",
+        "sizeof"
+      ]
+    },
+    {
+      "id": "cpp-u9-04",
+      "curso": "cpp",
+      "unidad": "Unidad 9 · Plantillas y C++ moderno",
+      "nivel": 9,
+      "tipo": "verdadero-falso",
+      "enunciado": "Una función constexpr puede evaluarse en tiempo de compilación cuando sus argumentos son constantes.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. Con argumentos constantes el resultado puede usarse en un static_assert o como tamaño de un array; con valores que solo se conocen en ejecución, la misma función se ejecuta normalmente.",
+      "dificultad": 2,
+      "temas": [
+        "constexpr"
+      ]
+    },
+    {
+      "id": "cpp-u9-05",
+      "curso": "cpp",
+      "unidad": "Unidad 9 · Plantillas y C++ moderno",
+      "nivel": 9,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "template <typename T>\nstd::string tipo(T) {\n  if constexpr (std::is_integral_v<T>) return \"entero\";\n  else return \"otro\";\n}\n\nint main() {\n  std::cout << tipo(3) << \" \" << tipo(2.5);\n}",
+      "opciones": [
+        "entero otro",
+        "entero entero",
+        "otro otro",
+        "Error: dos return distintos"
+      ],
+      "respuesta": 0,
+      "explicacion": "if constexpr se decide en compilación para cada T: con int queda solo la rama \"entero\" y con double solo la de \"otro\". La rama descartada ni siquiera se instancia.",
+      "dificultad": 3,
+      "temas": [
+        "if-constexpr",
+        "type-traits"
+      ]
+    },
+    {
+      "id": "cpp-u9-06",
+      "curso": "cpp",
+      "unidad": "Unidad 9 · Plantillas y C++ moderno",
+      "nivel": 9,
+      "tipo": "concepto",
+      "enunciado": "¿Para qué sirve std::optional<int>?",
+      "codigo": null,
+      "opciones": [
+        "Para representar un int que puede no existir sin usar valores mágicos como -1",
+        "Para declarar un parámetro con valor por defecto",
+        "Para que un int pueda ser nulo con nullptr",
+        "Para reservar memoria dinámica para un int"
+      ],
+      "respuesta": 0,
+      "explicacion": "optional<T> guarda un T o nada (std::nullopt). Con has_value() o value_or(x) se trata el caso vacío de forma explícita, sin punteros ni valores especiales.",
+      "dificultad": 2,
+      "temas": [
+        "optional"
+      ]
+    },
+    {
+      "id": "cpp-u9-07",
+      "curso": "cpp",
+      "unidad": "Unidad 9 · Plantillas y C++ moderno",
+      "nivel": 9,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada palabra de C++ moderno con su significado.",
+      "codigo": null,
+      "pares": [
+        [
+          "auto",
+          "Deduce el tipo a partir del valor inicial"
+        ],
+        [
+          "decltype(expr)",
+          "Tipo de una expresión, sin evaluarla"
+        ],
+        [
+          "using Lista = std::vector<int>;",
+          "Alias de tipo"
+        ],
+        [
+          "nullptr",
+          "Puntero nulo con tipo propio (no es 0)"
+        ]
+      ],
+      "explicacion": "auto y decltype ahorran escribir tipos largos (iteradores, lambdas); using sustituye a typedef con una sintaxis más clara; nullptr evita ambigüedades con sobrecargas de int.",
+      "dificultad": 2,
+      "temas": [
+        "auto",
+        "decltype",
+        "c++11"
+      ]
+    },
+    {
+      "id": "cpp-u9-08",
+      "curso": "cpp",
+      "unidad": "Unidad 9 · Plantillas y C++ moderno",
+      "nivel": 9,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa la especialización parcial para que EsPuntero<int*>::valor sea true.",
+      "codigo": "template <typename T>\nstruct EsPuntero { static const bool valor = false; };\n\ntemplate <typename T>\nstruct EsPuntero<____> { static const bool valor = true; };",
+      "opciones": [
+        "T*",
+        "T&",
+        "*T",
+        "ptr<T>"
+      ],
+      "respuesta": 0,
+      "explicacion": "Una especialización parcial da otra versión de la plantilla para una familia de tipos: EsPuntero<T*> casa con cualquier puntero. Es la idea con la que se construye std::is_pointer.",
+      "dificultad": 3,
+      "temas": [
+        "especializacion",
+        "plantillas"
+      ]
+    },
+    {
+      "id": "cpp-u9-09",
+      "curso": "cpp",
+      "unidad": "Unidad 9 · Plantillas y C++ moderno",
+      "nivel": 9,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "std::optional<int> busca(bool ok) {\n  if (ok) return 42;\n  return std::nullopt;\n}\n\nint main() {\n  std::cout << busca(true).value_or(0) << busca(false).value_or(-1);\n}",
+      "opciones": [
+        "42-1",
+        "420",
+        "42",
+        "Error: no se puede devolver 42 como optional"
+      ],
+      "respuesta": 0,
+      "explicacion": "Un int se convierte solo en optional<int> con valor. value_or devuelve el valor si existe y si no, el que le pasas: 42 en el primer caso y -1 en el segundo.",
+      "dificultad": 2,
+      "temas": [
+        "optional"
+      ]
+    },
+    {
+      "id": "cpp-u9-10",
+      "curso": "cpp",
+      "unidad": "Unidad 9 · Plantillas y C++ moderno",
+      "nivel": 9,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe una plantilla de función max3 que reciba tres valores a, b y c del mismo tipo T y devuelva el mayor.",
+      "codigo": null,
+      "solucion": "template <typename T>\nT max3(T a, T b, T c) {\n  return std::max(a, std::max(b, c));\n}",
+      "comprobacion": [
+        {
+          "regex": "template\\s*<\\s*(typename|class)\\s+T\\s*>",
+          "mensaje": "Empieza con template <typename T>"
+        },
+        {
+          "regex": "T\\s+max3\\s*\\(\\s*(const\\s+)?T\\s*&?\\s*a\\s*,\\s*(const\\s+)?T\\s*&?\\s*b\\s*,\\s*(const\\s+)?T\\s*&?\\s*c\\s*\\)",
+          "mensaje": "Declara T max3(T a, T b, T c)"
+        },
+        {
+          "regex": "return\\b",
+          "mensaje": "Devuelve el mayor con return"
+        }
+      ],
+      "explicacion": "El compilador genera una versión de max3 por cada tipo con el que la llames (int, double, string…). std::max de <algorithm> compara dos valores con <.",
+      "dificultad": 2,
+      "temas": [
+        "plantillas"
+      ]
+    },
+    {
+      "id": "cpp-u10-01",
+      "curso": "cpp",
+      "unidad": "Unidad 10 · Herencia avanzada",
+      "nivel": 10,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "struct Base {\n  Base() { quien(); }\n  virtual void quien() { std::cout << \"Base\"; }\n  virtual ~Base() = default;\n};\n\nstruct Hija : Base {\n  void quien() override { std::cout << \"Hija\"; }\n};\n\nint main() {\n  Hija h;\n}",
+      "opciones": [
+        "Base",
+        "Hija",
+        "BaseHija",
+        "Nada"
+      ],
+      "respuesta": 0,
+      "explicacion": "Mientras se ejecuta el constructor de Base, la parte Hija aún no existe, así que las llamadas virtuales se resuelven como Base. Por eso no conviene llamar a virtuales desde constructores ni destructores.",
+      "dificultad": 3,
+      "temas": [
+        "virtual",
+        "constructor"
+      ]
+    },
+    {
+      "id": "cpp-u10-02",
+      "curso": "cpp",
+      "unidad": "Unidad 10 · Herencia avanzada",
+      "nivel": 10,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "struct A {\n  virtual std::string n() const { return \"A\"; }\n  virtual ~A() = default;\n};\nstruct B : A {\n  std::string n() const override { return \"B\"; }\n};\n\nvoid porValor(A a) { std::cout << a.n(); }\nvoid porRef(const A& a) { std::cout << a.n(); }\n\nint main() {\n  B b;\n  porValor(b);\n  porRef(b);\n}",
+      "opciones": [
+        "AB",
+        "BB",
+        "AA",
+        "BA"
+      ],
+      "respuesta": 0,
+      "explicacion": "Al pasar por valor se copia solo la parte A del objeto (object slicing) y se pierde el polimorfismo. Por referencia (o puntero) se mantiene el tipo real y se llama a B::n.",
+      "dificultad": 3,
+      "temas": [
+        "slicing",
+        "polimorfismo"
+      ]
+    },
+    {
+      "id": "cpp-u10-03",
+      "curso": "cpp",
+      "unidad": "Unidad 10 · Herencia avanzada",
+      "nivel": 10,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe la palabra que impide que nadie herede de Circulo.",
+      "codigo": "struct Circulo ____ : Forma {\n  double r = 1;\n  double area() const override { return 3.14 * r * r; }\n};",
+      "respuesta": [
+        "final"
+      ],
+      "explicacion": "final tras el nombre de la clase prohíbe heredar de ella; tras un método virtual, prohíbe sobrescribirlo. Además ayuda al compilador a quitar llamadas virtuales.",
+      "dificultad": 2,
+      "temas": [
+        "final",
+        "herencia"
+      ]
+    },
+    {
+      "id": "cpp-u10-04",
+      "curso": "cpp",
+      "unidad": "Unidad 10 · Herencia avanzada",
+      "nivel": 10,
+      "tipo": "verdadero-falso",
+      "enunciado": "Si p es un Base* que NO apunta a una Derivada, dynamic_cast<Derivada*>(p) devuelve nullptr.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero (si Base es polimórfica, es decir, tiene alguna función virtual). Con punteros el fallo es nullptr; con referencias, dynamic_cast lanza std::bad_cast.",
+      "dificultad": 2,
+      "temas": [
+        "dynamic_cast",
+        "rtti"
+      ]
+    },
+    {
+      "id": "cpp-u10-05",
+      "curso": "cpp",
+      "unidad": "Unidad 10 · Herencia avanzada",
+      "nivel": 10,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "struct A { A() { std::cout << \"A\"; } };\nstruct B : virtual A { B() { std::cout << \"B\"; } };\nstruct C : virtual A { C() { std::cout << \"C\"; } };\nstruct D : B, C { D() { std::cout << \"D\"; } };\n\nint main() {\n  D d;\n}",
+      "opciones": [
+        "ABCD",
+        "ABACD",
+        "DCBA",
+        "BCAD"
+      ],
+      "respuesta": 0,
+      "explicacion": "Es el problema del diamante resuelto con herencia virtual: solo hay UN subobjeto A, que se construye primero. Sin virtual, B y C tendrían cada uno su A y saldría ABACD.",
+      "dificultad": 3,
+      "temas": [
+        "herencia-virtual",
+        "diamante"
+      ]
+    },
+    {
+      "id": "cpp-u10-06",
+      "curso": "cpp",
+      "unidad": "Unidad 10 · Herencia avanzada",
+      "nivel": 10,
+      "tipo": "concepto",
+      "enunciado": "¿Qué aporta escribir override en void dibuja() const override?",
+      "codigo": null,
+      "opciones": [
+        "El compilador comprueba que de verdad sobrescribe una función virtual de la base (detecta errores de firma)",
+        "Hace que la función sea virtual pura",
+        "Impide que se pueda sobrescribir en las derivadas",
+        "Hace la llamada más rápida"
+      ],
+      "respuesta": 0,
+      "explicacion": "Sin override, olvidar el const o equivocarse en un parámetro crea una función NUEVA que oculta la de la base, sin aviso. Con override eso es un error de compilación.",
+      "dificultad": 2,
+      "temas": [
+        "override",
+        "virtual"
+      ]
+    },
+    {
+      "id": "cpp-u10-07",
+      "curso": "cpp",
+      "unidad": "Unidad 10 · Herencia avanzada",
+      "nivel": 10,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada herramienta de diseño con la relación que modela.",
+      "codigo": null,
+      "pares": [
+        [
+          "Herencia public",
+          "«Es un» (un Perro es un Animal)"
+        ],
+        [
+          "Atributo de otra clase (composición)",
+          "«Tiene un» (un Coche tiene un Motor)"
+        ],
+        [
+          "Herencia virtual",
+          "Comparte una sola base en el diamante"
+        ],
+        [
+          "Clase abstracta",
+          "Interfaz que no se puede instanciar"
+        ]
+      ],
+      "explicacion": "Una buena regla es preferir composición a herencia salvo cuando se cumple de verdad el «es un» (principio de sustitución de Liskov).",
+      "dificultad": 2,
+      "temas": [
+        "diseno",
+        "herencia",
+        "composicion"
+      ]
+    },
+    {
+      "id": "cpp-u10-08",
+      "curso": "cpp",
+      "unidad": "Unidad 10 · Herencia avanzada",
+      "nivel": 10,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa para reutilizar la descripción de la clase base y añadirle texto.",
+      "codigo": "struct Animal {\n  virtual std::string describe() const { return \"animal\"; }\n  virtual ~Animal() = default;\n};\n\nstruct Ave : Animal {\n  std::string describe() const override {\n    return ____::describe() + \" con alas\";\n  }\n};",
+      "opciones": [
+        "Animal",
+        "super",
+        "base",
+        "this"
+      ],
+      "respuesta": 0,
+      "explicacion": "C++ no tiene super: se llama a la versión de la base cualificándola con su nombre, Animal::describe(). Sin la cualificación, describe() se llamaría a sí misma sin fin.",
+      "dificultad": 2,
+      "temas": [
+        "herencia",
+        "base"
+      ]
+    },
+    {
+      "id": "cpp-u10-09",
+      "curso": "cpp",
+      "unidad": "Unidad 10 · Herencia avanzada",
+      "nivel": 10,
+      "tipo": "ordena-lineas",
+      "enunciado": "Base tiene destructor virtual y Derivada tiene un atributo m.\nBase* p = new Derivada; delete p;\nOrdena lo que ocurre en el delete.",
+      "codigo": null,
+      "lineas": [
+        "Se ejecuta el cuerpo de ~Derivada()",
+        "Se destruye el atributo m de Derivada",
+        "Se ejecuta ~Base()",
+        "Se libera la memoria del objeto"
+      ],
+      "explicacion": "Gracias al destructor virtual, delete sobre un Base* empieza por ~Derivada. La destrucción es la inversa de la construcción: cuerpo del destructor, después los atributos y por último la base. Al final, operator delete libera la memoria.",
+      "dificultad": 3,
+      "temas": [
+        "destructor-virtual",
+        "orden"
+      ]
+    },
+    {
+      "id": "cpp-u10-10",
+      "curso": "cpp",
+      "unidad": "Unidad 10 · Herencia avanzada",
+      "nivel": 10,
+      "tipo": "escribe-codigo",
+      "enunciado": "Declara una interfaz Dibujable con void dibuja() const virtual pura y destructor virtual por defecto, y una clase Cuadrado que herede de ella e implemente dibuja con override.",
+      "codigo": null,
+      "solucion": "struct Dibujable {\n  virtual void dibuja() const = 0;\n  virtual ~Dibujable() = default;\n};\n\nstruct Cuadrado : Dibujable {\n  void dibuja() const override {\n    std::cout << \"[]\";\n  }\n};",
+      "comprobacion": [
+        {
+          "regex": "(struct|class)\\s+Dibujable",
+          "mensaje": "Declara Dibujable"
+        },
+        {
+          "regex": "virtual\\s+void\\s+dibuja\\s*\\(\\s*\\)\\s*const\\s*=\\s*0",
+          "mensaje": "dibuja debe ser virtual pura: virtual void dibuja() const = 0;"
+        },
+        {
+          "regex": "virtual\\s+~Dibujable\\s*\\(\\s*\\)\\s*(=\\s*default|\\{\\s*\\})",
+          "mensaje": "Añade virtual ~Dibujable() = default;"
+        },
+        {
+          "regex": "(struct|class)\\s+Cuadrado\\s*:\\s*(public\\s+)?Dibujable",
+          "mensaje": "Cuadrado debe heredar de Dibujable"
+        },
+        {
+          "regex": "void\\s+dibuja\\s*\\(\\s*\\)\\s*const\\s+override",
+          "mensaje": "Implementa void dibuja() const override"
+        }
+      ],
+      "explicacion": "Una interfaz en C++ es una clase abstracta con funciones virtuales puras y destructor virtual (para poder borrar por puntero a la base). Si se usa class en vez de struct, hay que poner public: y heredar con public.",
+      "dificultad": 3,
+      "temas": [
+        "clases-abstractas",
+        "interfaces",
+        "override"
       ]
     }
   ]

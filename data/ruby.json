@@ -5,6 +5,7 @@
   "icono": "💎",
   "sigla": "rb",
   "color": "#FF4D8D",
+  "metaValoracion": 140,
   "fuente": "Hojas LPP ej01-ej05 · Teoría LPP Temas 1-4 · Chuleta P11",
   "unidades": [
     {
@@ -32,6 +33,28 @@
             "lpp-t1-14",
             "lpp-t1-15",
             "lpp-t1-16"
+          ]
+        },
+        {
+          "id": "ruby-t1-l2",
+          "titulo": "Herramientas: rbenv, gemas, irb, pry y Git",
+          "descripcion": "El entorno de trabajo de LPP: versiones de Ruby, gemas, consolas y Git en remoto.",
+          "objetivos": [
+            "Gestionar versiones con rbenv",
+            "Instalar gemas con gem y bundler",
+            "Clonar, preparar y subir cambios con Git"
+          ],
+          "preguntas": [
+            "lpp-t1-17",
+            "lpp-t1-18",
+            "lpp-t1-19",
+            "lpp-t1-20",
+            "lpp-t1-21",
+            "lpp-t1-22",
+            "lpp-t1-23",
+            "lpp-t1-24",
+            "lpp-t1-25",
+            "lpp-t1-26"
           ]
         }
       ]
@@ -84,6 +107,50 @@
             "lpp-t2-23",
             "lpp-t2-24"
           ]
+        },
+        {
+          "id": "ruby-t2-l3",
+          "titulo": "Colecciones e iteradores",
+          "descripcion": "Arrays y hashes a fondo: sort, select, map, each_with_index y valores por defecto.",
+          "objetivos": [
+            "Distinguir métodos que copian de los que modifican",
+            "Elegir entre each, map y select",
+            "Usar hashes con valor por defecto"
+          ],
+          "preguntas": [
+            "lpp-t2-25",
+            "lpp-t2-26",
+            "lpp-t2-27",
+            "lpp-t2-28",
+            "lpp-t2-29",
+            "lpp-t2-30",
+            "lpp-t2-31",
+            "lpp-t2-32",
+            "lpp-t2-33",
+            "lpp-t2-34"
+          ]
+        },
+        {
+          "id": "ruby-t2-l4",
+          "titulo": "Cadenas, rangos y métodos",
+          "descripcion": "Cadenas, rangos con .. y ..., case, símbolos, nil y métodos recursivos.",
+          "objetivos": [
+            "Operar con cadenas y métodos bang",
+            "Usar rangos en case y en bucles",
+            "Escribir métodos con valores por defecto y recursivos"
+          ],
+          "preguntas": [
+            "lpp-t2-35",
+            "lpp-t2-36",
+            "lpp-t2-37",
+            "lpp-t2-38",
+            "lpp-t2-39",
+            "lpp-t2-40",
+            "lpp-t2-41",
+            "lpp-t2-42",
+            "lpp-t2-43",
+            "lpp-t2-44"
+          ]
         }
       ]
     },
@@ -112,6 +179,28 @@
             "lpp-t3-08",
             "lpp-t3-09",
             "lpp-t3-10"
+          ]
+        },
+        {
+          "id": "ruby-t3-l2",
+          "titulo": "Hilos, sincronización e integración continua",
+          "descripcion": "Thread#value y join, GVL, ConditionVariable, Queue, ciclo TDD, SimpleCov y GitHub Actions.",
+          "objetivos": [
+            "Esperar y recoger resultados de hilos",
+            "Coordinar hilos con ConditionVariable y Queue",
+            "Aplicar el ciclo rojo-verde-refactor"
+          ],
+          "preguntas": [
+            "lpp-t3-11",
+            "lpp-t3-12",
+            "lpp-t3-13",
+            "lpp-t3-14",
+            "lpp-t3-15",
+            "lpp-t3-16",
+            "lpp-t3-17",
+            "lpp-t3-18",
+            "lpp-t3-19",
+            "lpp-t3-20"
           ]
         }
       ]
@@ -164,6 +253,50 @@
             "lpp-t4-19",
             "lpp-t4-20"
           ]
+        },
+        {
+          "id": "ruby-t4-l3",
+          "titulo": "Visibilidad, self y métodos de clase",
+          "descripcion": "public, private y protected, métodos y variables de clase, super y to_s.",
+          "objetivos": [
+            "Predecir qué llamadas permite cada visibilidad",
+            "Definir métodos de clase con self",
+            "Traducir static de C++ a Ruby"
+          ],
+          "preguntas": [
+            "lpp-t4-21",
+            "lpp-t4-22",
+            "lpp-t4-23",
+            "lpp-t4-24",
+            "lpp-t4-25",
+            "lpp-t4-26",
+            "lpp-t4-27",
+            "lpp-t4-28",
+            "lpp-t4-29",
+            "lpp-t4-30"
+          ]
+        },
+        {
+          "id": "ruby-t4-l4",
+          "titulo": "Comparable, Enumerable y clase singleton",
+          "descripcion": "Comparable, Enumerable, métodos singleton, eigenclass, extend, Struct y claves de Hash.",
+          "objetivos": [
+            "Implementar <=> y aprovechar Comparable",
+            "Entender la eigenclass y extend",
+            "Redefinir eql? y hash"
+          ],
+          "preguntas": [
+            "lpp-t4-31",
+            "lpp-t4-32",
+            "lpp-t4-33",
+            "lpp-t4-34",
+            "lpp-t4-35",
+            "lpp-t4-36",
+            "lpp-t4-37",
+            "lpp-t4-38",
+            "lpp-t4-39",
+            "lpp-t4-40"
+          ]
         }
       ]
     },
@@ -171,7 +304,52 @@
       "id": "t5",
       "titulo": "Tema 5",
       "subtitulo": "Programación funcional y metaprogramación",
-      "lecciones": []
+      "lecciones": [
+        {
+          "id": "ruby-t5-l1",
+          "titulo": "Bloques, Proc y lambda",
+          "descripcion": "yield, block_given?, Proc frente a lambda, return y clausuras (hoja del Tema 5).",
+          "objetivos": [
+            "Ejecutar bloques con yield",
+            "Diferenciar Proc y lambda",
+            "Predecir qué captura una clausura"
+          ],
+          "preguntas": [
+            "lpp-t5-01",
+            "lpp-t5-02",
+            "lpp-t5-03",
+            "lpp-t5-04",
+            "lpp-t5-05",
+            "lpp-t5-06",
+            "lpp-t5-07",
+            "lpp-t5-08",
+            "lpp-t5-09",
+            "lpp-t5-10"
+          ]
+        },
+        {
+          "id": "ruby-t5-l2",
+          "titulo": "Programación funcional y metaprogramación",
+          "descripcion": "Funciones puras, inject, lazy, memoización, eval, class_eval, instance_eval y define_method.",
+          "objetivos": [
+            "Escribir código sin efectos laterales",
+            "Componer funciones de orden superior",
+            "Crear métodos en tiempo de ejecución"
+          ],
+          "preguntas": [
+            "lpp-t5-11",
+            "lpp-t5-12",
+            "lpp-t5-13",
+            "lpp-t5-14",
+            "lpp-t5-15",
+            "lpp-t5-16",
+            "lpp-t5-17",
+            "lpp-t5-18",
+            "lpp-t5-19",
+            "lpp-t5-20"
+          ]
+        }
+      ]
     }
   ],
   "preguntas": [
@@ -1583,6 +1761,1849 @@
         "enumerable",
         "yield",
         "mixins"
+      ]
+    },
+    {
+      "id": "lpp-t1-17",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "concepto",
+      "enunciado": "¿Para qué sirve rbenv?",
+      "codigo": null,
+      "opciones": [
+        "Para instalar y cambiar entre varias versiones de Ruby, incluso una distinta por proyecto",
+        "Para instalar gemas en el sistema",
+        "Para depurar programas Ruby paso a paso",
+        "Para compilar Ruby a código máquina"
+      ],
+      "respuesta": 0,
+      "explicacion": "rbenv es un gestor de versiones de Ruby: instala varias versiones y elige cuál usar de forma global (rbenv global) o por directorio (rbenv local). Las gemas se instalan con gem o bundler y la depuración se hace con pry.",
+      "dificultad": 1,
+      "temas": [
+        "rbenv",
+        "herramientas"
+      ]
+    },
+    {
+      "id": "lpp-t1-18",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el subcomando de rbenv que fija la versión de Ruby solo para el directorio actual (crea el fichero .ruby-version).",
+      "codigo": "rbenv ____ 3.3.6",
+      "respuesta": [
+        "local"
+      ],
+      "explicacion": "rbenv local 3.3.6 escribe .ruby-version en el directorio actual, así cada proyecto usa su versión. rbenv global cambia la versión por defecto de todo el usuario.",
+      "dificultad": 2,
+      "temas": [
+        "rbenv"
+      ]
+    },
+    {
+      "id": "lpp-t1-19",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "verdadero-falso",
+      "enunciado": "git clone crea una copia local de un repositorio remoto con todo su historial de commits.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. git clone descarga el repositorio completo (todas las versiones) y deja configurado el remoto origin, así que puedes hacer git log, crear ramas o volver a versiones antiguas sin conexión.",
+      "dificultad": 1,
+      "temas": [
+        "git",
+        "clone"
+      ]
+    },
+    {
+      "id": "lpp-t1-20",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada comando de Git con lo que hace.",
+      "codigo": null,
+      "pares": [
+        [
+          "git status",
+          "Muestra qué ficheros han cambiado y cuáles están preparados"
+        ],
+        [
+          "git add",
+          "Pasa cambios al área de preparación (staging)"
+        ],
+        [
+          "git log",
+          "Muestra el historial de commits"
+        ],
+        [
+          "git diff",
+          "Muestra las diferencias aún no preparadas"
+        ]
+      ],
+      "explicacion": "El ciclo habitual es: editar → git status/git diff para ver qué cambió → git add para prepararlo → git commit para guardarlo → git log para ver el historial.",
+      "dificultad": 1,
+      "temas": [
+        "git"
+      ]
+    },
+    {
+      "id": "lpp-t1-21",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena los comandos para descargar el repositorio de la práctica, guardar un cambio en hola.rb y subirlo a GitHub.",
+      "codigo": null,
+      "lineas": [
+        "git clone git@github.com:ULL-ESIT-LPP/prct01.git",
+        "cd prct01",
+        "git add hola.rb",
+        "git commit -m \"Saludo inicial\"",
+        "git push"
+      ],
+      "explicacion": "Primero se clona y se entra en la carpeta (fuera de ella git no encuentra el repositorio). Después se prepara el fichero, se hace el commit y por último git push envía los commits al remoto.",
+      "dificultad": 2,
+      "temas": [
+        "git",
+        "flujo"
+      ]
+    },
+    {
+      "id": "lpp-t1-22",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "concepto",
+      "enunciado": "En irb escribes puts 3 + 4. ¿Qué ves?",
+      "codigo": null,
+      "opciones": [
+        "7 y debajo => nil",
+        "Solo => 7",
+        "7 y debajo => 7",
+        "Un error: irb no admite puts"
+      ],
+      "respuesta": 0,
+      "explicacion": "puts escribe 7 en pantalla y devuelve nil; irb siempre enseña con => el valor que devuelve la expresión. Si escribes solo 3 + 4 verías => 7.",
+      "dificultad": 2,
+      "temas": [
+        "irb",
+        "puts"
+      ]
+    },
+    {
+      "id": "lpp-t1-23",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "concepto",
+      "enunciado": "¿Qué ocurre al llegar a una línea binding.pry al ejecutar el programa?",
+      "codigo": null,
+      "opciones": [
+        "Se detiene ahí y abre una consola con acceso a las variables locales de ese punto",
+        "Se termina el programa con un error",
+        "Se imprime el valor de todas las variables y sigue",
+        "Se reinicia el programa desde el principio"
+      ],
+      "respuesta": 0,
+      "explicacion": "binding.pry es un punto de ruptura: pry abre una consola en ese contexto (binding) para inspeccionar variables, llamar métodos o probar código. Con exit continúa la ejecución.",
+      "dificultad": 2,
+      "temas": [
+        "pry",
+        "depuracion"
+      ]
+    },
+    {
+      "id": "lpp-t1-24",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa el comando para instalar la gema rspec.",
+      "codigo": "gem ____ rspec",
+      "opciones": [
+        "install",
+        "add",
+        "get",
+        "require"
+      ],
+      "respuesta": 0,
+      "explicacion": "gem install nombre descarga e instala la gema. require se usa dentro del código Ruby para cargarla una vez instalada.",
+      "dificultad": 1,
+      "temas": [
+        "gemas"
+      ]
+    },
+    {
+      "id": "lpp-t1-25",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "verdadero-falso",
+      "enunciado": "Ruby tiene tipado estático: el tipo de cada variable se comprueba antes de ejecutar el programa.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. Ruby tiene tipado dinámico (los tipos van con los objetos, no con las variables, y se comprueban en ejecución) y además fuerte (no convierte tipos solo: 1 + \"2\" da TypeError).",
+      "dificultad": 2,
+      "temas": [
+        "tipado",
+        "paradigmas"
+      ]
+    },
+    {
+      "id": "lpp-t1-26",
+      "curso": "ruby",
+      "unidad": "Tema 1 · Modelos y herramientas",
+      "nivel": 1,
+      "tipo": "concepto",
+      "enunciado": "¿Qué hace bundle install en un proyecto con Gemfile?",
+      "codigo": null,
+      "opciones": [
+        "Instala las gemas del Gemfile y fija sus versiones exactas en Gemfile.lock",
+        "Crea un Gemfile vacío",
+        "Publica tu proyecto como gema",
+        "Ejecuta las pruebas del proyecto"
+      ],
+      "respuesta": 0,
+      "explicacion": "Bundler lee el Gemfile, resuelve dependencias, instala lo necesario y guarda las versiones elegidas en Gemfile.lock para que todo el equipo use exactamente las mismas.",
+      "dificultad": 2,
+      "temas": [
+        "bundler",
+        "gemas"
+      ]
+    },
+    {
+      "id": "lpp-t2-25",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "a = [3, 1, 2]\nputs a.sort.inspect\nputs a.inspect",
+      "opciones": [
+        "[1, 2, 3]\n[3, 1, 2]",
+        "[1, 2, 3]\n[1, 2, 3]",
+        "[3, 1, 2]\n[3, 1, 2]",
+        "[1, 2, 3]\nnil"
+      ],
+      "respuesta": 0,
+      "explicacion": "sort devuelve un array NUEVO ordenado y no toca a. Para ordenar el propio array habría que usar sort! (los métodos con ! suelen modificar el receptor).",
+      "dificultad": 2,
+      "temas": [
+        "arrays",
+        "sort"
+      ]
+    },
+    {
+      "id": "lpp-t2-26",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "p [1, 2, 3, 4].select { |x| x.even? }",
+      "opciones": [
+        "[2, 4]",
+        "[1, 3]",
+        "[false, true, false, true]",
+        "2"
+      ],
+      "respuesta": 0,
+      "explicacion": "select se queda con los elementos para los que el bloque devuelve verdadero. map devolvería [false, true, false, true] y reject devolvería [1, 3].",
+      "dificultad": 1,
+      "temas": [
+        "arrays",
+        "select",
+        "bloques"
+      ]
+    },
+    {
+      "id": "lpp-t2-27",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el método que transforma cada elemento y devuelve un array nuevo con los resultados.",
+      "codigo": "cuadrados = [1, 2, 3].____ { |x| x * x }   # [1, 4, 9]",
+      "respuesta": [
+        "map",
+        "collect"
+      ],
+      "explicacion": "map (alias collect) aplica el bloque a cada elemento y devuelve un array nuevo con los resultados. each, en cambio, devuelve el array original.",
+      "dificultad": 1,
+      "temas": [
+        "arrays",
+        "map"
+      ]
+    },
+    {
+      "id": "lpp-t2-28",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "comparador",
+      "enunciado": "¿Cuál es el equivalente en Ruby de este código C++?",
+      "codigo": null,
+      "codigoCpp": "std::vector<int> v = {1, 2, 3};\nv.push_back(4);",
+      "opciones": [
+        "v = [1, 2, 3]\nv << 4",
+        "v = {1, 2, 3}\nv.push(4)",
+        "v = [1, 2, 3]\nv.add(4)",
+        "int v = [1, 2, 3]\nv.push_back(4)"
+      ],
+      "respuesta": 0,
+      "explicacion": "Los arrays de Ruby son dinámicos como std::vector. << (o push) añade al final. {1, 2, 3} no es un array (las llaves son de hash o bloque), Array no tiene add y en Ruby no se declara el tipo.",
+      "dificultad": 1,
+      "temas": [
+        "arrays",
+        "comparador"
+      ]
+    },
+    {
+      "id": "lpp-t2-29",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "verdadero-falso",
+      "enunciado": "[10, 20, 30][-1] vale 30.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. Los índices negativos cuentan desde el final: -1 es el último y -2 el penúltimo. Es lo mismo que [10, 20, 30].last.",
+      "dificultad": 1,
+      "temas": [
+        "arrays",
+        "indices"
+      ]
+    },
+    {
+      "id": "lpp-t2-30",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "empareja",
+      "enunciado": "Con h = { a: 1, b: 2 }, empareja cada expresión con su resultado.",
+      "codigo": null,
+      "pares": [
+        [
+          "h.keys",
+          "[:a, :b]"
+        ],
+        [
+          "h.values",
+          "[1, 2]"
+        ],
+        [
+          "h.key?(:a)",
+          "true"
+        ],
+        [
+          "h.delete(:a)",
+          "1 (y h queda { b: 2 })"
+        ]
+      ],
+      "explicacion": "keys y values devuelven arrays con las claves y los valores; key? (o has_key?) pregunta si existe la clave; delete la quita y devuelve el valor que tenía.",
+      "dificultad": 2,
+      "temas": [
+        "hash"
+      ]
+    },
+    {
+      "id": "lpp-t2-31",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas para que el programa imprima \"0: pera\" y \"1: uva\".",
+      "codigo": null,
+      "lineas": [
+        "frutas = [\"pera\", \"uva\"]",
+        "frutas.each_with_index do |fruta, i|",
+        "  puts \"#{i}: #{fruta}\"",
+        "end"
+      ],
+      "explicacion": "each_with_index pasa al bloque cada elemento y su posición. El bloque do … end va justo después de la llamada y se cierra con end.",
+      "dificultad": 1,
+      "temas": [
+        "iteradores",
+        "each_with_index"
+      ]
+    },
+    {
+      "id": "lpp-t2-32",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe un método pares(lista) que devuelva solo los números pares de la lista usando select.",
+      "codigo": null,
+      "solucion": "def pares(lista)\n  lista.select { |x| x.even? }\nend",
+      "comprobacion": [
+        {
+          "regex": "def\\s+pares\\s*\\(\\s*lista\\s*\\)",
+          "mensaje": "Define el método con def pares(lista)"
+        },
+        {
+          "regex": "\\.select\\b",
+          "mensaje": "Usa select sobre la lista"
+        },
+        {
+          "regex": "even\\?|%\\s*2\\s*==\\s*0",
+          "mensaje": "Comprueba que es par (even? o % 2 == 0)"
+        },
+        {
+          "regex": "\\bend\\s*$",
+          "mensaje": "Cierra el método con end"
+        }
+      ],
+      "explicacion": "select devuelve un array nuevo con los elementos cuyo bloque es verdadero. Como el método devuelve la última expresión, no hace falta return.",
+      "dificultad": 2,
+      "temas": [
+        "metodos",
+        "select"
+      ]
+    },
+    {
+      "id": "lpp-t2-33",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "h = Hash.new(0)\n\"hola\".each_char { |c| h[c] += 1 }\nputs h[\"o\"]\nputs h[\"z\"]",
+      "opciones": [
+        "1\n0",
+        "1\nnil",
+        "1\n",
+        "Error: la clave z no existe"
+      ],
+      "respuesta": 0,
+      "explicacion": "Hash.new(0) crea un hash cuyo valor por defecto es 0: por eso h[c] += 1 funciona la primera vez y h[\"z\"] devuelve 0 en vez de nil.",
+      "dificultad": 3,
+      "temas": [
+        "hash",
+        "valor-por-defecto"
+      ]
+    },
+    {
+      "id": "lpp-t2-34",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "concepto",
+      "enunciado": "¿Qué diferencia hay entre each y map?",
+      "codigo": null,
+      "opciones": [
+        "each devuelve el array original; map devuelve un array nuevo con lo que devuelve el bloque",
+        "Ninguna, son alias",
+        "each solo funciona con hashes y map con arrays",
+        "map modifica el array original y each no"
+      ],
+      "respuesta": 0,
+      "explicacion": "Los dos recorren todos los elementos, pero each sirve para efectos (imprimir, acumular) y devuelve el receptor, mientras que map construye un array nuevo. map! sí modificaría el original.",
+      "dificultad": 2,
+      "temas": [
+        "iteradores",
+        "map",
+        "each"
+      ]
+    },
+    {
+      "id": "lpp-t2-35",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "s = \"Ruby\"\nputs s * 2\nputs s.upcase\nputs s.reverse",
+      "opciones": [
+        "RubyRuby\nRUBY\nybuR",
+        "Error: no se puede multiplicar una cadena\nRUBY\nybuR",
+        "Ruby Ruby\nRUBY\nybuR",
+        "RubyRuby\nruby\nybuR"
+      ],
+      "respuesta": 0,
+      "explicacion": "String#* repite la cadena (sin espacio), upcase la pasa a mayúsculas y reverse le da la vuelta. Ninguno modifica s: devuelven cadenas nuevas.",
+      "dificultad": 1,
+      "temas": [
+        "cadenas"
+      ]
+    },
+    {
+      "id": "lpp-t2-36",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el operador de rango que EXCLUYE el extremo final, para obtener del 1 al 9.",
+      "codigo": "(1____10).to_a   # [1, 2, 3, 4, 5, 6, 7, 8, 9]",
+      "respuesta": [
+        "..."
+      ],
+      "explicacion": "1..10 incluye el 10; 1...10 (tres puntos) lo excluye. Es un error típico de examen: el punto de más quita el último elemento.",
+      "dificultad": 2,
+      "temas": [
+        "rangos"
+      ]
+    },
+    {
+      "id": "lpp-t2-37",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "verdadero-falso",
+      "enunciado": "Dos apariciones del símbolo :nombre en el programa son exactamente el mismo objeto.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. Los símbolos son únicos e inmutables: :nombre.equal?(:nombre) es true y tienen el mismo object_id. Dos cadenas \"nombre\" iguales, en cambio, son objetos distintos. Por eso los símbolos son ideales como claves de hash.",
+      "dificultad": 2,
+      "temas": [
+        "simbolos"
+      ]
+    },
+    {
+      "id": "lpp-t2-38",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "x = 7\nr = case x\n    when 1..5 then \"bajo\"\n    when 6..10 then \"medio\"\n    else \"alto\"\n    end\nputs r",
+      "opciones": [
+        "medio",
+        "bajo",
+        "alto",
+        "Error: case no devuelve valor"
+      ],
+      "respuesta": 0,
+      "explicacion": "case compara con === y en un rango === significa «está incluido»: 6..10 === 7 es true. Además case es una expresión y devuelve el valor de la rama elegida.",
+      "dificultad": 2,
+      "temas": [
+        "case",
+        "rangos"
+      ]
+    },
+    {
+      "id": "lpp-t2-39",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa para que la propia variable nombre pase a mayúsculas.",
+      "codigo": "nombre = \"lpp\"\nnombre.____\nputs nombre   # LPP",
+      "opciones": [
+        "upcase!",
+        "upcase",
+        "to_upper",
+        "capitalize!"
+      ],
+      "respuesta": 0,
+      "explicacion": "upcase! modifica la cadena en el sitio (método «bang»). upcase devuelve una cadena nueva que aquí se perdería, to_upper no existe y capitalize! solo pondría la L en mayúscula.",
+      "dificultad": 2,
+      "temas": [
+        "cadenas",
+        "bang"
+      ]
+    },
+    {
+      "id": "lpp-t2-40",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada construcción de control con su significado.",
+      "codigo": null,
+      "pares": [
+        [
+          "unless c",
+          "Se ejecuta si c es falso"
+        ],
+        [
+          "until c",
+          "Repite mientras c sea falso"
+        ],
+        [
+          "c ? a : b",
+          "Vale a si c es cierto y b si no"
+        ],
+        [
+          "x ||= 5",
+          "Asigna 5 solo si x es nil o false"
+        ]
+      ],
+      "explicacion": "unless es un if negado y until un while negado. El ternario es un if en una línea. ||= es muy usado para dar un valor por defecto o memorizar.",
+      "dificultad": 2,
+      "temas": [
+        "control"
+      ]
+    },
+    {
+      "id": "lpp-t2-41",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "def saluda(nombre = \"mundo\")\n  \"Hola, #{nombre}\"\nend\n\nputs saluda\nputs saluda(\"LPP\")",
+      "opciones": [
+        "Hola, mundo\nHola, LPP",
+        "Hola, \nHola, LPP",
+        "Error: falta el argumento\nHola, LPP",
+        "Hola, #{nombre}\nHola, LPP"
+      ],
+      "respuesta": 0,
+      "explicacion": "Sin argumento se usa el valor por defecto. Como el método devuelve la última expresión, no necesita return; y con comillas dobles se interpola #{nombre}.",
+      "dificultad": 1,
+      "temas": [
+        "metodos",
+        "parametros"
+      ]
+    },
+    {
+      "id": "lpp-t2-42",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "p nil.to_a, nil.to_s, nil.to_i",
+      "opciones": [
+        "[]\n\"\"\n0",
+        "nil\nnil\nnil",
+        "Error: nil no tiene métodos",
+        "[nil]\n\"nil\"\n0"
+      ],
+      "respuesta": 0,
+      "explicacion": "nil es un objeto (de NilClass) y tiene métodos de conversión: to_a da [], to_s da \"\" y to_i da 0. p muestra cada valor con inspect en su línea, por eso la cadena vacía sale como \"\".",
+      "dificultad": 3,
+      "temas": [
+        "nil",
+        "conversiones"
+      ]
+    },
+    {
+      "id": "lpp-t2-43",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe un método recursivo factorial(n) (factorial(0) y factorial(1) valen 1).",
+      "codigo": null,
+      "solucion": "def factorial(n)\n  return 1 if n <= 1\n  n * factorial(n - 1)\nend",
+      "comprobacion": [
+        {
+          "regex": "def\\s+factorial\\s*\\(\\s*n\\s*\\)",
+          "mensaje": "Define def factorial(n)"
+        },
+        {
+          "regex": "(<=|<|==)\\s*[01]|[01]\\s*(>=|>|==)",
+          "mensaje": "Pon un caso base para 0 y 1"
+        },
+        {
+          "regex": "factorial\\s*\\(\\s*n\\s*-\\s*1\\s*\\)",
+          "mensaje": "Llámate a ti mismo con factorial(n - 1)"
+        },
+        {
+          "regex": "\\bend\\s*$",
+          "mensaje": "Cierra el método con end"
+        }
+      ],
+      "explicacion": "Un método recursivo necesita un caso base que corte la recursión (n <= 1 → 1) y una llamada a sí mismo con un problema más pequeño (n * factorial(n - 1)).",
+      "dificultad": 2,
+      "temas": [
+        "metodos",
+        "recursividad"
+      ]
+    },
+    {
+      "id": "lpp-t2-44",
+      "curso": "ruby",
+      "unidad": "Tema 2 · Ruby básico",
+      "nivel": 2,
+      "tipo": "comparador",
+      "enunciado": "Este bucle de C++ imprime 10 8 6 4 2 0. ¿Cuál es su equivalente en Ruby?",
+      "codigo": null,
+      "codigoCpp": "for (int i = 10; i >= 0; i -= 2)\n  std::cout << i << \" \";",
+      "opciones": [
+        "10.step(0, -2) { |i| print i, \" \" }",
+        "(10..0).each { |i| print i, \" \" }",
+        "10.downto(0) { |i| print i, \" \" }",
+        "(0..10).step(2) { |i| print i, \" \" }"
+      ],
+      "respuesta": 0,
+      "explicacion": "step(límite, paso) admite pasos negativos. (10..0) es un rango vacío porque va hacia atrás, downto baja de uno en uno y (0..10).step(2) sube: imprimiría 0 2 4 6 8 10.",
+      "dificultad": 3,
+      "temas": [
+        "bucles",
+        "comparador"
+      ]
+    },
+    {
+      "id": "lpp-t3-11",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 3,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "t = Thread.new { 2 + 3 }\nputs t.value",
+      "opciones": [
+        "5",
+        "nil",
+        "#<Thread...>",
+        "true"
+      ],
+      "respuesta": 0,
+      "explicacion": "Thread#value espera a que el hilo termine (como join) y devuelve el valor de la última expresión de su bloque.",
+      "dificultad": 2,
+      "temas": [
+        "hilos",
+        "thread"
+      ]
+    },
+    {
+      "id": "lpp-t3-12",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 3,
+      "tipo": "concepto",
+      "enunciado": "¿Qué hace t.join sobre un hilo t?",
+      "codigo": null,
+      "opciones": [
+        "Bloquea al hilo que lo llama hasta que t termine",
+        "Une dos hilos en uno solo",
+        "Lanza el hilo t, que hasta entonces estaba parado",
+        "Mata el hilo t"
+      ],
+      "respuesta": 0,
+      "explicacion": "join espera a que el hilo acabe. Si el programa principal termina sin hacer join, los hilos que sigan vivos se matan; por eso se suele terminar con hilos.each(&:join).",
+      "dificultad": 1,
+      "temas": [
+        "hilos",
+        "join"
+      ]
+    },
+    {
+      "id": "lpp-t3-13",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 3,
+      "tipo": "verdadero-falso",
+      "enunciado": "En la implementación oficial de Ruby (MRI/CRuby), el GVL impide que dos hilos ejecuten código Ruby a la vez en dos núcleos distintos.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. El Global VM Lock deja ejecutar código Ruby a un solo hilo cada vez; los hilos sí se solapan cuando esperan E/S. Aun así hacen falta Mutex: el planificador puede cambiar de hilo en mitad de contador += 1.",
+      "dificultad": 3,
+      "temas": [
+        "hilos",
+        "gvl"
+      ]
+    },
+    {
+      "id": "lpp-t3-14",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 3,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el método de ConditionVariable que suelta el mutex y deja al hilo dormido hasta que otro llame a signal.",
+      "codigo": "mutex.synchronize do\n  cv.____(mutex) until listo\n  procesa\nend",
+      "respuesta": [
+        "wait"
+      ],
+      "explicacion": "cv.wait(mutex) libera el mutex mientras duerme y lo recupera al despertar. Se pone en un bucle (until listo) porque al despertar hay que volver a comprobar la condición. El otro hilo avisa con cv.signal o cv.broadcast.",
+      "dificultad": 3,
+      "temas": [
+        "conditionvariable",
+        "sincronizacion"
+      ]
+    },
+    {
+      "id": "lpp-t3-15",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 3,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada clase de concurrencia de Ruby con su uso.",
+      "codigo": null,
+      "pares": [
+        [
+          "Thread",
+          "Ejecuta un bloque en un hilo nuevo"
+        ],
+        [
+          "Mutex",
+          "Exclusión mutua en una sección crítica"
+        ],
+        [
+          "ConditionVariable",
+          "Dormir hasta que otro hilo avise con signal"
+        ],
+        [
+          "Queue",
+          "Cola segura entre hilos (productor-consumidor)"
+        ]
+      ],
+      "explicacion": "Thread crea hilos, Mutex protege datos compartidos, ConditionVariable coordina esperas y Queue ya viene sincronizada: pop se bloquea si está vacía.",
+      "dificultad": 2,
+      "temas": [
+        "hilos",
+        "sincronizacion"
+      ]
+    },
+    {
+      "id": "lpp-t3-16",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 3,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena los pasos del ciclo de desarrollo dirigido por pruebas (TDD).",
+      "codigo": null,
+      "lineas": [
+        "Escribir una prueba que falle (rojo)",
+        "Escribir el código mínimo para que pase (verde)",
+        "Refactorizar sin romper las pruebas",
+        "Repetir con la siguiente funcionalidad"
+      ],
+      "explicacion": "TDD es el ciclo rojo → verde → refactorizar: primero la expectativa (que debe fallar), luego el código justo para cumplirla y al final mejorar el diseño con las pruebas como red de seguridad.",
+      "dificultad": 1,
+      "temas": [
+        "tdd"
+      ]
+    },
+    {
+      "id": "lpp-t3-17",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 3,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "hilos = 3.times.map do |i|\n  Thread.new(i) { |n| n * 10 }\nend\np hilos.map(&:value)",
+      "opciones": [
+        "[0, 10, 20]",
+        "Depende de qué hilo acabe antes",
+        "[10, 20, 30]",
+        "[nil, nil, nil]"
+      ],
+      "respuesta": 0,
+      "explicacion": "Aunque los hilos puedan acabar en cualquier orden, map recorre el array de hilos en orden y value espera a cada uno, así que el resultado siempre sale en ese orden. Thread.new(i) pasa i al bloque como n.",
+      "dificultad": 2,
+      "temas": [
+        "hilos",
+        "value"
+      ]
+    },
+    {
+      "id": "lpp-t3-18",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 3,
+      "tipo": "concepto",
+      "enunciado": "¿Qué mide SimpleCov?",
+      "codigo": null,
+      "opciones": [
+        "Qué porcentaje de líneas del código ejecutan las pruebas (cobertura)",
+        "Cuánto tardan las pruebas",
+        "Cuántos errores de estilo hay",
+        "Cuánta memoria usa el programa"
+      ],
+      "respuesta": 0,
+      "explicacion": "SimpleCov genera un informe de cobertura (coverage/index.html) con las líneas que se ejecutaron durante las pruebas. Una línea sin cubrir es código que ninguna prueba comprueba.",
+      "dificultad": 1,
+      "temas": [
+        "simplecov",
+        "cobertura"
+      ]
+    },
+    {
+      "id": "lpp-t3-19",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 3,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa la expectativa de RSpec: sacar de una pila vacía debe lanzar PilaVacia.",
+      "codigo": "expect { pila.pop }.to ____(PilaVacia)",
+      "opciones": [
+        "raise_error",
+        "throw_error",
+        "raise",
+        "fail_with"
+      ],
+      "respuesta": 0,
+      "explicacion": "Para excepciones, expect recibe un BLOQUE (con llaves, no paréntesis) y el matcher es raise_error. Con expect(pila.pop) la excepción saltaría antes de que RSpec pudiera comprobarla.",
+      "dificultad": 2,
+      "temas": [
+        "rspec",
+        "excepciones"
+      ]
+    },
+    {
+      "id": "lpp-t3-20",
+      "curso": "ruby",
+      "unidad": "Tema 3 · Concurrencia y TDD",
+      "nivel": 3,
+      "tipo": "verdadero-falso",
+      "enunciado": "GitHub Actions solo ejecuta los workflows cuando los lanzas a mano desde la web.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. Los workflows (.github/workflows/*.yml) se disparan con eventos como push o pull_request (on: [push, pull_request]); así las pruebas se ejecutan solas en cada cambio. Eso es la integración continua.",
+      "dificultad": 1,
+      "temas": [
+        "github-actions",
+        "ci"
+      ]
+    },
+    {
+      "id": "lpp-t4-21",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "class Cuenta\n  def initialize(saldo)\n    @saldo = saldo\n  end\n\n  def mas_rica?(otra)\n    saldo > otra.saldo\n  end\n\n  protected\n\n  def saldo\n    @saldo\n  end\nend\n\na = Cuenta.new(10)\nb = Cuenta.new(5)\nputs a.mas_rica?(b)\nbegin\n  puts a.saldo\nrescue NoMethodError\n  puts \"error\"\nend",
+      "opciones": [
+        "true\nerror",
+        "true\n10",
+        "error\nerror",
+        "false\nerror"
+      ],
+      "respuesta": 0,
+      "explicacion": "Un método protected se puede llamar con receptor explícito (otra.saldo) desde métodos de la misma clase, pero no desde fuera: a.saldo en el programa principal lanza NoMethodError.",
+      "dificultad": 3,
+      "temas": [
+        "visibilidad",
+        "protected"
+      ]
+    },
+    {
+      "id": "lpp-t4-22",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe lo que falta para que origen sea un método de CLASE (Punto.origen).",
+      "codigo": "class Punto\n  def initialize(x, y)\n    @x, @y = x, y\n  end\n\n  def ____.origen\n    new(0, 0)\n  end\nend",
+      "respuesta": [
+        "self",
+        "Punto"
+      ],
+      "explicacion": "Dentro de la definición de la clase, self es la propia clase, así que def self.origen define un método de clase (también vale def Punto.origen). Se llama sin crear objeto: Punto.origen.",
+      "dificultad": 2,
+      "temas": [
+        "metodos-de-clase",
+        "self"
+      ]
+    },
+    {
+      "id": "lpp-t4-23",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "verdadero-falso",
+      "enunciado": "Desde Ruby 2.7, un método private se puede llamar como self.metodo dentro de la propia clase.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. La regla de private es «sin receptor explícito», con una excepción: self. Lo que sigue prohibido es llamarlo sobre otro objeto (otro.metodo) o desde fuera.",
+      "dificultad": 3,
+      "temas": [
+        "visibilidad",
+        "private"
+      ]
+    },
+    {
+      "id": "lpp-t4-24",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada nivel de visibilidad con desde dónde se puede llamar el método.",
+      "codigo": null,
+      "pares": [
+        [
+          "public",
+          "Desde cualquier sitio"
+        ],
+        [
+          "private",
+          "Solo sin receptor (o con self) dentro del objeto"
+        ],
+        [
+          "protected",
+          "Desde métodos de objetos de la misma clase o subclases"
+        ],
+        [
+          "attr_reader :x",
+          "Crea solo el método de lectura x"
+        ]
+      ],
+      "explicacion": "Por defecto los métodos son public (salvo initialize, que es private). protected permite comparar dos objetos de la misma familia; private impide llamarlo sobre otro objeto.",
+      "dificultad": 2,
+      "temas": [
+        "visibilidad"
+      ]
+    },
+    {
+      "id": "lpp-t4-25",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "class A\n  @@total = 0\n\n  def initialize\n    @@total += 1\n  end\n\n  def self.total\n    @@total\n  end\nend\n\nclass B < A\nend\n\nA.new\nB.new\nB.new\nputs A.total",
+      "opciones": [
+        "3",
+        "1",
+        "2",
+        "0"
+      ],
+      "respuesta": 0,
+      "explicacion": "Las variables de clase @@ se comparten entre la clase y todas sus subclases: los tres objetos (uno de A y dos de B) incrementan la misma @@total.",
+      "dificultad": 3,
+      "temas": [
+        "variables-de-clase",
+        "herencia"
+      ]
+    },
+    {
+      "id": "lpp-t4-26",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "concepto",
+      "enunciado": "¿Qué método defines en tu clase para que puts objeto muestre un texto propio?",
+      "codigo": null,
+      "opciones": [
+        "to_s",
+        "inspect_all",
+        "print",
+        "to_str_value"
+      ],
+      "respuesta": 0,
+      "explicacion": "puts llama a to_s del objeto. Si no lo redefines, muestra algo como #<Punto:0x000…>. p, en cambio, usa inspect.",
+      "dificultad": 1,
+      "temas": [
+        "to_s"
+      ]
+    },
+    {
+      "id": "lpp-t4-27",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa para preguntar si el objeto f sabe responder al mensaje area (duck typing).",
+      "codigo": "puts f.____(:area) ? f.area : \"sin área\"",
+      "opciones": [
+        "respond_to?",
+        "has_method?",
+        "method_defined",
+        "responds?"
+      ],
+      "respuesta": 0,
+      "explicacion": "respond_to?(:area) devuelve true si el objeto tiene ese método público. En Ruby importa lo que un objeto sabe hacer, no su clase: eso es el duck typing.",
+      "dificultad": 2,
+      "temas": [
+        "duck-typing",
+        "introspeccion"
+      ]
+    },
+    {
+      "id": "lpp-t4-28",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "class Animal\n  def initialize(nombre)\n    @nombre = nombre\n  end\n\n  def to_s\n    \"Animal #{@nombre}\"\n  end\nend\n\nclass Perro < Animal\n  def to_s\n    super + \" (perro)\"\n  end\nend\n\nputs Perro.new(\"Toby\")",
+      "opciones": [
+        "Animal Toby (perro)",
+        " (perro)",
+        "Animal Toby",
+        "Error: super necesita argumentos"
+      ],
+      "respuesta": 0,
+      "explicacion": "super sin paréntesis llama al mismo método de la superclase con los mismos argumentos (aquí ninguno) y devuelve su resultado, al que se le suma \" (perro)\". Perro hereda initialize de Animal.",
+      "dificultad": 2,
+      "temas": [
+        "herencia",
+        "super"
+      ]
+    },
+    {
+      "id": "lpp-t4-29",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "escribe-codigo",
+      "enunciado": "Define una clase Punto con attr_reader :x, :y, un initialize(x, y) y un to_s que devuelva \"(x, y)\", por ejemplo \"(1, 2)\".",
+      "codigo": null,
+      "solucion": "class Punto\n  attr_reader :x, :y\n\n  def initialize(x, y)\n    @x = x\n    @y = y\n  end\n\n  def to_s\n    \"(#{@x}, #{@y})\"\n  end\nend",
+      "comprobacion": [
+        {
+          "regex": "class\\s+Punto",
+          "mensaje": "Declara class Punto"
+        },
+        {
+          "regex": "attr_reader\\s+:x\\s*,\\s*:y",
+          "mensaje": "Usa attr_reader :x, :y"
+        },
+        {
+          "regex": "def\\s+initialize\\s*\\(\\s*x\\s*,\\s*y\\s*\\)",
+          "mensaje": "Define initialize(x, y)"
+        },
+        {
+          "regex": "@x\\s*(,\\s*@y\\s*)?=",
+          "mensaje": "Guarda los valores en @x y @y"
+        },
+        {
+          "regex": "def\\s+to_s",
+          "mensaje": "Define to_s"
+        },
+        {
+          "regex": "#\\{\\s*@?x\\s*\\}",
+          "mensaje": "Interpola x en la cadena con #{}"
+        }
+      ],
+      "explicacion": "attr_reader genera los métodos x e y. initialize recibe los valores y los guarda en variables de instancia, y to_s construye el texto interpolando con #{}.",
+      "dificultad": 2,
+      "temas": [
+        "clases",
+        "attr_reader",
+        "to_s"
+      ]
+    },
+    {
+      "id": "lpp-t4-30",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "comparador",
+      "enunciado": "¿Cuál es el equivalente en Ruby de esta clase de C++?",
+      "codigo": null,
+      "codigoCpp": "class Contador {\n  static int total;\npublic:\n  Contador() { ++total; }\n  static int cuantos() { return total; }\n};\nint Contador::total = 0;",
+      "opciones": [
+        "class Contador\n  @@total = 0\n  def initialize\n    @@total += 1\n  end\n  def self.cuantos\n    @@total\n  end\nend",
+        "class Contador\n  def initialize\n    @total = 0\n    @total += 1\n  end\n  def cuantos\n    @total\n  end\nend",
+        "class Contador\n  @@total = 0\n  def initialize\n    @@total += 1\n  end\n  def cuantos\n    @@total\n  end\nend",
+        "class Contador\n  $total = 0\n  def Contador\n    $total += 1\n  end\nend"
+      ],
+      "respuesta": 0,
+      "explicacion": "Un atributo static de C++ es una variable de clase @@ y un método static es un método de clase (def self.…). La opción 3 usa @@ pero cuantos sería de instancia; la 2 guarda la cuenta en cada objeto, y en Ruby el constructor es initialize, no un método con el nombre de la clase.",
+      "dificultad": 3,
+      "temas": [
+        "variables-de-clase",
+        "comparador"
+      ]
+    },
+    {
+      "id": "lpp-t4-31",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "class Version\n  include Comparable\n  attr_reader :n\n\n  def initialize(n)\n    @n = n\n  end\n\n  def <=>(otra)\n    n <=> otra.n\n  end\nend\n\na, b, c = Version.new(1), Version.new(3), Version.new(2)\nputs a < b\nputs c.between?(a, b)\nputs [a, b, c].max.n",
+      "opciones": [
+        "true\ntrue\n3",
+        "true\nfalse\n3",
+        "Error: < no está definido",
+        "true\ntrue\n2"
+      ],
+      "respuesta": 0,
+      "explicacion": "Con <=> definido, Comparable regala <, <=, ==, >, >=, between? y clamp. max usa también <=>, así que el mayor es la versión 3.",
+      "dificultad": 3,
+      "temas": [
+        "comparable",
+        "modulos"
+      ]
+    },
+    {
+      "id": "lpp-t4-32",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe lo que falta para abrir la clase singleton (eigenclass) y definir version como método de clase.",
+      "codigo": "class Config\n  class << ____\n    def version\n      \"1.0\"\n    end\n  end\nend\n\nputs Config.version",
+      "respuesta": [
+        "self"
+      ],
+      "explicacion": "class << self abre la clase singleton de Config: todo lo que se define ahí son métodos de clase. Es otra forma de escribir def self.version.",
+      "dificultad": 3,
+      "temas": [
+        "eigenclass",
+        "metodos-de-clase"
+      ]
+    },
+    {
+      "id": "lpp-t4-33",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "verdadero-falso",
+      "enunciado": "obj.extend(M) añade los métodos de M a TODOS los objetos de la clase de obj.",
+      "codigo": null,
+      "respuesta": false,
+      "explicacion": "Falso. extend mete el módulo en la clase singleton de ese objeto concreto, así que solo obj gana los métodos. Para todos los objetos se usa include en la clase.",
+      "dificultad": 3,
+      "temas": [
+        "extend",
+        "modulos",
+        "eigenclass"
+      ]
+    },
+    {
+      "id": "lpp-t4-34",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "s = \"hola\"\n\ndef s.gritar\n  upcase + \"!\"\nend\n\nputs s.gritar\nt = \"hola\"\nputs t.respond_to?(:gritar)",
+      "opciones": [
+        "HOLA!\nfalse",
+        "HOLA!\ntrue",
+        "Error: no se pueden definir métodos en una cadena",
+        "hola!\nfalse"
+      ],
+      "respuesta": 0,
+      "explicacion": "def s.gritar crea un método singleton: vive en la eigenclass de ese objeto concreto. t es otra cadena distinta y no lo tiene.",
+      "dificultad": 3,
+      "temas": [
+        "singleton",
+        "eigenclass"
+      ]
+    },
+    {
+      "id": "lpp-t4-35",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada llamada de Enumerable con su resultado.",
+      "codigo": null,
+      "pares": [
+        [
+          "[3, 1, 2].sort",
+          "[1, 2, 3]"
+        ],
+        [
+          "[1, 2, 3].inject(:+)",
+          "6"
+        ],
+        [
+          "[1, 2, 3, 4].partition(&:even?)",
+          "[[2, 4], [1, 3]]"
+        ],
+        [
+          "[1, 2, 3].each_slice(2).to_a",
+          "[[1, 2], [3]]"
+        ]
+      ],
+      "explicacion": "inject pliega con un operador, partition separa en [cumplen, no cumplen] y each_slice agrupa de n en n. Todos vienen de Enumerable, que solo necesita each.",
+      "dificultad": 2,
+      "temas": [
+        "enumerable"
+      ]
+    },
+    {
+      "id": "lpp-t4-36",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "ordena-lineas",
+      "enunciado": "module M; end\nclass C\n  include M\nend\no = C.new\ndef o.hola; end\nOrdena dónde busca Ruby un método llamado sobre o.",
+      "codigo": null,
+      "lineas": [
+        "Clase singleton (eigenclass) de o",
+        "C",
+        "M",
+        "Object",
+        "Kernel",
+        "BasicObject"
+      ],
+      "explicacion": "Primero la clase singleton del objeto (donde está hola), después su clase, los módulos incluidos en ella (justo detrás), y luego la cadena de superclases: Object, Kernel (incluido en Object) y BasicObject.",
+      "dificultad": 3,
+      "temas": [
+        "busqueda-de-metodos",
+        "ancestors"
+      ]
+    },
+    {
+      "id": "lpp-t4-37",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "concepto",
+      "enunciado": "¿Qué es el duck typing?",
+      "codigo": null,
+      "opciones": [
+        "Lo que importa es que el objeto responda a los métodos que se usan, no de qué clase sea",
+        "Obligar a que todos los objetos hereden de una clase común",
+        "Comprobar el tipo con is_a? antes de cada llamada",
+        "Convertir automáticamente los tipos al operar"
+      ],
+      "respuesta": 0,
+      "explicacion": "«Si camina como un pato y grazna como un pato…». Un método que hace x.each funciona con cualquier objeto que tenga each, sea Array, Hash o tu propia clase.",
+      "dificultad": 2,
+      "temas": [
+        "duck-typing",
+        "polimorfismo"
+      ]
+    },
+    {
+      "id": "lpp-t4-38",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "P = Struct.new(:x, :y)\na = P.new(1, 2)\nb = P.new(1, 2)\nputs a == b\nputs a.equal?(b)",
+      "opciones": [
+        "true\nfalse",
+        "false\nfalse",
+        "true\ntrue",
+        "false\ntrue"
+      ],
+      "respuesta": 0,
+      "explicacion": "Struct define == comparando los campos, así que a == b es true. equal? comprueba identidad (el mismo objeto en memoria) y a y b son dos objetos distintos.",
+      "dificultad": 2,
+      "temas": [
+        "struct",
+        "igualdad"
+      ]
+    },
+    {
+      "id": "lpp-t4-39",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "completa-codigo",
+      "enunciado": "Para usar objetos Punto como claves de un Hash, además de eql? hay que redefinir otro método. Complétalo.",
+      "codigo": "class Punto\n  attr_reader :x, :y\n\n  def eql?(otro)\n    x == otro.x && y == otro.y\n  end\n\n  def ____\n    [x, y].hash\n  end\nend",
+      "opciones": [
+        "hash",
+        "equal?",
+        "object_id",
+        "to_h"
+      ],
+      "respuesta": 0,
+      "explicacion": "Hash agrupa las claves por su valor hash y luego confirma con eql?. Si dos puntos son eql? pero dan hash distinto, h[Punto.new(1, 2)] no encontraría la clave guardada.",
+      "dificultad": 3,
+      "temas": [
+        "igualdad",
+        "hash",
+        "eql"
+      ]
+    },
+    {
+      "id": "lpp-t4-40",
+      "curso": "ruby",
+      "unidad": "Tema 4 · Programación orientada a objetos",
+      "nivel": 4,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe una clase Temperatura que incluya Comparable, tenga attr_reader :grados, un initialize(grados) y el operador <=> comparando los grados.",
+      "codigo": null,
+      "solucion": "class Temperatura\n  include Comparable\n  attr_reader :grados\n\n  def initialize(grados)\n    @grados = grados\n  end\n\n  def <=>(otra)\n    grados <=> otra.grados\n  end\nend",
+      "comprobacion": [
+        {
+          "regex": "class\\s+Temperatura",
+          "mensaje": "Declara class Temperatura"
+        },
+        {
+          "regex": "include\\s+Comparable",
+          "mensaje": "Incluye el módulo Comparable"
+        },
+        {
+          "regex": "attr_reader\\s+:grados",
+          "mensaje": "Usa attr_reader :grados"
+        },
+        {
+          "regex": "def\\s+<=>\\s*\\(\\s*\\w+\\s*\\)",
+          "mensaje": "Define el operador <=>(otra)"
+        },
+        {
+          "regex": "grados\\s*<=>\\s*\\w+\\.grados",
+          "mensaje": "Compara grados <=> otra.grados"
+        }
+      ],
+      "explicacion": "Comparable solo pide <=> (que devuelve -1, 0 o 1). A cambio da <, >, ==, between?, clamp… y sort o max funcionan con tus objetos.",
+      "dificultad": 3,
+      "temas": [
+        "comparable",
+        "clases"
+      ]
+    },
+    {
+      "id": "lpp-t5-01",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "def dos_veces\n  yield 1\n  yield 2\nend\n\ndos_veces { |x| puts x * 10 }",
+      "opciones": [
+        "10\n20",
+        "1\n2",
+        "30",
+        "Error: el método no tiene parámetros"
+      ],
+      "respuesta": 0,
+      "explicacion": "Cada yield ejecuta el bloque que acompaña a la llamada pasándole un valor. El bloque no cuenta como parámetro normal del método.",
+      "dificultad": 1,
+      "temas": [
+        "bloques",
+        "yield"
+      ]
+    },
+    {
+      "id": "lpp-t5-02",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "concepto",
+      "enunciado": "¿Qué es un bloque en Ruby?",
+      "codigo": null,
+      "opciones": [
+        "Un trozo de código entre { } o do … end que se pasa a un método, que lo ejecuta con yield",
+        "Una clase que agrupa métodos",
+        "Un tipo especial de array",
+        "Una variable global"
+      ],
+      "respuesta": 0,
+      "explicacion": "Un bloque acompaña a la llamada a un método (cada método recibe como mucho uno). No es un objeto, pero se puede convertir en uno (un Proc) con &bloque.",
+      "dificultad": 1,
+      "temas": [
+        "bloques"
+      ]
+    },
+    {
+      "id": "lpp-t5-03",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla? (hoja del Tema 5, ejercicio 4)",
+      "codigo": "def a_method(bloque)\n  x = \"Bye\"\n  bloque.call\nend\n\nx = \"Hello\"\nb = Proc.new { puts x }\na_method(b)",
+      "opciones": [
+        "Hello",
+        "Bye",
+        "nil",
+        "Error: x no está definida"
+      ],
+      "respuesta": 0,
+      "explicacion": "El Proc es una clausura: recuerda las variables del sitio donde se CREÓ (x = \"Hello\"), no las del sitio donde se llama. La x de a_method es otra variable local distinta.",
+      "dificultad": 3,
+      "temas": [
+        "closures",
+        "proc"
+      ]
+    },
+    {
+      "id": "lpp-t5-04",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "verdadero-falso",
+      "enunciado": "Una lambda comprueba que recibe el número exacto de argumentos y un Proc no.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero. lambda { |a, b| }.call(1) lanza ArgumentError, mientras que Proc.new { |a, b| }.call(1) deja b = nil. Es una de las dos diferencias clave; la otra es el comportamiento de return.",
+      "dificultad": 2,
+      "temas": [
+        "lambda",
+        "proc"
+      ]
+    },
+    {
+      "id": "lpp-t5-05",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "def con_proc\n  pr = Proc.new { return 10 }\n  pr.call\n  20\nend\n\ndef con_lambda\n  l = lambda { return 10 }\n  l.call\n  20\nend\n\nputs con_proc\nputs con_lambda",
+      "opciones": [
+        "10\n20",
+        "20\n20",
+        "10\n10",
+        "20\n10"
+      ],
+      "respuesta": 0,
+      "explicacion": "return dentro de un Proc sale del MÉTODO que lo contiene (con_proc devuelve 10). En una lambda, return solo sale de la lambda y el método sigue hasta devolver 20.",
+      "dificultad": 3,
+      "temas": [
+        "lambda",
+        "proc",
+        "return"
+      ]
+    },
+    {
+      "id": "lpp-t5-06",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "rellena-hueco",
+      "enunciado": "Escribe el método que dice si la llamada vino acompañada de un bloque.",
+      "codigo": "def repite(n)\n  return \"sin bloque\" unless ____\n  n.times { yield }\nend",
+      "respuesta": [
+        "block_given?"
+      ],
+      "explicacion": "block_given? devuelve true si se pasó bloque. Sin esa comprobación, yield sin bloque lanza LocalJumpError.",
+      "dificultad": 2,
+      "temas": [
+        "bloques",
+        "block_given"
+      ]
+    },
+    {
+      "id": "lpp-t5-07",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla? (hoja del Tema 5, ejercicio 6)",
+      "codigo": "def a_lambda(arg)\n  return lambda { |i| i * arg }\nend\n\na = a_lambda(0.10)\nb = a_lambda(0.175)\n\nputs a.call(10)\nputs b.call(10)",
+      "opciones": [
+        "1.0\n1.75",
+        "10\n10",
+        "0.1\n0.175",
+        "Error: arg ya no existe"
+      ],
+      "respuesta": 0,
+      "explicacion": "Cada lambda captura su propio arg (0.10 y 0.175) aunque a_lambda ya haya terminado: es una clausura. Al llamarlas con 10 se multiplica por ese arg.",
+      "dificultad": 2,
+      "temas": [
+        "closures",
+        "lambda"
+      ]
+    },
+    {
+      "id": "lpp-t5-08",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada construcción con lo que hace.",
+      "codigo": null,
+      "pares": [
+        [
+          "def m(&bloque)",
+          "Convierte el bloque recibido en un Proc"
+        ],
+        [
+          "yield x",
+          "Ejecuta el bloque pasándole x"
+        ],
+        [
+          "pr.call(x)",
+          "Ejecuta el Proc con el argumento x"
+        ],
+        [
+          "->(x) { x * 2 }",
+          "Crea una lambda con la sintaxis corta"
+        ]
+      ],
+      "explicacion": "& en el último parámetro captura el bloque como Proc; & en una llamada (m(&pr)) hace lo contrario. -> es la forma corta de lambda.",
+      "dificultad": 2,
+      "temas": [
+        "bloques",
+        "proc",
+        "lambda"
+      ]
+    },
+    {
+      "id": "lpp-t5-09",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "ordena-lineas",
+      "enunciado": "Ordena las líneas de iterador!, que se comporta como collect! usando yield (hoja del Tema 5, ejercicio 9).",
+      "codigo": null,
+      "lineas": [
+        "def iterador!(array)",
+        "  array.each_with_index do |x, i|",
+        "    array[i] = yield(x)",
+        "  end",
+        "  array",
+        "end"
+      ],
+      "explicacion": "Se recorre con each_with_index para tener la posición, se sustituye cada elemento por lo que devuelve el bloque y al final se devuelve el propio array modificado, como hace collect!.",
+      "dificultad": 3,
+      "temas": [
+        "yield",
+        "iteradores"
+      ]
+    },
+    {
+      "id": "lpp-t5-10",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe un método multiplicador(n) que devuelva una lambda que multiplique su argumento por n. Así multiplicador(3).call(5) da 15.",
+      "codigo": null,
+      "solucion": "def multiplicador(n)\n  ->(x) { x * n }\nend",
+      "comprobacion": [
+        {
+          "regex": "def\\s+multiplicador\\s*\\(\\s*n\\s*\\)",
+          "mensaje": "Define def multiplicador(n)"
+        },
+        {
+          "regex": "->|\\blambda\\b|\\bproc\\b|Proc\\.new",
+          "mensaje": "Devuelve una lambda (-> o lambda)"
+        },
+        {
+          "regex": "\\w+\\s*\\*\\s*n\\b|\\bn\\s*\\*\\s*\\w+",
+          "mensaje": "Multiplica el argumento por n"
+        },
+        {
+          "regex": "\\bend\\s*$",
+          "mensaje": "Cierra el método con end"
+        }
+      ],
+      "explicacion": "La lambda recuerda n aunque multiplicador ya haya terminado (clausura). Es una función de orden superior porque devuelve una función.",
+      "dificultad": 2,
+      "temas": [
+        "closures",
+        "lambda",
+        "orden-superior"
+      ]
+    },
+    {
+      "id": "lpp-t5-11",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "p (1..Float::INFINITY).lazy\n  .select { |n| (n * n) % 5 == 0 }\n  .first(3)",
+      "opciones": [
+        "[5, 10, 15]",
+        "Se queda colgado: el rango es infinito",
+        "[25, 100, 225]",
+        "[1, 2, 3]"
+      ],
+      "respuesta": 0,
+      "explicacion": "lazy evalúa bajo demanda: solo calcula elementos hasta tener los 3 pedidos. Sin lazy, select intentaría recorrer el rango infinito entero. select devuelve los números, no sus cuadrados.",
+      "dificultad": 3,
+      "temas": [
+        "funcional",
+        "lazy"
+      ]
+    },
+    {
+      "id": "lpp-t5-12",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "concepto",
+      "enunciado": "En programación funcional, ¿qué es un efecto lateral?",
+      "codigo": null,
+      "opciones": [
+        "Cualquier cambio observable fuera de la función: modificar variables externas o argumentos, escribir en pantalla o en un fichero…",
+        "Un error que solo aparece a veces",
+        "El valor que devuelve una función",
+        "Llamar a una función dentro de otra"
+      ],
+      "respuesta": 0,
+      "explicacion": "Una función pura solo depende de sus argumentos y no cambia nada fuera: con las mismas entradas da siempre lo mismo. Eso la hace fácil de probar y de usar con hilos.",
+      "dificultad": 2,
+      "temas": [
+        "funcional",
+        "efectos-laterales"
+      ]
+    },
+    {
+      "id": "lpp-t5-13",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "verdadero-falso",
+      "enunciado": "nuevo = hash.merge(c: 3) sigue el principio funcional de no modificar objetos; hash[:c] = 3 no lo sigue.",
+      "codigo": null,
+      "respuesta": true,
+      "explicacion": "Verdadero (hoja del Tema 5, ejercicio 16). merge devuelve un hash nuevo y deja el original intacto; hash[:c] = 3 lo modifica. Igual pasa con gsub frente a gsub! o + frente a <<.",
+      "dificultad": 2,
+      "temas": [
+        "funcional",
+        "inmutabilidad"
+      ]
+    },
+    {
+      "id": "lpp-t5-14",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "completa-codigo",
+      "enunciado": "Completa para sumar las longitudes sin variables acumuladoras (hoja del Tema 5, ejercicio 17).",
+      "codigo": "longitud = [\"rayo\", \"chicks\"].____(0) do |acc, nombre|\n  acc + nombre.length\nend\n# longitud == 10",
+      "opciones": [
+        "inject",
+        "map",
+        "each",
+        "select"
+      ],
+      "respuesta": 0,
+      "explicacion": "inject (alias reduce) parte de 0 y va pasando el acumulado acc a cada vuelta; devuelve el valor final. Sustituye al patrón «inicializar + each + acumular».",
+      "dificultad": 2,
+      "temas": [
+        "funcional",
+        "inject"
+      ]
+    },
+    {
+      "id": "lpp-t5-15",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "comparador",
+      "enunciado": "Esta línea de C++ guarda en w el doble de cada elemento de v. ¿Cuál es el equivalente en Ruby?",
+      "codigo": null,
+      "codigoCpp": "std::transform(v.begin(), v.end(), w.begin(),\n               [](int x) { return x * 2; });",
+      "opciones": [
+        "w = v.map { |x| x * 2 }",
+        "w = v.each { |x| x * 2 }",
+        "w = v.select { |x| x * 2 }",
+        "w = v.inject { |x| x * 2 }"
+      ],
+      "respuesta": 0,
+      "explicacion": "std::transform con una lambda es map con un bloque. each devolvería el propio v, select se quedaría con todos (x * 2 nunca es falso) e inject plegaría a un único valor.",
+      "dificultad": 2,
+      "temas": [
+        "funcional",
+        "map",
+        "comparador"
+      ]
+    },
+    {
+      "id": "lpp-t5-16",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla? (pista: sin la línea del ||= tardaría muchísimo)",
+      "codigo": "@memo = {}\n\ndef fib(n)\n  return n if n < 2\n  @memo[n] ||= fib(n - 1) + fib(n - 2)\nend\n\nputs fib(40)",
+      "opciones": [
+        "102334155",
+        "Se cuelga: son demasiadas llamadas",
+        "40",
+        "Error: @memo es nil dentro del método"
+      ],
+      "respuesta": 0,
+      "explicacion": "Es memoización: cada fib(n) se calcula una vez y se guarda en @memo; las siguientes veces ||= devuelve el valor guardado. Funciona porque el método de nivel superior se ejecuta con el mismo self (main) donde se creó @memo.",
+      "dificultad": 3,
+      "temas": [
+        "memoizacion",
+        "funcional"
+      ]
+    },
+    {
+      "id": "lpp-t5-17",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "empareja",
+      "enunciado": "Empareja cada herramienta de metaprogramación con lo que hace (hoja del Tema 5, ejercicio 31).",
+      "codigo": null,
+      "pares": [
+        [
+          "eval(cadena)",
+          "Ejecuta código Ruby escrito en una cadena"
+        ],
+        [
+          "obj.instance_eval { }",
+          "Ejecuta el bloque con self = obj"
+        ],
+        [
+          "Clase.class_eval { }",
+          "Ejecuta el bloque dentro de la clase (define métodos de instancia)"
+        ],
+        [
+          "define_method(:m) { }",
+          "Crea el método m a partir de un bloque"
+        ]
+      ],
+      "explicacion": "eval es el más peligroso: ejecutar cadenas que vienen de fuera permite inyectar código. class_eval «reabre» la clase y instance_eval trabaja sobre un objeto concreto.",
+      "dificultad": 3,
+      "temas": [
+        "metaprogramacion",
+        "eval"
+      ]
+    },
+    {
+      "id": "lpp-t5-18",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "salida-por-pantalla",
+      "enunciado": "¿Qué sale por pantalla?",
+      "codigo": "class Persona\n  %w[nombre edad].each do |campo|\n    define_method(\"#{campo}?\") { true }\n  end\nend\n\np Persona.new.edad?\np Persona.instance_methods(false).sort",
+      "opciones": [
+        "true\n[:edad?, :nombre?]",
+        "true\n[]",
+        "Error: edad? no existe",
+        "\"edad\"\n[:edad?, :nombre?]"
+      ],
+      "respuesta": 0,
+      "explicacion": "define_method crea un método por cada nombre del array mientras se ejecuta la clase. instance_methods(false) lista solo los definidos en la propia clase (sin los heredados).",
+      "dificultad": 3,
+      "temas": [
+        "metaprogramacion",
+        "define_method"
+      ]
+    },
+    {
+      "id": "lpp-t5-19",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "concepto",
+      "enunciado": "Si defines un método dentro de A.class_eval { def m; end }, ¿qué tipo de método creas? (hoja del Tema 5, ejercicio 33)",
+      "codigo": null,
+      "opciones": [
+        "Un método de instancia de A",
+        "Un método de clase de A",
+        "Un método global",
+        "Un método singleton del bloque"
+      ],
+      "respuesta": 0,
+      "explicacion": "class_eval evalúa como si estuvieras dentro de class A … end, así que def crea métodos de instancia. Con A.instance_eval { def m; end } el método iría a la eigenclass de A: sería un método de clase.",
+      "dificultad": 3,
+      "temas": [
+        "metaprogramacion",
+        "class_eval"
+      ]
+    },
+    {
+      "id": "lpp-t5-20",
+      "curso": "ruby",
+      "unidad": "Tema 5 · Programación funcional y metaprogramación",
+      "nivel": 5,
+      "tipo": "escribe-codigo",
+      "enunciado": "Escribe compose(f, g) que reciba dos lambdas y devuelva una lambda que calcule f(g(x)) (hoja del Tema 5, ejercicio 20).",
+      "codigo": null,
+      "solucion": "def compose(f, g)\n  ->(x) { f.call(g.call(x)) }\nend",
+      "comprobacion": [
+        {
+          "regex": "def\\s+compose\\s*\\(\\s*f\\s*,\\s*g\\s*\\)",
+          "mensaje": "Define def compose(f, g)"
+        },
+        {
+          "regex": "f\\.(?:call)?\\(\\s*g\\.(?:call)?\\(\\s*\\w+\\s*\\)\\s*\\)|f\\[\\s*g\\[\\s*\\w+\\s*\\]\\s*\\]|f\\s*<<\\s*g|g\\s*>>\\s*f",
+          "mensaje": "Aplica primero g y luego f: f.call(g.call(x))"
+        },
+        {
+          "regex": "\\bend\\s*$",
+          "mensaje": "Cierra el método con end"
+        }
+      ],
+      "explicacion": "La composición aplica g y al resultado le aplica f. Devolver una lambda la convierte en función de orden superior. Ruby también la trae hecha: f << g.",
+      "dificultad": 3,
+      "temas": [
+        "funcional",
+        "orden-superior",
+        "lambda"
       ]
     }
   ]

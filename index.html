@@ -1,15 +1,27 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="oscuro" data-letra="normal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>CodeStreak</title>
   <meta name="description" content="Practica programación cada día: Ruby para LPP y C++.">
 
+  <!-- Tema y tamaño de letra guardados, aplicados antes de pintar (sin parpadeo) -->
+  <script>
+    (function () {
+      try {
+        var a = JSON.parse(localStorage.getItem('codestreak:ajustes:v1') || '{}');
+        var t = a.tema || 'oscuro';
+        if (t === 'auto') t = matchMedia('(prefers-color-scheme: light)').matches ? 'claro' : 'oscuro';
+        document.documentElement.dataset.tema = t;
+        document.documentElement.dataset.letra = a.letra || 'normal';
+      } catch (e) { /* sin almacenamiento: tema oscuro por defecto */ }
+    })();
+  </script>
+
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#050B24" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#DCE7FF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#050A1F">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/iconos/icono-192.png">
   <!-- iPhone: icono y modo app al añadir a la pantalla de inicio -->
   <link rel="apple-touch-icon" href="assets/iconos/apple-touch-icon.png">
@@ -18,61 +30,94 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="CodeStreak">
 
+  <!-- Tipografías propias (incluidas en assets/fuentes, funcionan sin conexión) -->
+  <link rel="preload" href="assets/fuentes/nunito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fuentes/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
+  <!-- Pantalla de bienvenida (se va sola al cargar) -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash__marca">
+      <svg viewBox="0 0 120 80" class="splash__logo">
+        <defs><linearGradient id="gSplash" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#3D8BFF"/><stop offset="1" stop-color="#8B5CFF"/></linearGradient></defs>
+        <path d="M34 16 10 40l24 24M86 16l24 24-24 24M68 6 52 74" fill="none" stroke="url(#gSplash)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p class="splash__txt">Code<span>Streak</span></p>
+      <i class="splash__linea"></i>
+    </div>
+  </div>
+
   <!-- Fondo tecnológico: rejilla, ondas y cuadrados flotantes (solo decorativo) -->
   <div class="fondo" aria-hidden="true">
     <svg class="fondo__onda fondo__onda--arriba" viewBox="0 0 600 300" preserveAspectRatio="none">
       <defs><linearGradient id="ondaA" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#2F6BFF" stop-opacity=".55"/><stop offset="1" stop-color="#2F6BFF" stop-opacity="0"/></linearGradient></defs>
+        <stop offset="0" class="onda-a1"/><stop offset="1" class="onda-a2"/></linearGradient></defs>
       <path d="M0 0h600c-40 60-120 90-230 95S140 130 90 190 30 280 0 300z" fill="url(#ondaA)"/>
-      <path d="M0 210c60-70 120-90 220-100s200-40 260-110" fill="none" stroke="#4D7CFF" stroke-opacity=".5" stroke-width="1.5"/>
+      <path d="M0 210c60-70 120-90 220-100s200-40 260-110" fill="none" class="onda-linea" stroke-width="1.5"/>
     </svg>
     <svg class="fondo__onda fondo__onda--abajo" viewBox="0 0 600 300" preserveAspectRatio="none">
       <defs><linearGradient id="ondaB" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stop-color="#7B3CFF" stop-opacity=".7"/><stop offset="1" stop-color="#2F6BFF" stop-opacity=".25"/></linearGradient></defs>
+        <stop offset="0" class="onda-b1"/><stop offset="1" class="onda-b2"/></linearGradient></defs>
       <path d="M600 300H0c60-50 150-70 260-75s190-40 250-120S580 40 600 30z" fill="url(#ondaB)"/>
-      <path d="M90 300c70-60 160-70 260-80s170-60 250-170" fill="none" stroke="#8B5CFF" stroke-opacity=".6" stroke-width="1.5"/>
+      <path d="M90 300c70-60 160-70 260-80s170-60 250-170" fill="none" class="onda-linea onda-linea--violeta" stroke-width="1.5"/>
     </svg>
     <i class="fondo__cubo" style="--t:8%;--l:84%;--s:34px"></i>
     <i class="fondo__cubo" style="--t:15%;--l:91%;--s:18px"></i>
     <i class="fondo__cubo" style="--t:70%;--l:4%;--s:28px"></i>
     <i class="fondo__cubo" style="--t:78%;--l:12%;--s:16px"></i>
-    <i class="fondo__rombo" style="--t:30%;--l:-4%"></i>
-    <i class="fondo__rombo" style="--t:55%;--l:88%"></i>
+    <i class="fondo__luz"></i>
   </div>
   <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="gFuego" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0" stop-color="#FF5A1F"/><stop offset=".6" stop-color="#FF9F1C"/><stop offset="1" stop-color="#FFD166"/>
-    </linearGradient></defs>
+    <defs>
+      <linearGradient id="gFuego" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#FF4D1F"/><stop offset=".6" stop-color="#FF9F1C"/><stop offset="1" stop-color="#FFD166"/>
+      </linearGradient>
+      <linearGradient id="gActivo" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#4D8BFF"/><stop offset="1" stop-color="#9B6BFF"/>
+      </linearGradient>
+    </defs>
   </svg>
+
   <div class="app">
-    <section id="pantalla-inicio" class="pantalla" aria-label="Inicio">
-      <p class="cargando">Cargando…</p>
-    </section>
+    <section id="pantalla-inicio" class="pantalla" aria-label="Inicio"></section>
     <section id="pantalla-camino" class="pantalla" aria-label="Camino del curso" hidden></section>
     <section id="pantalla-leccion" class="pantalla pantalla--leccion" aria-label="Lección" hidden></section>
     <section id="pantalla-fin" class="pantalla" aria-label="Fin de sesión" hidden></section>
-    <section id="pantalla-progreso" class="pantalla" aria-label="Progreso" hidden></section>
+    <section id="pantalla-estadisticas" class="pantalla" aria-label="Estadísticas" hidden></section>
+    <section id="pantalla-logros" class="pantalla" aria-label="Logros" hidden></section>
+    <section id="pantalla-perfil" class="pantalla" aria-label="Perfil" hidden></section>
+    <section id="pantalla-ajustes" class="pantalla" aria-label="Ajustes" hidden></section>
+    <section id="pantalla-examen" class="pantalla" aria-label="Modo examen LPP" hidden></section>
 
     <nav id="nav" class="nav" aria-label="Navegación principal" hidden>
-      <a href="#/inicio" class="nav__item" data-pantalla="inicio">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>
-        <span>Inicio</span></a>
-      <a href="#/progreso" class="nav__item" data-pantalla="progreso">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-        <span>Progreso</span></a>
+      <a href="#/inicio" class="nav__item" data-pantalla="inicio"><span class="nav__icono" data-icono="inicio"></span><span>Inicio</span></a>
+      <a href="#/estadisticas" class="nav__item" data-pantalla="estadisticas"><span class="nav__icono" data-icono="estadisticas"></span><span>Estadísticas</span></a>
+      <a href="#/logros" class="nav__item" data-pantalla="logros"><span class="nav__icono" data-icono="logros"></span><span>Logros</span></a>
+      <a href="#/perfil" class="nav__item" data-pantalla="perfil"><span class="nav__icono" data-icono="perfil"></span><span>Perfil</span></a>
     </nav>
   </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
 
-  <!-- Orden de carga: utilidades → datos → progreso → tipos de ejercicio → motor → navegación -->
+  <!-- Orden de carga: utilidades → datos y estado → motor → interfaz → pantallas → arranque -->
   <script src="js/resaltado.js"></script>
   <script src="js/iconos.js"></script>
   <script src="js/datos.js"></script>
+  <script src="js/ajustes.js"></script>
   <script src="js/progreso.js"></script>
+  <script src="js/logros.js"></script>
+  <script src="js/efectos.js"></script>
   <script src="js/ejercicios.js"></script>
   <script src="js/leccion.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/vistas/inicio.js"></script>
+  <script src="js/vistas/camino.js"></script>
+  <script src="js/vistas/estadisticas.js"></script>
+  <script src="js/vistas/logros.js"></script>
+  <script src="js/vistas/perfil.js"></script>
+  <script src="js/vistas/ajustes.js"></script>
+  <script src="js/vistas/examen.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

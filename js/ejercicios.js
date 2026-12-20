@@ -67,7 +67,7 @@ const Ejercicios = (() => {
           const texto = p.opciones[orig];
           const multilinea = texto.includes('\n');
           const contenido = opcionesConCodigo
-            ? `<code class="opcion__codigo ${multilinea ? 'opcion__codigo--bloque' : ''}">${
+            ? `<code class="opcion__codigo ${multilinea ? 'opcion__codigo--bloque' : ''} ${p.tipo === 'salida-por-pantalla' ? 'opcion__codigo--salida' : ''}">${
                 p.tipo === 'salida-por-pantalla' ? esc(texto) : Resaltado.html(texto, lenguajeOpciones)}</code>`  // una salida es texto, no código
             : `<span class="opcion__texto">${esc(texto)}</span>`;
           return `
