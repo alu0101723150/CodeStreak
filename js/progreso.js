@@ -6,6 +6,9 @@
  * antiguo se migra solo (ver migrar()).
  *   v2 (Fase 3): protector, calendario, estadísticas por pregunta, exámenes, logros.
  *   v3 (Fase 4): historial de fallos con aciertos seguidos para «Repasar falladas».
+ *   v4: banco nuevo de Ruby (400 preguntas, ids lpp-tN-NNN). Las lecciones de Ruby
+ *       hechas con el banco anterior se archivan (no se borran) y el curso empieza de cero;
+ *       racha, XP, calendario, totales, exámenes, logros y C++ se conservan.
  */
 const Progreso = (() => {
   const CLAVE = 'codestreak:progreso:v1';   // se mantiene la clave para no perder el progreso de las Fases 1-2
@@ -31,7 +34,7 @@ const Progreso = (() => {
 
   function nuevoEstado() {
     return {
-      version: 3,
+      version: 4,
       creado: claveDia(),
       xpTotal: 0,
       racha: { actual: 0, mejor: 0, ultimoDia: null },
@@ -94,6 +97,16 @@ const Progreso = (() => {
         f.ultimaVez = f.ultimaVez || (f.ultimoDia ? deClave(f.ultimoDia).getTime() + 12 * 36e5 : Date.now());
       }
       e.version = 3;
+    }
+    if (e.version < 4) {
+      // Banco de Ruby de 400 preguntas: los ids de lecciones y preguntas antiguos ya no
+      // corresponden al contenido nuevo, así que esas lecciones no deben contar como
+      // hechas ni sumar valoración. Se guardan en «archivo» por si hicieran falta.
+      if (e.cursos?.ruby) {
+        e.archivo = { ...(e.archivo || {}), 'ruby-banco-200': { ...e.cursos.ruby, archivado: claveDia() } };
+        delete e.cursos.ruby;
+      }
+      e.version = 4;
     }
     return e;
   }
@@ -374,14 +387,14 @@ const Progreso = (() => {
   /* ---------- Copia de seguridad (exportar / importar) ----------
    * validarCopia comprueba un progreso leído de un archivo ANTES de tocar nada:
    * devuelve una lista de problemas (vacía si es válido). Solo se aceptan
-   * progresos de esta app (versión 1 a 3); los antiguos se migran como siempre. */
+   * progresos de esta app (versión 1 a 4); los antiguos se migran como siempre. */
   const esObj = x => x !== null && typeof x === 'object' && !Array.isArray(x);
   const esNum = x => typeof x === 'number' && Number.isFinite(x) && x >= 0;
   const esDia = x => typeof x === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x);
   function validarCopia(p) {
     const err = [];
     if (!esObj(p)) return ['No contiene un progreso.'];
-    if (p.version !== undefined && (!Number.isInteger(p.version) || p.version < 1 || p.version > 3))
+    if (p.version !== undefined && (!Number.isInteger(p.version) || p.version < 1 || p.version > 4))
       err.push('La versión del progreso no es compatible con esta app.');
     if (!esNum(p.xpTotal)) err.push('Falta la XP total o no es un número.');
     if (!esObj(p.racha) || !esNum(p.racha.actual) || !esNum(p.racha.mejor ?? 0)

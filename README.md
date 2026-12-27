@@ -2,7 +2,7 @@
 
 App personal para practicar programación cada día: unas 10 preguntas cortas, racha, camino de niveles, XP y una valoración de 1 a 100 por curso. Cursos: **Ruby** (desde cero, para LPP) y **C++** (mantenimiento avanzado).
 
-> Estado: **Fase 4**. Logo oficial (monograma CS en SVG) y colores exactos de `docs/guia-de-diseno-codestreak.md`, sesión «Repasar falladas», exportar e importar el progreso, lista para GitHub Pages y 330 preguntas: Ruby 200 (temas 1-5 de LPP con lecciones tipo examen y una unidad de refuerzo, 20 lecciones) y C++ 130 (13 lecciones de mantenimiento avanzado). Todas las respuestas con código se han comprobado ejecutándolas (Ruby 3.3, g++ 13 -std=c++17).
+> Estado: **Fase 4**. Logo oficial (monograma CS en SVG) y colores exactos de `docs/guia-de-diseno-codestreak.md`, sesión «Repasar falladas», exportar e importar el progreso, lista para GitHub Pages y 530 preguntas: Ruby 400 (banco reescrito por temas de LPP: 5 temas × 8 lecciones de 10) y C++ 130 (13 lecciones de mantenimiento avanzado). Todas las respuestas con código se han comprobado ejecutándolas (Ruby 3.3, g++ 13 -std=c++17).
 
 ## Cómo abrirla
 
@@ -34,14 +34,14 @@ La app ya está preparada: todas las rutas son relativas, hay un `.nojekyll` par
 Notas:
 
 * Con una cuenta gratuita, Pages solo funciona si el repositorio es **público**. Para usarlo con un repositorio privado hace falta GitHub Pro (gratis con el GitHub Student Developer Pack).
-* **Cada vez que publiques cambios**, sube `VERSION` en `sw.js` (`v4` → `v5`…). Así los móviles que ya tienen la app instalada descartan la caché vieja.
+* **Cada vez que publiques cambios**, sube `VERSION` en `sw.js` (`v5` → `v6`…). Así los móviles que ya tienen la app instalada descartan la caché vieja.
 * El progreso se guarda en el navegador de cada dispositivo y por dirección: el de `localhost` no aparece en la de GitHub Pages. Para llevarlo, usa Exportar / Importar progreso en Ajustes.
 
 ## Estructura
 
 ```
 index.html            Página única: pantallas, barra inferior, fondo y pantalla de bienvenida
-manifest.json, sw.js  PWA: instalable y sin conexión (caché versionada codestreak-v4)
+manifest.json, sw.js  PWA: instalable y sin conexión (caché versionada codestreak-v5)
 .nojekyll             Para que GitHub Pages sirva los archivos tal cual
 css/estilos.css       Sistema de diseño: tokens de los dos temas, componentes, pantallas, ejercicios y escritorio
 assets/fuentes/       Nunito (títulos y números), Inter (texto) y JetBrains Mono (código), con licencia OFL
@@ -128,7 +128,7 @@ Las lecciones admiten además `descripcion` y `objetivos` (lista), que se ven en
 |---|---|
 | Racha | Se activa al completar una lección; +1 si ayer también hubo sesión; vuelve a 0 si se salta un día |
 | XP | 10 por acierto, +10 si la sesión es perfecta; repetir una lección completada da la mitad |
-| Valoración 1-100 | `mín(100, máx(1, redondeo(100 · A / M)))`. A = suma del **mejor** nº de aciertos de cada lección; M = `metaValoracion` del JSON del curso (Ruby 140, C++ 100). Añadir lecciones no la baja |
+| Valoración 1-100 | `mín(100, máx(1, redondeo(100 · A / M)))`. A = suma del **mejor** nº de aciertos de cada lección; M = `metaValoracion` del JSON del curso (Ruby 280, C++ 100). Añadir lecciones no la baja |
 | Dominio por tema | Media por unidad: 1 si la última respuesta a la pregunta fue buena, 0,4 si se ha acertado alguna vez, 0 si no |
 | Protector de racha | Se empieza con 1, se gana 1 cada 7 días de racha (máx. 2) y se gasta solo uno por día sin sesión |
 | Meta diaria | Preguntas respondidas hoy frente a la meta de Ajustes (5-30, por defecto 10) |
@@ -137,5 +137,5 @@ Las lecciones admiten además `descripcion` y `objetivos` (lista), que se ven en
 | Repasar falladas | Hasta 10 preguntas falladas del curso. Prioridad = veces fallada + hasta 3 puntos por lo reciente del último fallo (se reduce a la mitad cada 5 días) − 1,5 por acierto seguido. Sale de la lista al acertarla 1 vez si solo la fallaste una vez, o 2 veces seguidas si la fallaste 2 o más. XP a la mitad |
 | Copia de seguridad | Ajustes → Exportar crea `codestreak-progreso-AAAA-MM-DD.json` con progreso y ajustes. Importar valida el archivo, enseña un resumen y pide confirmación antes de sobrescribir |
 | Nodos | Completado ✓, dominado 👑 (100 % de aciertos), actual ★, bloqueado 🔒 |
-| Guardado | `localStorage`: `codestreak:progreso:v1` (progreso, versión 3; se migra solo desde las Fases 1-3) y `codestreak:ajustes:v1` (perfil y ajustes) |
+| Guardado | `localStorage`: `codestreak:progreso:v1` (progreso, versión 4; se migra solo desde las versiones anteriores. Al llegar el banco de 400 preguntas, las lecciones de Ruby hechas con el banco antiguo se archivan y el curso Ruby empieza de cero; racha, XP, calendario, exámenes, logros y C++ se conservan) y `codestreak:ajustes:v1` (perfil y ajustes) |
 | Tema | Oscuro por defecto; claro o automático (sigue al sistema) desde Ajustes |

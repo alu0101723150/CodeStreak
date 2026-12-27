@@ -7,7 +7,7 @@
  *
  * VERSION: súbela en cada publicación para que los móviles descarten la caché vieja.
  */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = `codestreak-${VERSION}`;
 const ARCHIVOS = [
   './', 'index.html', 'manifest.json', 'css/estilos.css',
