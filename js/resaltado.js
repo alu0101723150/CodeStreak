@@ -1,4 +1,4 @@
-/* resaltado.js — Resaltado de sintaxis sencillo para Ruby, C++ y comandos de shell.
+/* resaltado.js — Resaltado de sintaxis sencillo para Ruby, C++, SQL y comandos de shell.
  *
  * Resaltado.html(codigo, lenguaje, opciones) devuelve HTML seguro (todo escapado).
  * El hueco ____ se pinta como hueco, o con el texto de opciones.relleno,
@@ -22,8 +22,19 @@ const Resaltado = (() => {
       'const', 'constexpr', 'static', 'friend', 'template', 'typename', 'return', 'if', 'else', 'for',
       'while', 'do', 'new', 'delete', 'nullptr', 'this', 'using', 'namespace', 'auto', 'operator',
       'default', 'try', 'catch', 'throw', 'true', 'false', 'explicit', 'inline', 'void']),
-    shell: new Set(['git', 'rake', 'ruby', 'rspec', 'gem', 'bundle', 'rbenv', 'cd'])
+    shell: new Set(['git', 'rake', 'ruby', 'rspec', 'gem', 'bundle', 'rbenv', 'cd']),
+    // En SQL no importan las mayúsculas: se compara la palabra en minúsculas
+    sql: new Set(['select', 'distinct', 'all', 'any', 'some', 'from', 'where', 'and', 'or', 'not', 'in', 'exists',
+      'unique', 'between', 'like', 'escape', 'is', 'null', 'as', 'on', 'using', 'join', 'natural', 'inner', 'left',
+      'right', 'full', 'outer', 'cross', 'group', 'order', 'by', 'having', 'asc', 'desc', 'union', 'intersect',
+      'except', 'case', 'when', 'then', 'else', 'end', 'insert', 'into', 'values', 'update', 'set', 'delete',
+      'create', 'alter', 'drop', 'table', 'view', 'index', 'synonym', 'for', 'sequence', 'assertion', 'column',
+      'add', 'modify', 'rename', 'to', 'constraint', 'primary', 'foreign', 'key', 'references', 'cascade',
+      'restrict', 'action', 'no', 'check', 'default', 'with', 'option', 'grant', 'revoke', 'public', 'role',
+      'commit', 'rollback', 'savepoint', 'trigger', 'before', 'after', 'instead', 'of', 'referencing', 'old',
+      'new', 'row', 'each', 'statement', 'signal', 'sqlstate'])
   };
+  const TIPOS_SQL = new Set(['integer', 'decimal', 'char', 'varchar', 'date']);
   const TIPOS_CPP = new Set(['int', 'double', 'float', 'char', 'bool', 'long', 'short', 'unsigned',
     'size_t', 'std', 'string', 'vector', 'map', 'set', 'unordered_map', 'unique_ptr', 'shared_ptr',
     'make_unique', 'make_shared', 'cout', 'endl', 'cin']);
@@ -53,6 +64,15 @@ const Resaltado = (() => {
       ['espacio', /^\s+/],
       ['otro', /^./]
     ],
+    sql: [
+      ['hueco', /^_{4}/],
+      ['comentario', /^--[^\n]*/],
+      ['cadena', /^'(?:''|[^'])*'/],
+      ['numero', /^\d+(\.\d+)?/],
+      ['palabra', /^(?!_{4})[a-zA-Z_](?:(?!_{4})\w)*/],
+      ['espacio', /^\s+/],
+      ['otro', /^./]
+    ],
     shell: [
       ['hueco', /^_{4}/],
       ['comentario', /^#[^\n]*/],
@@ -73,6 +93,7 @@ const Resaltado = (() => {
 
   /* Adivina el lenguaje de un fragmento cuando la pregunta no lo dice. */
   function detectar(codigo, curso) {
+    if (curso === 'sql') return 'sql';
     if (/^\s*git\s/.test(codigo)) return 'shell';
     return curso === 'cpp' ? 'cpp' : 'ruby';
   }
@@ -97,9 +118,10 @@ const Resaltado = (() => {
         } else if (tipo === 'cadena') {
           salida += lenguaje === 'ruby' ? cadenaRuby(t) : `<span class="tk-cadena">${escapar(t)}</span>`;
         } else if (tipo === 'palabra') {
-          if (claves.has(t)) salida += `<span class="tk-clave">${escapar(t)}</span>`;
+          if (claves.has(lenguaje === 'sql' ? t.toLowerCase() : t)) salida += `<span class="tk-clave">${escapar(t)}</span>`;
           else if (lenguaje === 'cpp' && TIPOS_CPP.has(t)) salida += `<span class="tk-tipo">${escapar(t)}</span>`;
-          else if (/^[A-Z]/.test(t)) salida += `<span class="tk-tipo">${escapar(t)}</span>`;
+          else if (lenguaje === 'sql' && TIPOS_SQL.has(t.toLowerCase())) salida += `<span class="tk-tipo">${escapar(t)}</span>`;
+          else if (lenguaje !== 'sql' && /^[A-Z]/.test(t)) salida += `<span class="tk-tipo">${escapar(t)}</span>`;
           else if (/^\s*\(/.test(resto.slice(t.length))) salida += `<span class="tk-funcion">${escapar(t)}</span>`;
           else salida += escapar(t);
         } else if (tipo === 'espacio' || tipo === 'otro') {

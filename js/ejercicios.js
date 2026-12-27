@@ -338,12 +338,12 @@ const Ejercicios = (() => {
 
   /* ---------- Escribe tú el código (comprobación por palabras clave y estructura) ---------- */
   function escribeCodigo(p) {
-    const lenguaje = p.curso === 'cpp' ? 'cpp' : 'ruby';
+    const lenguaje = ['cpp', 'sql'].includes(p.curso) ? p.curso : 'ruby';
     let raiz, area;
     return {
       html: `
         <label class="editor">
-          <span class="editor__etq">${Iconos.codigo} ${lenguaje === 'cpp' ? 'C++' : 'Ruby'}</span>
+          <span class="editor__etq">${Iconos.codigo} ${{ cpp: 'C++', sql: 'SQL' }[lenguaje] || 'Ruby'}</span>
           <textarea class="editor__area" rows="7" spellcheck="false" autocomplete="off"
             autocapitalize="off" autocorrect="off" aria-label="Escribe tu código aquí"
             placeholder="Escribe tu código aquí…"></textarea>
