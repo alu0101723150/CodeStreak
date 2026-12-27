@@ -136,7 +136,7 @@
       <details class="tarjeta como-se-calcula">
         <summary>¿Cómo se calculan la valoración y el dominio?</summary>
         <p><b>Valoración (1-100)</b> = puntos ÷ meta del curso × 100. Los puntos son la suma de tu <b>mejor</b> número de aciertos
-        en cada lección; la meta es fija (Ruby ${Datos.curso('ruby')?.metaValoracion ?? '-'}, C++ ${Datos.curso('cpp')?.metaValoracion ?? '-'} aciertos).
+        en cada lección; la meta es fija (Ruby ${Datos.curso('ruby')?.metaValoracion ?? '-'}, C++ ${Datos.curso('cpp')?.metaValoracion ?? '-'}, SQL ${Datos.curso('sql')?.metaValoracion ?? '-'} aciertos).
         Por eso no baja por un mal día ni cuando se añaden lecciones nuevas.</p>
         <p><b>Dominio de un tema</b>: cada pregunta vale 1 si la última vez la acertaste, 0,4 si la has acertado alguna vez
         pero la última la fallaste y 0 si aún no la has acertado. Por debajo del 50 % el tema aparece como «Repasar».</p>

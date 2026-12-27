@@ -1,6 +1,7 @@
 {
   "cursos": [
     "ruby",
-    "cpp"
+    "cpp",
+    "sql"
   ]
 }

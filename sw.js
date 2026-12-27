@@ -7,7 +7,7 @@
  *
  * VERSION: súbela en cada publicación para que los móviles descarten la caché vieja.
  */
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = `codestreak-${VERSION}`;
 const ARCHIVOS = [
   './', 'index.html', 'manifest.json', 'css/estilos.css',
@@ -19,7 +19,7 @@ const ARCHIVOS = [
   'js/efectos.js', 'js/ejercicios.js', 'js/leccion.js', 'js/ui.js',
   'js/vistas/inicio.js', 'js/vistas/camino.js', 'js/vistas/estadisticas.js', 'js/vistas/logros.js',
   'js/vistas/perfil.js', 'js/vistas/ajustes.js', 'js/vistas/examen.js', 'js/app.js',
-  'data/cursos.json', 'data/ruby.json', 'data/cpp.json'
+  'data/cursos.json', 'data/ruby.json', 'data/cpp.json', 'data/sql.json'
 ];
 
 self.addEventListener('install', e => {

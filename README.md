@@ -1,8 +1,8 @@
 # CodeStreak · Duolingo de código
 
-App personal para practicar programación cada día: unas 10 preguntas cortas, racha, camino de niveles, XP y una valoración de 1 a 100 por curso. Cursos: **Ruby** (desde cero, para LPP) y **C++** (mantenimiento avanzado).
+App personal para practicar programación cada día: unas 10 preguntas cortas, racha, camino de niveles, XP y una valoración de 1 a 100 por curso. Cursos: **Ruby** (desde cero, para LPP), **C++** (mantenimiento avanzado) y **SQL** (Tema 3 de Bases de Datos).
 
-> Estado: **Fase 4**. Logo oficial (monograma CS en SVG) y colores exactos de `docs/guia-de-diseno-codestreak.md`, sesión «Repasar falladas», exportar e importar el progreso, lista para GitHub Pages y 530 preguntas: Ruby 400 (banco reescrito por temas de LPP: 5 temas × 8 lecciones de 10) y C++ 130 (13 lecciones de mantenimiento avanzado). Todas las respuestas con código se han comprobado ejecutándolas (Ruby 3.3, g++ 13 -std=c++17).
+> Estado: **Fase 4**. Logo oficial (monograma CS en SVG) y colores exactos de `docs/guia-de-diseno-codestreak.md`, sesión «Repasar falladas», exportar e importar el progreso, lista para GitHub Pages y 770 preguntas: Ruby 400 (banco reescrito por temas de LPP: 5 temas × 8 lecciones de 10), C++ 130 (13 lecciones de mantenimiento avanzado) y SQL 240 (6 niveles mezclados tipo examen × 4 lecciones de 10). Todas las respuestas con código se han comprobado ejecutándolas (Ruby 3.3, g++ 13 -std=c++17, PostgreSQL 16; en SQL, salvo disparadores, permisos y sintaxis que ese motor no implementa).
 
 ## Cómo abrirla
 
@@ -34,20 +34,20 @@ La app ya está preparada: todas las rutas son relativas, hay un `.nojekyll` par
 Notas:
 
 * Con una cuenta gratuita, Pages solo funciona si el repositorio es **público**. Para usarlo con un repositorio privado hace falta GitHub Pro (gratis con el GitHub Student Developer Pack).
-* **Cada vez que publiques cambios**, sube `VERSION` en `sw.js` (`v5` → `v6`…). Así los móviles que ya tienen la app instalada descartan la caché vieja.
+* **Cada vez que publiques cambios**, sube `VERSION` en `sw.js` (`v6` → `v7`…). Así los móviles que ya tienen la app instalada descartan la caché vieja.
 * El progreso se guarda en el navegador de cada dispositivo y por dirección: el de `localhost` no aparece en la de GitHub Pages. Para llevarlo, usa Exportar / Importar progreso en Ajustes.
 
 ## Estructura
 
 ```
 index.html            Página única: pantallas, barra inferior, fondo y pantalla de bienvenida
-manifest.json, sw.js  PWA: instalable y sin conexión (caché versionada codestreak-v5)
+manifest.json, sw.js  PWA: instalable y sin conexión (caché versionada codestreak-v6)
 .nojekyll             Para que GitHub Pages sirva los archivos tal cual
 css/estilos.css       Sistema de diseño: tokens de los dos temas, componentes, pantallas, ejercicios y escritorio
 assets/fuentes/       Nunito (títulos y números), Inter (texto) y JetBrains Mono (código), con licencia OFL
 assets/logo/          Logo oficial en SVG: monograma e icono de app (normal, lleno y maskable)
 assets/iconos/        Iconos PNG de la app y la PWA, generados desde assets/logo
-js/resaltado.js       Resaltado de sintaxis Ruby / C++ / shell sin librerías
+js/resaltado.js       Resaltado de sintaxis Ruby / C++ / SQL / shell sin librerías
 js/iconos.js          Iconos SVG (macizos para barra e insignias, de línea para acciones)
 js/datos.js           Carga y validación de data/*.json
 js/ajustes.js         Perfil y preferencias (clave codestreak:ajustes:v1)
@@ -59,7 +59,7 @@ js/leccion.js         Motor de sesión: modo normal y modo examen (contrarreloj)
 js/ui.js              Piezas compartidas: cabecera, barras, anillo, avatar, toasts, controles
 js/vistas/*.js        Una pantalla por archivo: inicio, camino (+ intro y fin), estadisticas, logros, perfil, ajustes, examen
 js/app.js             Arranque, rutas y aviso diario
-data/*.json           Cursos (cursos.json, ruby.json, cpp.json)
+data/*.json           Cursos (cursos.json, ruby.json, cpp.json, sql.json)
 ```
 
 ## Pantallas y rutas
@@ -128,7 +128,7 @@ Las lecciones admiten además `descripcion` y `objetivos` (lista), que se ven en
 |---|---|
 | Racha | Se activa al completar una lección; +1 si ayer también hubo sesión; vuelve a 0 si se salta un día |
 | XP | 10 por acierto, +10 si la sesión es perfecta; repetir una lección completada da la mitad |
-| Valoración 1-100 | `mín(100, máx(1, redondeo(100 · A / M)))`. A = suma del **mejor** nº de aciertos de cada lección; M = `metaValoracion` del JSON del curso (Ruby 280, C++ 100). Añadir lecciones no la baja |
+| Valoración 1-100 | `mín(100, máx(1, redondeo(100 · A / M)))`. A = suma del **mejor** nº de aciertos de cada lección; M = `metaValoracion` del JSON del curso (Ruby 280, C++ 100, SQL 168). Añadir lecciones no la baja |
 | Dominio por tema | Media por unidad: 1 si la última respuesta a la pregunta fue buena, 0,4 si se ha acertado alguna vez, 0 si no |
 | Protector de racha | Se empieza con 1, se gana 1 cada 7 días de racha (máx. 2) y se gasta solo uno por día sin sesión |
 | Meta diaria | Preguntas respondidas hoy frente a la meta de Ajustes (5-30, por defecto 10) |
